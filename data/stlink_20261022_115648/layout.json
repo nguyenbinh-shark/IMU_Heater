@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "R": 603980120,
+    "rx_w": 603986824,
+    "rx_r": 603986820,
+    "rx_len": 603986828,
+    "rx_lines": 603986832,
+    "uwTick": 603991604
+  },
+  "fields": {
+    "mode": 0,
+    "faults": 4,
+    "ctrl": 8,
+    "params": 5928,
+    "n_params": 5948,
+    "ff": 5952,
+    "sp": 5956,
+    "u_ext": 5960,
+    "duty_open": 5964,
+    "fan": 5968,
+    "vcal": 5972,
+    "last_cmd_ms": 5976,
+    "temp_raw": 5980,
+    "have_temp": 5982,
+    "temp_update_ms": 5984,
+    "temp_fail": 5988,
+    "vbat": 5992,
+    "mcu_temp": 5996,
+    "gsum": 6000,
+    "gn": 6012,
+    "seq": 6016,
+    "cycles": 6020,
+    "last_ms": 6024,
+    "next_poll": 6028,
+    "next_tlm": 6032,
+    "next_sense": 6036
+  }
+}

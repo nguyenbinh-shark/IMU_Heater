@@ -1,0 +1,52 @@
+{
+  "name": "E3c_onboard_vs_pc",
+  "description": "Cung HAC+FF chay tren MCU (CTRL) va tren PC (EXT): kiem tra ban C tren phan cung.",
+  "operator_check": "Nguon ban 24.0 V.",
+  "expect_vbat": 24.0,
+  "repeats": 2,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60
+  },
+  "runs": [
+    {
+      "id": "HAC+FF_onboard",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "HAC+FF"
+    },
+    {
+      "id": "HAC+FF_pc",
+      "mode": "EXT",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "HAC+FF"
+    }
+  ]
+}

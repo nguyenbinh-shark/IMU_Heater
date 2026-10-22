@@ -1,0 +1,72 @@
+{
+  "name": "E1_step_identification",
+  "description": "Thu buoc ho vong de nhan dang mo hinh. 3 buoc dung de fit, bac thang dung de kiem chung.",
+  "operator_check": "Nguon ban 24 V. Quat KHONG thoi vao board. Ghi nhiet do phong.",
+  "expect_vbat": 24.0,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60
+  },
+  "runs": [
+    {
+      "id": "step_2pct",
+      "mode": "OPEN",
+      "duration_s": 3000,
+      "events": [
+        [
+          60,
+          "DUTY 0.02"
+        ]
+      ]
+    },
+    {
+      "id": "step_3p5pct",
+      "mode": "OPEN",
+      "duration_s": 3000,
+      "events": [
+        [
+          60,
+          "DUTY 0.035"
+        ]
+      ]
+    },
+    {
+      "id": "step_5pct",
+      "mode": "OPEN",
+      "duration_s": 3000,
+      "events": [
+        [
+          60,
+          "DUTY 0.05"
+        ]
+      ]
+    },
+    {
+      "id": "staircase_val",
+      "mode": "OPEN",
+      "duration_s": 3660,
+      "events": [
+        [
+          60,
+          "DUTY 0.01"
+        ],
+        [
+          960,
+          "DUTY 0.04"
+        ],
+        [
+          1860,
+          "DUTY 0.02"
+        ],
+        [
+          2760,
+          "DUTY 0.05"
+        ]
+      ]
+    }
+  ]
+}

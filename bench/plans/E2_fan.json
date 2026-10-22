@@ -1,0 +1,51 @@
+{
+  "name": "E2_fan",
+  "description": "Dac tinh quat: say co dinh 3.5 %, quat 0.3 / 0.6 / 1.0, moi muc 600 s, nghi 600 s.",
+  "operator_check": "Nguon ban 24 V. Quat dat co dinh o vi tri danh dau.",
+  "expect_vbat": 24.0,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60
+  },
+  "runs": [
+    {
+      "id": "fan_steps",
+      "mode": "OPEN",
+      "duration_s": 5460,
+      "events": [
+        [
+          60,
+          "DUTY 0.035"
+        ],
+        [
+          1860,
+          "FAN 0.3"
+        ],
+        [
+          2460,
+          "FAN 0"
+        ],
+        [
+          3060,
+          "FAN 0.6"
+        ],
+        [
+          3660,
+          "FAN 0"
+        ],
+        [
+          4260,
+          "FAN 1"
+        ],
+        [
+          4860,
+          "FAN 0"
+        ]
+      ]
+    }
+  ]
+}

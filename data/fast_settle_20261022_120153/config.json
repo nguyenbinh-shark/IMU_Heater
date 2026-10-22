@@ -1,0 +1,23 @@
+{
+  "sp_c": 40.0,
+  "tolerance_c": 0.5,
+  "baseline_c": 33.0,
+  "boost_duty": 0.05,
+  "boost_duration_s": 2.5104167629883434,
+  "hold_duty": 0.007730683915390692,
+  "model": {
+    "baseline_c": 31.95069319392543,
+    "rise_at_one_percent_steady_c": 9.054826295593324,
+    "tau_s": 14.946375846609028,
+    "effective_delay_s": 1.2685793873642273,
+    "rmse_c": 0.12099828454125151,
+    "source": "One 1% step only; extrapolation above 1% is not validated",
+    "predicted_time_to_40C_at_1_percent_s": 34.11762849056727,
+    "predicted_time_to_40C_at_2_percent_s": 10.054710055971215,
+    "predicted_time_to_40C_at_3_percent_s": 6.52115177358924,
+    "predicted_time_to_40C_at_5_percent_s": 4.19448120154185,
+    "predicted_hold_duty_percent": 0.8889520950823642
+  },
+  "stop_limit_c": 42,
+  "controller": "timed boost then model feedforward plus slow PI on PC"
+}

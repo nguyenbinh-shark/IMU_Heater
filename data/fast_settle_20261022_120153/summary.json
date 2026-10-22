@@ -1,0 +1,39 @@
+{
+  "first_entry_s": 3.777,
+  "settling_time_observed_s": 3.777,
+  "in_band_dwell_s": 86.252,
+  "meets_5s_for_observed_window": true,
+  "max_temp_c": 40.5,
+  "min_hold_last30_c": 40.125,
+  "max_hold_last30_c": 40.375,
+  "final": {
+    "host_time": 1792645424.4817526,
+    "elapsed_s": 95.278,
+    "phase": "cooldown",
+    "tick_ms": 491692,
+    "temp_c": 38.875,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.062631607055664,
+    "mcu_c": 34.048583984375,
+    "seq": 386,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0
+  },
+  "samples": 674,
+  "events": [
+    {
+      "event": "boost_command",
+      "tick_ms_before_command": 396414
+    },
+    {
+      "event": "hold_command",
+      "elapsed_host_s": 2.5939999999827705
+    },
+    {
+      "event": "stop_command",
+      "elapsed_host_s": 90.03100000001723
+    }
+  ]
+}

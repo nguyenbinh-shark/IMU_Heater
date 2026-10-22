@@ -1,0 +1,137 @@
+{
+  "name": "E3b_compare_21V",
+  "description": "Nhu E3a o 21 V (pin gan can): co va khong co FF.",
+  "operator_check": "Nguon ban 21.0 V. Quat o vi tri danh dau.",
+  "expect_vbat": 21.0,
+  "repeats": 3,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60
+  },
+  "runs": [
+    {
+      "id": "Vendor",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "ctrl": "Vendor"
+    },
+    {
+      "id": "PI",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "PI"
+    },
+    {
+      "id": "PI+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "PI+FF"
+    },
+    {
+      "id": "Fuzzy",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "Fuzzy"
+    },
+    {
+      "id": "Fuzzy+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "Fuzzy+FF"
+    },
+    {
+      "id": "HAC",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "HAC"
+    },
+    {
+      "id": "HAC+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "HAC+FF"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "E3a_compare_24V",
+  "description": "So sanh bo dieu khien o 24 V (FF ~ 1 nen chi chay ban +FF). Khoi dong + nhieu gio 900-1200 s.",
+  "operator_check": "Nguon ban 24.0 V. Quat o vi tri danh dau.",
+  "expect_vbat": 24.0,
+  "repeats": 3,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60
+  },
+  "runs": [
+    {
+      "id": "Vendor",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "ctrl": "Vendor"
+    },
+    {
+      "id": "PI+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "PI+FF"
+    },
+    {
+      "id": "Fuzzy+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "Fuzzy+FF"
+    },
+    {
+      "id": "HAC+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "HAC+FF"
+    }
+  ]
+}

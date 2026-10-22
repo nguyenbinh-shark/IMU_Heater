@@ -1,0 +1,46 @@
+{
+  "name": "E0_check",
+  "description": "Kiem tra phan cung: telemetry, PWM say 2 %, quat. Khong can lam nguoi.",
+  "operator_check": "Nguon ban 24 V, adapter USB-UART o USART1, quat da noi PA2 qua MOSFET, robot khong gan motor.",
+  "expect_vbat": 24.0,
+  "precondition": {
+    "cooldown": false
+  },
+  "runs": [
+    {
+      "id": "idle",
+      "mode": "IDLE",
+      "duration_s": 60
+    },
+    {
+      "id": "open_2pct",
+      "mode": "OPEN",
+      "duration_s": 300,
+      "events": [
+        [
+          5,
+          "DUTY 0.02"
+        ]
+      ]
+    },
+    {
+      "id": "fan",
+      "mode": "IDLE",
+      "duration_s": 60,
+      "events": [
+        [
+          5,
+          "FAN 0.5"
+        ],
+        [
+          30,
+          "FAN 1"
+        ],
+        [
+          55,
+          "FAN 0"
+        ]
+      ]
+    }
+  ]
+}

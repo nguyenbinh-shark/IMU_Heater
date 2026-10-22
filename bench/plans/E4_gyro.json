@@ -1,0 +1,49 @@
+{
+  "name": "E4_gyro",
+  "description": "Gyro theo nhiet: bac thang SP 35/40/45/50 (TCO), 2 h co say va 2 h khong say (Allan, troi yaw).",
+  "operator_check": "Board dat tren be mat CUNG, KHONG RUNG, khong cham vao trong suot phep do. Nhiet do phong < 30 C.",
+  "expect_vbat": 24.0,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60
+  },
+  "runs": [
+    {
+      "id": "tco_staircase",
+      "mode": "CTRL",
+      "tuned": "HAC+FF",
+      "sp": 35.0,
+      "duration_s": 4800,
+      "events": [
+        [
+          1200,
+          "SP 40"
+        ],
+        [
+          2400,
+          "SP 45"
+        ],
+        [
+          3600,
+          "SP 50"
+        ]
+      ]
+    },
+    {
+      "id": "static_heated",
+      "mode": "CTRL",
+      "tuned": "HAC+FF",
+      "sp": 40.0,
+      "duration_s": 7200
+    },
+    {
+      "id": "static_unheated",
+      "mode": "IDLE",
+      "duration_s": 7200
+    }
+  ]
+}

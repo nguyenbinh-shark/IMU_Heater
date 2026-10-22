@@ -1,0 +1,205 @@
+# 3. Quy trình thí nghiệm
+
+## Thứ tự tổng thể
+
+```
+E0 kiểm tra phần cứng
+ └─ E1 thử bước hở vòng ─┐
+    E2 đặc tính quạt ────┴─> identify.py ─> mô hình đã nhận dạng
+                                  └─> sim: tune.py --plant, evaluate.py --plant
+                                        └─> tham số bộ điều khiển (tuned_params.json)
+ E3a / E3b / E3c so sánh bộ điều khiển  ─> analyze_runs.py, replay.py
+ E4 gyro theo nhiệt                       ─> analyze_gyro.py
+```
+
+**Quan trọng:** E3 đọc tham số bộ điều khiển từ `sim/results/tuned_params.json`. Phải chạy
+lại `tune.py --plant` với mô hình đã nhận dạng **trước** E3. Sau đó không sửa file này nữa
+cho tới khi xong E3: mọi lần chạy phải dùng cùng một bộ tham số. Mỗi lần chạy cũng chép lại
+tham số đã dùng vào `meta.json` của nó.
+
+| TN | Thời gian máy (ước tính) | Có cần người trông |
+|---|---|---|
+| E0 | 15 phút | có |
+| E1 | 4–5 h | không (sau khi khởi động) |
+| E2 | 2 h | không |
+| Nhận dạng + chỉnh lại bộ điều khiển | 30 phút | có |
+| E3a | ~8 h | không, chạy qua đêm |
+| E3b | ~14 h | không, chạy qua đêm |
+| E3c | ~3 h | không |
+| E4 | ~6 h | không, nhưng **không ai được chạm vào bàn** |
+
+Thời gian làm nguội giữa các lần chạy mới chỉ là ước lượng. E0 và E1 sẽ cho số thật.
+
+## Chuẩn bị mỗi phiên
+
+1. Board đặt cố định trên bàn, quạt kẹp ở vị trí đánh dấu, nhiệt kế phòng ngoài luồng gió.
+2. Nguồn bàn đặt đúng áp mà kế hoạch yêu cầu (`expect_vbat`). Script tự kiểm tra và dừng
+   nếu lệch quá 0.5 V.
+3. Board đã cấp điện và **để yên ít nhất 30 phút** (máy sấy tắt) trước khi chạy kế hoạch có
+   làm nguội.
+4. Ghi lại: nhiệt độ phòng, vị trí quạt, ghi chú bất thường. Script hỏi nhiệt độ phòng lúc
+   bắt đầu.
+5. Tắt chế độ ngủ của PC. Nếu PC ngủ, board mất heartbeat sau 5 s, tự về IDLE và lần chạy
+   đó bị đánh dấu lỗi.
+
+## Chạy
+
+```bash
+cd bench
+python run_plan.py plans/E0_check.json --port COM7
+python run_plan.py plans/E1_step_identification.json --port COM7 --vcal 1.012
+```
+
+Mọi kế hoạch đều chạy thử được trên rig giả trước, không cần phần cứng:
+
+```bash
+python run_plan.py plans/E3a_compare_24V.json --fake --speed 1000 --yes --repeats 1
+```
+
+Dữ liệu nằm ở `data/<thời_điểm>_<tên_kế_hoạch>/<NN>_<id>_r<lần>/`, mỗi lần chạy gồm:
+`G.csv` (50 Hz), `C.csv` (mỗi lần cảm biến nhiệt cập nhật), `events.csv` (lệnh và phản hồi),
+`meta.json` (cấu hình, tham số, trạng thái). Thư mục phiên có thêm `session.json`.
+
+### Điều kiện bắt đầu mỗi lần chạy
+
+Lần chạy kế tiếp bắt đầu khi đạt điều kiện trạng thái, không theo đồng hồ:
+
+1. **Mốc nghỉ** (một lần mỗi phiên): máy sấy và quạt tắt, chờ nhiệt IMU phẳng (độ dốc
+   < 0.05 K/phút trong 120 s). Lưu nhiệt IMU và nhiệt MCU lúc đó làm mốc.
+2. **Trước mỗi lần chạy**: quạt 100 % cho tới khi cả IMU và MCU về dưới mốc + 0.3 K. Tắt
+   quạt, chờ 60 s cho gió lặng, rồi chờ IMU phẳng và nằm trong ±0.3 K quanh mốc.
+
+Nhiệt MCU dùng làm đại diện cho phần board: đảo IMU nguội nhanh hơn phần còn lại, nên chỉ
+nhìn IMU sẽ bắt đầu khi board còn ấm. Tất cả ngưỡng nằm trong mục `precondition` của file
+kế hoạch.
+
+### Thứ tự ngẫu nhiên và số lần lặp
+
+- `repeats: 3` nghĩa là 3 khối. Trong mỗi khối, thứ tự các cấu hình được xáo trộn (seed lưu
+  trong `session.json`), để độ trôi nhiệt độ phòng trong ngày không trùng với một cấu hình
+  nào.
+- n = 3 là tối thiểu. Nếu có thời gian, nên tăng E3a lên 5 cho các cấu hình chính
+  (`--repeats 5`).
+- Lần chạy có trạng thái khác `ok` (lỗi board, mất liên lạc) bị loại khỏi thống kê, nhưng
+  phải báo cáo số lần bị loại.
+
+## Các thí nghiệm
+
+### E0. Kiểm tra phần cứng (`E0_check.json`)
+
+- **Làm gì**: 60 s nghỉ, 300 s duty 2 %, quạt 0.5 rồi 1.0.
+- **Kiểm tra bằng tay**:
+  - `G.csv` có đủ 50 dòng/s.
+  - Nhiệt IMU tăng khi sấy.
+  - Dòng nguồn tăng khoảng duty·V/R. Dùng con số này kiểm tra chéo R_heater.
+  - Quạt quay.
+  - Nhiệt IMU giảm khi bật quạt.
+  - VCC_IN đo bằng đồng hồ: tính VCAL = V_đồng_hồ / V_board.
+- **Đạt khi**: không có dòng `E,` nào, `n` ≈ 20 ở mọi dòng `G`.
+
+### E1. Thử bước hở vòng: nhận dạng (`E1_step_identification.json`)
+
+- **Làm gì**: 3 bước duty 2 / 3.5 / 5 %, mỗi bước 50 phút, cộng một bậc thang 1→4→2→5 %
+  để kiểm chứng. Quạt tắt.
+- **Phân tích**:
+  ```bash
+  python identify.py --fit <phiên>/00_* <phiên>/01_* <phiên>/02_* --val <phiên>/03_* \
+                     --r-heater <Ω đo được> --out ../data/identified
+  ```
+- **Đưa vào bài**:
+  - Hình đo so với mô hình cho cả 3 bước và bậc thang.
+  - Bảng tham số.
+  - Fit % trên bộ fit và **bộ kiểm chứng**.
+  - So sánh với FOPDT. Trên rig giả, FOPDT chỉ đạt ~80 % so với ~99 % của mô hình 3 nút: đó
+    là lý do dùng mô hình grey-box.
+- **Đạt khi**: fit % trên bộ kiểm chứng ≥ 90 %, phần dư không có xu hướng rõ.
+
+### E2. Đặc tính quạt (`E2_fan.json`)
+
+- **Làm gì**: duty cố định 3.5 %. Sau khi xác lập, quạt 0.3 / 0.6 / 1.0, mỗi mức 10 phút, nghỉ
+  10 phút giữa các mức.
+- **Phân tích**: đưa E2 vào cùng lần fit với E1 để có `k_fan`:
+  ```bash
+  python identify.py --fit <E1>/00_* <E1>/01_* <E1>/02_* <E2> --val <E1>/03_* --r-heater <Ω> --out ../data/identified
+  ```
+- **Lưu ý**: mô hình coi gió là tuyến tính, độ dẫn nhiệt đối lưu × (1 + k_fan·fan). Nếu ba mức
+  quạt cho fit kém, nghĩa là gió không tuyến tính theo PWM; khi đó chỉ nên dùng một mức
+  (0.6, chính là mức dùng trong E3).
+
+### Sau E1 + E2: chỉnh lại bộ điều khiển trên mô hình thật
+
+```bash
+cd sim
+python tune.py --plant ../data/identified/identified_params.json        # ~15 phút
+python evaluate.py --plant ../data/identified/identified_params.json    # bảng + Monte Carlo
+```
+
+Kịch bản gió trong mô phỏng tự dùng 1 + k_fan·0.6, giống nhiễu của E3. Lưu lại
+`results/tuned_params.json` cùng commit/ngày.
+
+### E3a. So sánh bộ điều khiển ở 24 V (`E3a_compare_24V.json`)
+
+- **Cấu hình**: Vendor, PI+FF, Fuzzy+FF, HAC+FF. Ở 24 V thì (24/V)² ≈ 1, FF gần như không có
+  tác dụng nên không cần chạy bản không FF.
+- **Mỗi lần**: khởi động từ mốc nghỉ, điểm đặt 40 °C, quạt 0.6 từ giây 900 đến 1200, tổng
+  1500 s.
+- **Phân tích**:
+  ```bash
+  python analyze_runs.py <phiên E3a> --r-heater <Ω>
+  python replay.py <phiên E3a> --plant ../data/identified/identified_params.json
+  ```
+- **Đưa vào bài**:
+  - Bảng trung bình ± độ lệch chuẩn: thời gian xác lập, vọt lố, sai số RMS xác lập, đỉnh nhiễu,
+    năng lượng.
+  - Thời gian tính từ DWT (`ctrl_us_median`, `ctrl_us_max`). Đây mới là số đo "HAC tính
+    nhanh hơn Fuzzy" hợp lệ.
+  - Hình nhiệt độ theo thời gian.
+  - Bảng mô phỏng so với thực tế từ `replay.py`.
+
+### E3b. Ảnh hưởng của bù áp pin ở 21 V (`E3b_compare_21V.json`)
+
+- **Cấu hình**: Vendor, PI, PI+FF, Fuzzy, Fuzzy+FF, HAC, HAC+FF. Kịch bản như E3a.
+- **Mục đích**: chứng minh FF giữ được chất lượng khi pin yếu. Nên so từng cặp có/không FF.
+- **Lưu ý**: áp từ nguồn bàn là hằng, nên E3b kiểm tra *mức* áp thấp, không kiểm tra áp
+  *thay đổi*. Áp thay đổi (sụt áp khi tải) chỉ có trong mô phỏng, trừ khi có nguồn lập
+  trình được.
+
+### E3c. Bộ điều khiển trên MCU so với trên PC (`E3c_onboard_vs_pc.json`)
+
+- HAC+FF chạy bằng C trên MCU (CTRL) và bằng Python trên PC (EXT), mỗi chế độ 2 lần.
+- Bản C đã được chứng minh trùng Python tới ~1e-6 (`tests/test_controllers_c.py`). E3c xác nhận
+  điều đó trên phần cứng và cho phép dùng chế độ PC khi muốn thử bộ điều khiển mới mà không
+  cần nạp lại firmware.
+
+### E4. Gyro theo nhiệt độ (`E4_gyro.json`)
+
+- **Bàn phải cứng, không rung. Không ai chạm vào bàn trong ~6 h.**
+- **Làm gì**:
+  1. `tco_staircase`: điểm đặt 35 → 40 → 45 → 50 °C, mỗi mức 20 phút. Nhiệt độ phòng phải
+     dưới khoảng 30 °C để mức 35 °C điều khiển được.
+  2. `static_heated`: giữ 40 °C trong 2 h.
+  3. `static_unheated`: không sấy trong 2 h.
+- **Phân tích**: `python analyze_gyro.py <phiên E4>`
+  - **TCO**: độ dốc bias theo nhiệt, từng trục (°/s/K). So với datasheet (±0.015 °/s/K).
+  - **Allan deviation** có sấy so với không sấy: ARW và bias instability.
+  - **Cổng calib**: yaw trôi sau 600 s và 1800 s với các luật ±0.5 K×5, ±0.25 K×5,
+    ±0.125 K×10, so với khởi động nguội không sấy.
+- **Đưa vào bài**: đây là bằng chứng chính cho đóng góp C1 (sấy giúp định vị như thế nào).
+
+## Đối chiếu với các đóng góp của bài
+
+| Đóng góp | Bằng chứng | Nguồn |
+|---|---|---|
+| C1: tác động lên định vị | TCO, Allan, yaw trôi theo cổng calib | E4 |
+| C2: PI / Fuzzy / HAC cho cảm biến chậm và áp pin | Bảng so sánh, FF có/không, thời gian tính | E3a, E3b; mô phỏng Monte Carlo |
+| C3: sấy chủ động so với bù nhiệt bằng mô hình | Đường bias(T) từ E4 dùng để bù offline cho log không sấy, so độ trôi với log có sấy | E4 (phân tích bổ sung, chưa có script) |
+| C4: mô hình nhiệt đã nhận dạng | Fit % fit/kiểm chứng, so với FOPDT, mô phỏng so với thực tế vòng kín | E1, E2, replay |
+
+## Những gì chưa kiểm chứng
+
+- Firmware build sạch nhưng **chưa chạy trên board thật**. E0 là lần kiểm tra đầu tiên. Cần
+  đặc biệt xem: chip ID BMI088, thang đo VCC_IN, nhiệt MCU (ADC3), PWM quạt.
+- Bộ script đã chạy trọn với rig giả (`tests/test_bench_fake.py`), và trên dữ liệu giả thì
+  `identify.py` tìm lại tham số đúng trong ~1–2 % (riêng r_hi ~11 %). Dữ liệu thật sẽ có
+  nhiễu và sai mô hình mà rig giả không có.
+- Ánh xạ quạt → hệ số gió đang giả định tuyến tính.

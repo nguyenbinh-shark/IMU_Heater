@@ -1,0 +1,13 @@
+{
+  "baseline_last_c": 31.875,
+  "heat_last_c": 39.875,
+  "heat_duration_approx_s": 32.953542947769165,
+  "peak_c": 40.0,
+  "cooldown_last_c": 34.375,
+  "vbat_min_v": 24.054323196411133,
+  "vbat_max_v": 24.07149314880371,
+  "faults_seen": [
+    0
+  ],
+  "samples": 62
+}

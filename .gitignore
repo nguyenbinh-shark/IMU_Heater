@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+firmware/build/
+tests/build/
+# Keep new runs local; retain the measured reference runs used by docs/scripts.
+/data/*
+!/data/stlink_20261022_115209/
+!/data/stlink_20261022_115648/
+!/data/fast_settle_20261022_120153/
+!/data/schematic_reference/

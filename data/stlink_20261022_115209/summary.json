@@ -1,0 +1,31 @@
+{
+  "initial": {
+    "tick_ms": 36908,
+    "temp_c": 32.0,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 4.054012298583984,
+    "mcu_c": 32.834007263183594,
+    "seq": 29,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0
+  },
+  "final": {
+    "tick_ms": 54714,
+    "temp_c": 32.25,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 4.047365188598633,
+    "mcu_c": 33.23886489868164,
+    "seq": 43,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0
+  },
+  "heat_requested": false,
+  "duty": 0.01,
+  "samples": 17,
+  "min_temp_c": 32.125,
+  "max_temp_c": 32.25
+}
