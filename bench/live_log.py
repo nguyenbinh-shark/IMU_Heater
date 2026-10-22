@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from analyze_runs import STEADY_WINDOW, temp_metrics
+from metrics import STEADY_WINDOW, temp_metrics
 from protocol import FAULTS, MODES
 
 MODE_NAMES = {v: k for k, v in MODES.items()}
@@ -110,15 +110,17 @@ def _num(row, *names, scale=1.0, default=math.nan):
 
 
 class Trace:
-    """Normalised samples: device time (s), IMU/MCU degC, duty %, VCC_IN V, mode, faults."""
+    """Normalised samples: device time (s), IMU/MCU degC, duty %, VCC_IN V, mode, faults.
+    seq is the firmware's temperature-sample counter (ST-Link logs; NaN in G.csv)."""
 
-    FIELDS = ('t', 'temp', 'duty', 'vbat', 'mcu', 'mode', 'faults', 'fan', 'cycle')
+    FIELDS = ('t', 'temp', 'duty', 'vbat', 'mcu', 'mode', 'faults', 'fan', 'cycle', 'seq')
 
     def __init__(self):
         for name in self.FIELDS:
             setattr(self, name, [])
         self.phase = []
         self.ct, self.sp, self.u = [], [], []   # C.csv: controller samples
+        self.ctemp = []                         # C.csv: the reading of each sensor update
         self._cache = {}
 
     def __len__(self):
@@ -139,7 +141,8 @@ class Trace:
             fan = _num(row, 'fan_count', scale=1.0 / FAN_ARR, default=0.0)
         values = dict(t=t, temp=temp, duty=_num(row, 'duty_count', 'duty_cnt', scale=0.01),
                       vbat=_num(row, 'vbat_v'), mcu=_num(row, 'mcu_c'), mode=_num(row, 'mode', default=0.0),
-                      faults=_num(row, 'faults', default=0.0), fan=fan, cycle=_num(row, 'cycle', default=0.0))
+                      faults=_num(row, 'faults', default=0.0), fan=fan, cycle=_num(row, 'cycle', default=0.0),
+                      seq=_num(row, 'seq'))
         if math.isnan(values['vbat']):
             values['vbat'] = _num(row, 'vbat_mV', scale=1e-3)
         if math.isnan(values['mcu']):
@@ -155,6 +158,7 @@ class Trace:
             self.ct.append(t)
             self.sp.append(_num(row, 'sp_mK', scale=1e-3))
             self.u.append(_num(row, 'u_ppm', scale=1e-6))
+            self.ctemp.append(_num(row, 'traw') * 0.125 + 23.0)
             self._cache.clear()
 
     def array(self, name):

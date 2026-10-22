@@ -3,16 +3,21 @@
     python bench/monitor.py                       # newest log under data/, follows new sessions
     python bench/monitor.py data/heat/20261022_145715
     python bench/monitor.py --data D:/other/data
+    python bench/monitor.py data/heat/20261022_145715 --export fig.pdf --range segments --lang en
 
 Reads the CSV/JSON files the bench scripts write (bench/live_log.py); it never
 talks to the board, so it is safe to leave open during a run. Tabs:
   Chỉ tiêu  metrics of every heating segment (same definitions as analyze_runs.py)
   So sánh   segments collected from any sessions, overlaid from their start
   Sự kiện   session status and the latest event lines
+"Xuất đồ thị…" (and --export) writes report figures via bench/plot_export.py.
+Packaged as an exe by build_monitor_app.cmd.
 """
 import argparse
 import csv
+import json
 import math
+import os
 import sys
 import time
 import tkinter as tk
@@ -25,9 +30,12 @@ import numpy as np
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 from matplotlib.figure import Figure
 
+import plot_export as px
 from live_log import MODE_NAMES, Session, decode_faults, find_sources, source_for
 
-ROOT = Path(__file__).resolve().parents[1]
+FROZEN = getattr(sys, 'frozen', False)          # running as the packaged exe
+ROOT = Path(__file__).resolve().parents[1]      # source tree (meaningless when frozen)
+SETTINGS = Path(os.environ.get('APPDATA') or Path.home()) / 'IMU_Heater_Monitor' / 'settings.json'
 POLL_MS = 500
 PLOT_EVERY_S = 1.0
 SLOW_EVERY_S = 2.0            # metrics, events, source list
@@ -48,6 +56,34 @@ EXPORT_KEYS = ['source', 'segment', 'cycle', 'controller', 'start_s', 'duration_
                'settle_s', 'overshoot_K', 'peak_c', 'end_c', 'ss_mean_K', 'ss_rms_K', 'dist_max_K',
                'dist_rms_K', 'in_band_s', 'iae_Ks',
                'itae_Ks2', 'duty_mean_pct', 'duty_V2_s', 'energy_J']
+
+
+def load_settings():
+    try:
+        return json.loads(SETTINGS.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+def save_settings(**values):
+    try:
+        SETTINGS.parent.mkdir(parents=True, exist_ok=True)
+        SETTINGS.write_text(json.dumps({**load_settings(), **values}, indent=2), encoding='utf-8')
+    except OSError:
+        pass
+
+
+def default_data_root():
+    """The repo's data/: beside the source tree, or above the packaged exe
+    (dist/IMU_Heater_Monitor/), else the last one chosen in the window."""
+    if not FROZEN:
+        return ROOT / 'data'
+    here = Path(sys.executable).resolve().parent
+    for folder in [here, *here.parents][:5]:
+        if (folder / 'data').is_dir():
+            return folder / 'data'
+    saved = load_settings().get('data_root')
+    return Path(saved) if saved and Path(saved).is_dir() else here / 'data'
 
 
 def fmt(value, digits=2):
@@ -85,6 +121,8 @@ class Monitor:
         self._last_plot = self._last_slow = 0.0
         self._dirty = True
         self._job = None
+        self.settings = load_settings()
+        self.export_opts = px.ExportOptions.from_dict(self.settings.get('export'))
         root.title('IMU Heater Monitor')
         self.scale = root.winfo_fpixels('1i') / 96.0     # >1 on a scaled (125-200 %) display
         root.geometry(f'{int(root.winfo_screenwidth() * .9)}x{int(root.winfo_screenheight() * .85)}+20+20')
@@ -125,6 +163,7 @@ class Monitor:
         self.source_box.bind('<<ComboboxSelected>>', self._pick_source)
         ttk.Button(top, text='Làm mới', command=self.refresh_sources).pack(side='left')
         ttk.Button(top, text='Mở thư mục…', command=self._browse).pack(side='left', padx=4)
+        ttk.Button(top, text='Xuất đồ thị…', command=lambda: ExportDialog(self)).pack(side='left')
         ttk.Checkbutton(top, text='Theo phiên mới nhất', variable=self.follow).pack(side='left', padx=6)
         ttk.Label(top, text='Cửa sổ:').pack(side='left')
         box = ttk.Combobox(top, state='readonly', width=8, values=list(WINDOWS), textvariable=self.window)
@@ -280,9 +319,16 @@ class Monitor:
 
     def open_path(self, path):
         try:
-            self.open_source(source_for(path))
+            source = source_for(path)
         except FileNotFoundError as exc:
             messagebox.showerror('Không mở được', str(exc))
+            return
+        # A folder from another data/ tree: list that tree from now on, and remember it.
+        data = next((p for p in source.path.parents if p.name.lower() == 'data'), None)
+        if data and data.resolve() != self.data_root.resolve():
+            self.data_root = data
+            save_settings(data_root=str(data))
+        self.open_source(source)
 
     def open_source(self, source):
         self.session = Session(source)
@@ -497,10 +543,173 @@ class Monitor:
         if path:
             write_metrics_csv(path, rows, self.session_name())
 
+    def selected_segments(self):
+        chosen = {int(self.metric_tree.item(i, 'values')[0]) for i in self.metric_tree.selection()}
+        return [m for m in self.segments if m['segment'] in chosen]
+
+    def view_range(self):
+        """Time range shown on screen, seconds from the first sample."""
+        return tuple(self.ax_t.get_xlim())
+
     def close(self):
         if self._job:
             self.root.after_cancel(self._job)
         self.root.destroy()
+
+
+class ExportDialog:
+    """Report figures: what, which time range, look, size and format; preview, then save."""
+
+    RANGES = [('all', 'Toàn phiên'), ('view', 'Khung đang xem trên màn hình'),
+              ('segments', 'Từng đoạn sấy chọn ở tab Chỉ tiêu (mỗi đoạn một file; không chọn = tất cả)')]
+
+    def __init__(self, app):
+        self.app = app
+        o = app.export_opts
+        self.win = win = tk.Toplevel(app.root)
+        win.title('Xuất đồ thị')
+        win.transient(app.root)
+        win.resizable(False, False)
+        self.what = tk.StringVar(value='session' if app.session or not app.compare else 'compare')
+        self.range = tk.StringVar(value=app.settings.get('export_range', 'all'))
+        self.flags = {k: tk.BooleanVar(value=getattr(o, k))
+                      for k in ('show_mcu', 'show_duty', 'show_vbat', 'show_band', 'with_csv')}
+        self.nums = {k: tk.StringVar(value=f'{getattr(o, k):g}') for k in ('width_cm', 'height_cm', 'dpi', 'font_pt')}
+        self.lang = tk.StringVar(value={'vi': 'Tiếng Việt', 'en': 'English'}[o.lang])
+        self.fmt = tk.StringVar(value=o.fmt.upper())
+        self.title = tk.StringVar(value=o.title)
+
+        f = ttk.Frame(win, padding=12)
+        f.pack(fill='both')
+        r = 0
+
+        def head(text):
+            nonlocal r
+            ttk.Label(f, text=text, font=('Segoe UI', 9, 'bold')).grid(row=r, column=0, columnspan=4,
+                                                                      sticky='w', pady=(10 if r else 0, 2))
+            r += 1
+
+        head('Nội dung')
+        for value, text in (('session', f'Phiên đang mở: {app.session_name() or "—"}'),
+                            ('compare', f'Bảng so sánh ({len(app.compare)} đoạn)')):
+            ttk.Radiobutton(f, text=text, value=value, variable=self.what).grid(row=r, column=0, columnspan=4, sticky='w')
+            r += 1
+        head('Phạm vi thời gian (với phiên)')
+        for value, text in self.RANGES:
+            ttk.Radiobutton(f, text=text, value=value, variable=self.range).grid(row=r, column=0, columnspan=4, sticky='w')
+            r += 1
+        head('Hiển thị')
+        for k, (key, text) in enumerate((('show_mcu', 'Nhiệt MCU'), ('show_duty', 'Panel duty'),
+                                         ('show_vbat', 'Panel VCC_IN'), ('show_band', 'Dải ±0,5 °C'))):
+            ttk.Checkbutton(f, text=text, variable=self.flags[key]).grid(row=r, column=k, sticky='w', padx=(0, 10))
+        r += 1
+        head('Định dạng')
+        ttk.Label(f, text='Nhãn').grid(row=r, column=0, sticky='w')
+        ttk.Combobox(f, values=['Tiếng Việt', 'English'], textvariable=self.lang, state='readonly',
+                     width=11).grid(row=r, column=1, sticky='w')
+        ttk.Label(f, text='Kiểu file').grid(row=r, column=2, sticky='w')
+        ttk.Combobox(f, values=[x.upper() for x in px.FORMATS], textvariable=self.fmt, state='readonly',
+                     width=6).grid(row=r, column=3, sticky='w')
+        r += 1
+        for k, (key, text) in enumerate((('width_cm', 'Rộng (cm)'), ('height_cm', 'Cao (cm)'),
+                                         ('dpi', 'DPI'), ('font_pt', 'Cỡ chữ (pt)'))):
+            ttk.Label(f, text=text).grid(row=r + k // 2, column=(k % 2) * 2, sticky='w', pady=1)
+            ttk.Entry(f, textvariable=self.nums[key], width=8).grid(row=r + k // 2, column=(k % 2) * 2 + 1, sticky='w')
+        r += 2
+        ttk.Label(f, text='Tiêu đề').grid(row=r, column=0, sticky='w')
+        ttk.Entry(f, textvariable=self.title, width=44).grid(row=r, column=1, columnspan=3, sticky='we')
+        r += 1
+        ttk.Checkbutton(f, text='Kèm file CSV dữ liệu của đúng khoảng đã vẽ', variable=self.flags['with_csv']).grid(
+            row=r, column=0, columnspan=4, sticky='w', pady=(6, 0))
+        r += 1
+        bar = ttk.Frame(f)
+        bar.grid(row=r, column=0, columnspan=4, sticky='e', pady=(12, 0))
+        ttk.Button(bar, text='Xem trước', command=self.preview).pack(side='left')
+        ttk.Button(bar, text='Lưu…', command=self.save).pack(side='left', padx=6)
+        ttk.Button(bar, text='Đóng', command=win.destroy).pack(side='left')
+
+    def options(self):
+        try:
+            nums = {k: float(v.get().replace(',', '.')) for k, v in self.nums.items()}
+        except ValueError:
+            raise ValueError('Kích thước, DPI và cỡ chữ phải là số.')
+        if not (2 <= nums['width_cm'] <= 60 and 2 <= nums['height_cm'] <= 60 and 50 <= nums['dpi'] <= 1200
+                and 4 <= nums['font_pt'] <= 24):
+            raise ValueError('Rộng/cao 2–60 cm, DPI 50–1200, cỡ chữ 4–24 pt.')
+        return px.ExportOptions(width_cm=nums['width_cm'], height_cm=nums['height_cm'], dpi=int(nums['dpi']),
+                                font_pt=nums['font_pt'], lang='en' if self.lang.get() == 'English' else 'vi',
+                                fmt=self.fmt.get().lower(), title=self.title.get().strip(),
+                                **{k: v.get() for k, v in self.flags.items()})
+
+    def _check(self):
+        if self.what.get() == 'compare' and not self.app.compare:
+            raise ValueError('Bảng so sánh đang trống: thêm đoạn từ tab Chỉ tiêu trước.')
+        if self.what.get() == 'session' and not (self.app.session and len(self.app.session.trace)):
+            raise ValueError('Chưa mở phiên nào có dữ liệu.')
+
+    def _figure(self, opts):
+        """The first figure the save would write (preview)."""
+        app = self.app
+        if self.what.get() == 'compare':
+            return px.compare_figure(app.compare, opts)
+        s = app.session
+        spans = px.heating_spans_s(s.trace, app.segments)
+        if self.range.get() == 'segments':
+            segs = app.selected_segments() or app.segments
+            if not segs:
+                raise ValueError('Phiên chưa có đoạn sấy nào.')
+            t = s.trace.array('t') - s.trace.t[0]
+            start, end = t[segs[0]['i0']], t[segs[0]['i1']]
+            return px.session_figure(s.trace, s.setpoint(), s.band(), opts, (start - 5, end + 30), start, spans)
+        view = app.view_range() if self.range.get() == 'view' else None
+        return px.session_figure(s.trace, s.setpoint(), s.band(), opts, view, 0.0, spans)
+
+    def preview(self):
+        try:
+            self._check()
+            opts = self.options()
+            opts.dpi = int(96 * self.app.scale)       # true physical size on this screen
+            fig = self._figure(opts)
+        except ValueError as exc:
+            messagebox.showerror('Xuất đồ thị', str(exc), parent=self.win)
+            return
+        top = tk.Toplevel(self.win)
+        top.title(f'Xem trước — {opts.width_cm:g} × {opts.height_cm:g} cm')
+        canvas = FigureCanvasTkAgg(fig, master=top)
+        canvas.draw()
+        canvas.get_tk_widget().pack()
+
+    def save(self):
+        app = self.app
+        try:
+            self._check()
+            opts = self.options()
+        except ValueError as exc:
+            messagebox.showerror('Xuất đồ thị', str(exc), parent=self.win)
+            return
+        what, mode = self.what.get(), self.range.get()
+        stem = 'so_sanh' if what == 'compare' else f"{app.session_name().replace('/', '_')}_{mode}"
+        path = filedialog.asksaveasfilename(parent=self.win, defaultextension='.' + opts.fmt,
+                                            initialdir=app.settings.get('export_dir') or str(app.data_root),
+                                            initialfile=f'{stem}.{opts.fmt}',
+                                            filetypes=[(x.upper(), '*.' + x) for x in px.FORMATS])
+        if not path:
+            return
+        try:
+            if what == 'compare':
+                written = px.export_compare(app.compare, path, opts)
+            else:
+                written = px.export_session(app.session, path, opts, mode, view=app.view_range(),
+                                            segments=app.selected_segments() or None)
+        except (OSError, ValueError) as exc:
+            messagebox.showerror('Xuất đồ thị', str(exc), parent=self.win)
+            return
+        app.export_opts = opts
+        app.settings.update(export=opts.to_dict(), export_dir=str(Path(path).parent), export_range=mode)
+        save_settings(export=opts.to_dict(), export_dir=str(Path(path).parent), export_range=mode)
+        names = '\n'.join(p.name for p in written[:12]) + ('\n…' if len(written) > 12 else '')
+        messagebox.showinfo('Xuất đồ thị', f'Đã lưu {len(written)} file vào\n{Path(path).parent}\n\n{names}',
+                            parent=self.win)
 
 
 def extra_cols(extra):
@@ -515,12 +724,52 @@ def write_metrics_csv(path, rows, source=''):
             writer.writerow({'source': source, **row})
 
 
+def export_cli(args):
+    """--export: figure(s) of one log folder, no window. Prints the written paths."""
+    session = Session(source_for(args.folder))
+    session.poll(CHUNK_BYTES)
+    while session.behind():
+        session.poll(CHUNK_BYTES)
+    try:
+        width, height = (float(v) for v in args.size.lower().split('x'))
+    except ValueError:
+        raise SystemExit(f'--size {args.size}: expected WIDTHxHEIGHT in cm, e.g. 16x10')
+    suffix = Path(args.export).suffix.lower().lstrip('.')
+    opts = px.ExportOptions(width_cm=width, height_cm=height, dpi=args.dpi, font_pt=args.font, lang=args.lang,
+                            fmt=suffix if suffix in px.FORMATS else 'png', show_mcu=args.mcu,
+                            show_duty=not args.no_duty, show_vbat=args.vbat, title=args.title, with_csv=args.csv)
+    for path in px.export_session(session, args.export, opts, mode=args.range):
+        print(path)
+    return 0
+
+
 def main():
+    # The windowed exe has no console: give print/argparse somewhere to write.
+    for name in ('stdout', 'stderr'):
+        if getattr(sys, name) is None:
+            setattr(sys, name, open(os.devnull, 'w', encoding='utf-8'))
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('folder', nargs='?', help='log folder to open (default: newest under --data)')
-    ap.add_argument('--data', default=str(ROOT / 'data'), help='data root to list sessions from')
+    ap.add_argument('--data', default=str(default_data_root()), help='data root to list sessions from')
     ap.add_argument('--no-follow', action='store_true', help='do not jump to new sessions')
+    g = ap.add_argument_group('export without a window')
+    g.add_argument('--export', metavar='FILE', help='write FOLDER as a .png/.pdf/.svg figure and exit')
+    g.add_argument('--range', choices=['all', 'segments'], default='all',
+                   help="'segments': one file per heating segment, x from heater on")
+    g.add_argument('--size', default='16x10', help='width x height in cm (default 16x10)')
+    g.add_argument('--dpi', type=int, default=300)
+    g.add_argument('--font', type=float, default=9.0, help='font size in pt')
+    g.add_argument('--lang', choices=['vi', 'en'], default='vi', help='axis labels')
+    g.add_argument('--title', default='')
+    g.add_argument('--vbat', action='store_true', help='add the VCC_IN panel')
+    g.add_argument('--mcu', action='store_true', help='add the MCU temperature (noisy, off by default)')
+    g.add_argument('--no-duty', action='store_true')
+    g.add_argument('--csv', action='store_true', help='also write the plotted samples as CSV')
     args = ap.parse_args()
+    if args.export:
+        if not args.folder:
+            ap.error('--export needs a log FOLDER')
+        return export_cli(args)
     if sys.platform == 'win32':
         try:   # sharp text on scaled displays instead of a bitmap-stretched window
             import ctypes

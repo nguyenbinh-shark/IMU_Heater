@@ -114,17 +114,22 @@ kế hoạch.
   2 / 3,5 / 5 % sẽ xác lập khoảng 53 / 67 / 80 °C, vượt ngưỡng ngắt 60 °C. 1,5 % cho khoảng
   +14 K, còn dư cho mode chậm của board. 30 phút đủ thấy mode nhanh (vài τ trong 1 phút) và
   phần lớn mode chậm, mà nền board trôi khoảng 0,7 K trong 30 phút của phiên heat.
-- **Phân tích**:
+- **Phân tích** (từ thư mục gốc repo):
   ```bash
-  python identify.py --fit <phiên>/00_* <phiên>/01_* <phiên>/02_* --val <phiên>/03_* \
-                     --r-heater <Ω đo được> --out ../data/identified
+  python bench/identify_logs.py --fit data/<phiên>/00_* data/<phiên>/01_* data/<phiên>/02_* \
+                                --val data/<phiên>/03_* data/heat/20261022_195804 --r-heater <Ω đo được>
   ```
+  Script so sánh FOPDT, 2 nút và 3 nút, xuất hình, bảng LaTeX, `identified_params.json` và `report.md` vào
+  `data/identified/<thời_điểm>/`. Nhận dạng sơ bộ chỉ từ log xung sấy ngày 22/10 đã có ở
+  [data/identified/20261022_212237](../data/identified/20261022_212237/report.md): đường nhanh xác định tốt, còn từng
+  tham số của đường chậm qua board thì không. Bước dài của E1 là để khẳng định đường chậm và hệ số khuếch đại tĩnh.
+  Nên giữ phiên 20 chu kỳ làm dữ liệu kiểm chứng: mô hình fit trên bước dài phải dự đoán đúng cả xung ngắn.
 - **Đưa vào bài**:
   - Hình đo so với mô hình cho cả 3 bước và bậc thang.
-  - Bảng tham số.
+  - Bảng tham số với khoảng tin cậy, và mục khả năng nhận dạng (tham số nào không xác định được).
   - Fit % trên bộ fit và **bộ kiểm chứng**.
-  - So sánh với FOPDT. Trên rig giả, FOPDT chỉ đạt ~80 % so với ~99 % của mô hình 3 nút: đó
-    là lý do dùng mô hình grey-box.
+  - So sánh với FOPDT. Trên dữ liệu thật ngày 22/10, FOPDT đạt 89,5 % so với 93,6 % của mô hình 3 nút
+    trên tập kiểm chứng: đó là lý do dùng mô hình grey-box.
 - **Đạt khi**: fit % trên bộ kiểm chứng ≥ 90 %, phần dư không có xu hướng rõ.
 
 ### E2. Đặc tính quạt (`E2_fan.json`)

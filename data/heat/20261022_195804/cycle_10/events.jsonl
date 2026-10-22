@@ -1,0 +1,5 @@
+{"event": "heat_start", "cycle": 10, "tick_ms": 1914372, "baseline_c": 33.00537109375, "firmware_boost": true}
+{"event": "firmware_plan", "cycle": 10, "tick_ms": 1914372, "full_power_ms": 2394, "u_hold": 0.15461377799510956, "start_tick_ms": 1914397}
+{"event": "hold_start", "cycle": 10, "tick_ms": 1919310, "temperature_c": 39.875}
+{"event": "heater_off", "cycle": 10, "tick_ms": 1924423, "temperature_c": 39.875, "off_tick_ms": 1924510}
+{"event": "cycle_completed", "cycle": 10, "tick_ms": 2035620, "completed_cycles": 10, "cooldown_confirm_s": 111.11, "idle_mean_c": 33.07830739299611}

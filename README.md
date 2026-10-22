@@ -36,6 +36,8 @@ python tests/test_heat_cycles_offline.py  # heat_cycles.py chạy trọn trên b
 python tests/test_heat_safety.py        # ngưỡng an toàn và đường tắt sấy
 python tests/test_plan_checks.py        # run_plan chặn duty hở vòng quá nóng / tham số tune giả định
 python tests/test_monitor.py            # đọc log realtime, chỉ tiêu, cửa sổ monitor
+python tests/test_plot_export.py        # xuất đồ thị PNG/PDF/SVG, CSV, dòng lệnh, hộp thoại
+python tests/test_identify_logs.py      # nhận dạng tìm lại tham số đã biết trên dữ liệu giả
 
 # 2. Build firmware (WSL)
 cd firmware && make -j8                 # build/imu_heater_rig.hex
@@ -58,14 +60,49 @@ Trên Windows có thể mở [run_monitor.cmd](run_monitor.cmd). App chỉ đọ
 - **Đồ thị**: IMU + MCU + điểm đặt ±0,5 °C, duty, VCC_IN. Vùng tô màu là các đoạn đang sấy. Cửa sổ thời gian chọn 1 phút–1 giờ hoặc toàn bộ; dùng toolbar để zoom thì tự cuộn tạm dừng.
 - **Chỉ tiêu**: mỗi đoạn sấy (chế độ ≠ IDLE) một dòng: thời điểm vào dải, xác lập, vọt lố, đỉnh, sai số xác lập (TB/RMS), nhiễu max, thời gian trong dải, IAE, duty trung bình, năng lượng (nhập R sấy). Xác lập/vọt lố/nhiễu dùng chung định nghĩa với `analyze_runs.py`.
 - **So sánh**: chọn dòng từ các phiên khác nhau, ví dụ PC boost với FW boost, để vẽ chồng tính từ lúc bắt đầu sấy, kèm bảng chỉ tiêu và xuất CSV.
+- **Xuất đồ thị…**: hình cho báo cáo/bài báo, gồm phiên đang mở (toàn phiên, khung đang xem, hoặc mỗi đoạn sấy một file với trục thời gian tính từ lúc bật sấy) hoặc bảng so sánh. Xuất PNG/PDF/SVG theo kích thước cm và DPI, nhãn tiếng Việt hoặc tiếng Anh, tùy chọn panel duty/VCC_IN, nhiệt MCU (mặc định tắt vì nhiễu), kèm CSV dữ liệu đúng khoảng đã vẽ. PDF/SVG giữ chữ dạng văn bản. Có nút xem trước; tùy chọn lần trước được nhớ.
+
+Xuất không mở cửa sổ (chạy hàng loạt):
+
+```bash
+python bench/monitor.py data/heat/20261022_145715 --export hinh/fw_boost.pdf --range segments --lang en --size 8.5x6 --csv
+```
+
+### Bản .exe (không cần Python)
+
+```bat
+build_monitor_app.cmd      :: tạo dist\IMU_Heater_Monitor\IMU_Heater_Monitor.exe (~95 MB, cần PyInstaller)
+```
+
+Mở `dist\IMU_Heater_Monitor\IMU_Heater_Monitor.exe`. File .exe tự tìm thư mục `data\` bằng cách đi ngược lên từ chỗ nó nằm, nên để `dist\` trong repo. Nếu chép cả thư mục `IMU_Heater_Monitor\` sang máy khác, chọn thư mục log một lần bằng "Mở thư mục…"; app sẽ nhớ thư mục `data\` đó. Các tham số dòng lệnh giống `monitor.py`, kể cả `--export`. `dist\` và `build\` không đưa vào git.
+
+## Nhận dạng mô hình (cho bài báo)
+
+```bash
+python bench/identify_logs.py                        # fit phiên 20 chu kỳ, kiểm chứng 5 phiên còn lại
+python bench/identify_logs.py --r-heater <Ω đo được> --room <°C phòng>
+python bench/identify_logs.py --fit data/<E1>/00_* data/<E1>/01_* data/<E1>/02_* --val data/<E1>/03_*
+```
+
+So sánh 3 cấu trúc: FOPDT (M1), 2 nút (M2), 3 nút như `sim/plant.py` (M3). Fit bằng bình phương tối thiểu phi tuyến
+trên mô phỏng ZOH chính xác; phiên kiểm chứng chỉ ước lượng lại nhiệt nền. Báo cáo gồm fit %, RMSE, sai số đỉnh, AIC,
+khoảng tin cậy 95 % (hiệu chỉnh theo tự tương quan của phần dư) và phân tích khả năng nhận dạng. Xuất ra
+`data/identified/<thời_điểm>/`: hình PDF/PNG nhãn tiếng Anh theo cỡ cột Elsevier, `table_params.tex` và `table_models.tex`
+(booktabs), CSV, `identified_params.json` (dùng cho `sim/tune.py --plant`), và `report.md` (phương pháp, kết quả, giới
+hạn, đoạn văn mẫu tiếng Anh). Đọc được cả log ST-Link và log `run_plan.py` (E1).
+
+Kết quả sơ bộ ([báo cáo](data/identified/20261022_212237/report.md)): M3 có AIC nhỏ nhất, fit 93,6 % trên các phiên
+kiểm chứng (RMSE 0,123 K, sai số đỉnh 0,085 K), so với 89,5 % của FOPDT. Hằng số thời gian 0,77 s (lõi IMU), 13,3 s (vùng
+sấy) và khoảng 600 s (board, chưa xác định chặt). Đường chậm qua board không nhận dạng riêng từng tham số được vì dữ liệu
+chỉ có xung sấy ngắn; cần E1. R sấy chưa đo nên đang dùng 28,8 Ω.
 
 ## Trạng thái
 
 | Phần | Trạng thái |
 |---|---|
-| Mô phỏng + tối ưu + Monte Carlo | Chạy được. Tham số nhiệt **giả định**, lệch xa board thật (1 % duty: giả định +5,3 K xác lập, đo được ~+9 K với τ ≈ 15 s). Tham số đã tune chưa dùng được trên board; `run_plan.py` từ chối kế hoạch dùng `tuned` cho tới khi chạy `tune.py --plant` với mô hình nhận dạng từ E1/E2 |
+| Mô phỏng + tối ưu + Monte Carlo | Chạy được. Tham số mặc định trong `plant.py` là **giả định**, lệch xa board thật (1 % duty: giả định +5,3 K xác lập, đo được ~+11 K với τ ≈ 13 s). Đã có mô hình nhận dạng sơ bộ từ log ngày 22/10 ([báo cáo](data/identified/20261022_212237/report.md)): đường nhanh xác định tốt, đường chậm qua board cần E1. Tham số `tuned_params.json` hiện có vẫn tune trên mô hình giả định; `run_plan.py` từ chối kế hoạch dùng `tuned` cho tới khi chạy `tune.py --plant` |
 | Bộ điều khiển C | Trùng bản Python, sai lệch ≤ 1.5e-6 (`tests/test_controllers_c.py`) |
-| Firmware | Đã nạp, verify và thử trên STM32H723 ngày 22/10/2026. Ở VCC_IN ≈24,06 V, PWM 1% làm BMI088 tăng từ 31,9 lên 39,9 °C trong ≈33 s; tắt sấy thì nguội. Không báo lỗi cảm biến. Chưa kiểm chứng giữ nhiệt vòng kín/E1–E4. Xem [biên bản kiểm tra](docs/04_kiem_tra_board.md). Bản 0.2.0 trong repo (khởi động nhanh `BOOST`, ngắt khi nhiệt độ đứng, ngắt dự phòng theo MCU, NMI tắt sấy) **mới build và test offline, chưa nạp** |
+| Firmware | Đã nạp, verify và thử trên STM32H723 ngày 22/10/2026. Ở VCC_IN ≈24,06 V, PWM 1% làm BMI088 tăng từ 31,9 lên 39,9 °C trong ≈33 s; tắt sấy thì nguội. Không báo lỗi cảm biến. Chưa kiểm chứng giữ nhiệt vòng kín/E1–E4. Xem [biên bản kiểm tra](docs/04_kiem_tra_board.md). Bản 0.2.0 (khởi động nhanh `BOOST`, ngắt khi nhiệt độ đứng, ngắt dự phòng theo MCU, NMI tắt sấy) đã nạp ngày 22/10 và chạy 23 chu kỳ boost trên firmware ([data/heat](data/heat/README.md): `20261022_145715`, `20261022_195804`) |
 | Script thí nghiệm + phân tích | Đã chạy trọn trên rig giả. Trên dữ liệu giả, nhận dạng tìm lại tham số đúng trong ~1–2 % |
 
 Thử nhanh bổ sung trên board thực: từ 33 °C, đạt dải **40 °C ±0,5 °C sau 3,78 s** và ở trong dải đến hết cửa sổ điều khiển 90 s. Thuật toán của lần thử đó chạy trên PC qua ST-Link; bản hẹn giờ trên MCU có trong firmware 0.2.0 nhưng chưa thử trên board. Xem [kết quả, giới hạn và bản firmware](docs/05_on_dinh_nhanh_40C.md).

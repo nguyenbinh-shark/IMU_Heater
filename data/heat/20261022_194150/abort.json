@@ -1,0 +1,8 @@
+{
+  "code": "RuntimeError",
+  "error": "RuntimeError: xPack Open On-Chip Debugger 0.12.0-01004-g9ea7f3d64-dirty (2023-01-30-15:04)\nLicensed under GNU GPL v2\nFor bug reports, read\n\thttp://openocd.org/doc/doxygen/bugs.html\nInfo : auto-selecting first available session transport \"hla_swd\". To override use 'transport select <transport>'.\nInfo : The selected transport took over low-level target control. The results might differ compared to plain JTAG/SWD\nadapter speed: 1000 kHz\n\nInfo : clock speed 1000 kHz\nInfo : STLINK V2J37S7 (API v2) VID:PID 0483:3748\nInfo : Target voltage: 3.193167\nError: init mode failed (unable to connect to the target)\n\n\n",
+  "last_sample": null,
+  "time_utc": "2026-10-22T12:41:52.992970+00:00",
+  "shutdown_error": false,
+  "final_off_recorded": false
+}

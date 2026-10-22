@@ -1,0 +1,49 @@
+{
+  "params": {
+    "r_heater": 28.8,
+    "duty_max": 0.05,
+    "duty_abs": 0.07,
+    "v_nom": 24.0,
+    "c_h": 0.2627930278146022,
+    "c_i": 0.05,
+    "c_b": 24.80907528209656,
+    "r_hi": 18.485134468883906,
+    "r_ha": 151.9842235113924,
+    "r_hb": 58.75828371503483,
+    "r_ba": 26.57985622417893,
+    "p_self": 0.0
+  },
+  "k_fan": null,
+  "delay_s": 0.292896261422899,
+  "structure": "M3 three-node (sim/plant.py)",
+  "r_heater_measured": false,
+  "room_c": null,
+  "sources": [
+    "heat/20261022_195804",
+    "heat/20261022_133418",
+    "heat/20261022_145715",
+    "cooldown_20261022_131137",
+    "fast_settle_20261022_120153",
+    "stlink_20261022_115648"
+  ],
+  "note": "p_self is 0 unless --room is given: the sim ambient then means the idle board temperature. Without --r-heater the capacitances/resistances hold for R = 28.8 ohm.",
+  "other_models": {
+    "M1": {
+      "q": {
+        "K": 41.941135768201974,
+        "tau": 13.78747821858555
+      },
+      "delay_s": 0.9895208764838862
+    },
+    "M2": {
+      "q": {
+        "c_f": 0.32736484224153467,
+        "c_b": 44.103704734658834,
+        "r_fb": 60.76185665658968,
+        "r_fa": 144.81449796122325,
+        "r_ba": 12.657352771203593
+      },
+      "delay_s": 0.8880627510457839
+    }
+  }
+}

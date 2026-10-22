@@ -11,3 +11,4 @@ Makefile text eol=lf
 *.pdf binary
 *.png binary
 *.zip binary
+*.cmd text eol=crlf

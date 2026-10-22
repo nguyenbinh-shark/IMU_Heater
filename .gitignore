@@ -10,3 +10,6 @@ tests/build/
 !/data/schematic_reference/
 !/data/cooldown_20261022_131137/
 !/data/heat/
+!/data/identified/
+/dist/
+/build/
