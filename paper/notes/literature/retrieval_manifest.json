@@ -1,0 +1,83 @@
+[
+  {
+    "name": "bmi088.pdf",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf",
+    "accessed": "2026-10-23",
+    "status": 200,
+    "bytes": 1368590,
+    "content_type": "application/pdf",
+    "sha256": "53ab734dba49ac202fa6182fc2b545df6c6d7459c9fec6e851a1209e6bac417e",
+    "pages": 62
+  },
+  {
+    "name": "tdkpcb.pdf",
+    "url": "https://invensense.tdk.com/wp-content/uploads/2023/05/an-000393_imu-pcb-design-and-mems-assembly-guidelines.pdf",
+    "accessed": "2026-10-23",
+    "status": 404,
+    "bytes": 113556,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "name": "tipcb.pdf",
+    "url": "https://www.ti.com/lit/an/snoa967a/snoa967a.pdf",
+    "accessed": "2026-10-23",
+    "status": 200,
+    "bytes": 5710777,
+    "content_type": "application/pdf",
+    "sha256": "3c2c74a2beed373682b2e5eb7820f418c0c0fce13656483c2962cbcc740f065a",
+    "pages": 22
+  },
+  {
+    "name": "djitypec.pdf",
+    "url": "https://rm-static.djicdn.com/tem/35228/RoboMaster%20Development%20Board%20Type%20C%20User%20Manual.pdf",
+    "accessed": "2026-10-23",
+    "status": 200,
+    "bytes": 1804493,
+    "content_type": "application/pdf",
+    "sha256": "2f94ecd8558a065c90b56741047c2b5f3d363323e4973d27a0f526a9651603ef",
+    "pages": 21
+  },
+  {
+    "name": "djicode.c",
+    "url": "https://raw.githubusercontent.com/RoboMaster/Development-Board-C-Examples/master/20.standard_robot/application/INS_task.c",
+    "accessed": "2026-10-23",
+    "status": 200,
+    "bytes": 21010,
+    "content_type": "application/octet-stream",
+    "sha256": "0a14536a46430c5adb222f09f6ad5141660123d4c8923a6ccaa11d51ecc425f5"
+  },
+  {
+    "name": "px4heater.cpp",
+    "url": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/main/src/drivers/heater/heater.cpp",
+    "accessed": "2026-10-23",
+    "status": 200,
+    "bytes": 20880,
+    "content_type": "text/plain; charset=utf-8",
+    "sha256": "9ea65156db2145497539af1425aac0e173300e27b573d0d4d326faf796566759"
+  },
+  {
+    "name": "taprootheater.html",
+    "url": "https://aruw.gitlab.io/controls/taproot/api/classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater.html",
+    "accessed": "2026-10-23",
+    "status": 200,
+    "bytes": 43560,
+    "content_type": "text/html; charset=utf-8",
+    "sha256": "b00895f03e58e93560e2acc6c4921fec9b1798a835acb1ad3c28c9b6c053781d"
+  },
+  {
+    "name": "duylan2010.pdf",
+    "url": "https://vjs.ac.vn/jst/article/download/1132/pdf(Vietnamese)",
+    "accessed": "2026-10-23",
+    "status": 200,
+    "bytes": 262583,
+    "content_type": "application/pdf",
+    "sha256": "6655d9bcf0131215ecf07a601b49a31e79f41240dd1aeef6c3a4b73ef5839743",
+    "pages": 14
+  },
+  {
+    "name": "tello2023.pdf",
+    "url": "https://revistas.unicomfacauca.edu.co/ojs/index.php/itc/article/download/396/322",
+    "accessed": "2026-10-23",
+    "error": "HTTPSConnectionPool(host='revistas.unicomfacauca.edu.co', port=443): Max retries exceeded with url: /ojs/index.php/itc/article/download/396/322 (Caused by ConnectTimeoutError(<HTTPSConnection(host='revistas.unicomfacauca.edu.co', port=443) at 0x1ca45ed82d0>, 'Connection to revistas.unicomfacauca.edu.co timed out. (connect timeout=45)'))"
+  }
+]

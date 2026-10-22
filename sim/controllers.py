@@ -98,10 +98,18 @@ class _IncrementalRuleController(Controller):
     """Shared PI-type (velocity form) skeleton for Fuzzy and HAC:
     en = sat(Ke*e), dn = sat(Kd*de/dt), u += Ku * f(en, dn), u in [0, 1].
     Clamping the accumulated u is the anti-windup. Rule table is the standard
-    7x7 Macvicar-Whelan PI table: output label = sat(i + j)."""
+    7x7 Macvicar-Whelan PI table: output label = sat(i + j).
+
+    Optional asymmetry theta_in, theta_out (params 5 and 6, default 0.5): the
+    neutral label W sits at theta on [0, 1], so the negative side spans
+    [-2 theta, 0] and the positive side [0, 2 (1 - theta)] in normalised
+    units. Zero error stays on W and maps to zero output; heating (e > 0) and
+    letting cool (e < 0) get different reach and resolution."""
 
     def __init__(self, params):
         self.ke, self.kd, self.ku = 10 ** params[0], 10 ** params[1], 10 ** params[2]
+        self.th_in, self.th_out = (params[5], params[6]) if len(params) >= 7 else (0.5, 0.5)
+        self.lo, self.hi = -2.0 * self.th_in, 2.0 * (1.0 - self.th_in)
         self.rate = RateEstimator()
 
     def reset(self, setpoint):
@@ -117,8 +125,8 @@ class _IncrementalRuleController(Controller):
             return self.u
         e = self.sp - y
         de = -self.rate.update(y)  # d(sp - y)/dt
-        en = min(max(self.ke * e, -1.0), 1.0)
-        dn = min(max(self.kd * de, -1.0), 1.0)
+        en = min(max(self.ke * e, self.lo), self.hi)
+        dn = min(max(self.kd * de, self.lo), self.hi)
         self.u = min(max(self.u + self.ku * self.infer(en, dn), 0.0), 1.0)
         return self.u
 
@@ -129,6 +137,11 @@ _RULE = np.clip(np.add.outer(np.arange(-3, 4), np.arange(-3, 4)), -3, 3) + 3  # 
 def _power_centers(gamma: float):
     k = np.arange(-3, 4) / 3.0
     return np.sign(k) * np.abs(k) ** gamma
+
+
+def _asymmetric(c, theta):
+    """Stretch symmetric centres on [-1, 1] to [-2 theta, 2 (1 - theta)]."""
+    return np.where(c < 0, c * 2.0 * theta, c * 2.0 * (1.0 - theta))
 
 
 def _tri_memberships(x: float, centers):
@@ -148,16 +161,21 @@ def _tri_memberships(x: float, centers):
 class FuzzyMamdaniPI(_IncrementalRuleController):
     """Mamdani FLC: triangular MFs, min AND, min implication, max aggregation,
     centroid defuzzification on a 201-point output universe.
-    params: [log10 Ke, log10 Kd, log10 Ku, gamma_in, gamma_out]; gamma = 1 gives
-    uniform labels, gamma > 1 packs labels near zero (finer action near setpoint)."""
+    params: [log10 Ke, log10 Kd, log10 Ku, gamma_in, gamma_out, theta_in, theta_out];
+    gamma = 1 gives uniform labels, gamma > 1 packs labels near zero (finer action
+    near setpoint); theta stretches the two sides apart as in HAC (5 parameters:
+    theta = 0.5, symmetric)."""
 
     name = "Fuzzy"
-    bounds = [(-1.0, 1.5), (0.0, 3.0), (-3.0, -0.5), (0.4, 2.5), (0.4, 2.5)]
+    bounds = [(-1.0, 1.5), (0.0, 3.0), (-3.0, -0.5), (0.4, 2.5), (0.4, 2.5), (0.15, 0.85), (0.15, 0.85)]
     N_UNIVERSE = 201
 
     def __init__(self, params):
         super().__init__(params)
-        self.c_in = _power_centers(params[3])
+        self.c_in = _asymmetric(_power_centers(params[3]), self.th_in)
+        # Output MFs stay symmetric on [-1, 1]: a lopsided triangle's centroid is
+        # off its peak, so W would no longer give zero. theta_out scales the
+        # defuzzified value instead, one gain per side (as HAC's output mapping).
         c_out = _power_centers(params[4])
         z = np.linspace(-1.0, 1.0, self.N_UNIVERSE)
         self.z = z
@@ -179,7 +197,8 @@ class FuzzyMamdaniPI(_IncrementalRuleController):
         np.maximum.at(strength, _RULE.ravel(), fire.ravel())
         agg = np.max(np.minimum(self.out_mf, strength[:, None]), axis=0)
         s = agg.sum()
-        return float(agg @ self.z / s) if s > 0 else 0.0
+        y = float(agg @ self.z / s) if s > 0 else 0.0
+        return y * 2.0 * (self.th_out if y < 0 else 1.0 - self.th_out)
 
 
 def hedge_semantics(theta: float, alpha: float):
@@ -203,22 +222,25 @@ def hedge_semantics(theta: float, alpha: float):
 
 
 class HACPI(_IncrementalRuleController):
-    """Hedge-algebra controller: inputs mapped linearly to [0, 1], rule table
-    quantified to a semantic surface, output by bilinear interpolation on it.
-    params: [log10 Ke, log10 Kd, log10 Ku, alpha_in, alpha_out], theta = 0.5."""
+    """Hedge-algebra controller: inputs mapped linearly to [0, 1] with zero on
+    W = theta_in, rule table quantified to a semantic surface, output by
+    bilinear interpolation on it, read back with zero on W = theta_out.
+    params: [log10 Ke, log10 Kd, log10 Ku, alpha_in, alpha_out, theta_in, theta_out]
+    (5 parameters: theta = 0.5, symmetric). theta = fm(c-) is the fuzziness of
+    the negative generator, so theta != 0.5 makes the two sides unequal."""
 
     name = "HAC"
-    bounds = [(-1.0, 1.5), (0.0, 3.0), (-3.0, -0.5), (0.15, 0.85), (0.15, 0.85)]
+    bounds = [(-1.0, 1.5), (0.0, 3.0), (-3.0, -0.5), (0.05, 0.95), (0.05, 0.95), (0.15, 0.85), (0.15, 0.85)]
 
     def __init__(self, params):
         super().__init__(params)
-        self.s_in = hedge_semantics(0.5, params[3])
-        self.surface = hedge_semantics(0.5, params[4])[_RULE]
+        self.s_in = hedge_semantics(self.th_in, params[3])
+        self.surface = hedge_semantics(self.th_out, params[4])[_RULE]
 
     def infer(self, en, dn):
         g = self.s_in
-        xe = min(max((en + 1) / 2, g[0]), g[-1])
-        xd = min(max((dn + 1) / 2, g[0]), g[-1])
+        xe = min(max(self.th_in + en / 2, g[0]), g[-1])
+        xd = min(max(self.th_in + dn / 2, g[0]), g[-1])
         i = min(int(np.searchsorted(g, xe) - 1), 5) if xe > g[0] else 0
         j = min(int(np.searchsorted(g, xd) - 1), 5) if xd > g[0] else 0
         wi = (xe - g[i]) / (g[i + 1] - g[i])
@@ -226,7 +248,7 @@ class HACPI(_IncrementalRuleController):
         s = self.surface
         y = ((1 - wi) * (1 - wj) * s[i, j] + wi * (1 - wj) * s[i + 1, j]
              + (1 - wi) * wj * s[i, j + 1] + wi * wj * s[i + 1, j + 1])
-        return 2.0 * y - 1.0
+        return 2.0 * (y - self.th_out)
 
 
 TUNABLE = {"PI": PIController, "Fuzzy": FuzzyMamdaniPI, "HAC": HACPI}

@@ -1,0 +1,398 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        17
+      ]
+    ],
+    "date-time": "2026-10-17T16:27:57Z",
+    "timestamp": 1792254477758,
+    "version": "4.4.0"
+  },
+  "reference-count": 23,
+  "publisher": "Elsevier BV",
+  "issue": "8",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2008,
+            4,
+            1
+          ]
+        ],
+        "date-time": "2008-04-01T00:00:00Z",
+        "timestamp": 1207008000000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Fuzzy Sets and Systems"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2008,
+        4
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.fss.2007.11.001",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2007,
+        11,
+        30
+      ]
+    ],
+    "date-time": "2007-11-30T07:30:01Z",
+    "timestamp": 1196407801000
+  },
+  "page": "968-989",
+  "source": "Crossref",
+  "is-referenced-by-count": 38,
+  "title": [
+    "Optimal hedge-algebras-based controller: Design and application"
+  ],
+  "prefix": "10.1016",
+  "volume": "159",
+  "author": [
+    {
+      "given": "Nguyen Cat",
+      "family": "Ho",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Vu",
+      "family": "Nhu Lan",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Le",
+      "family": "Xuan Viet",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib1",
+      "doi-asserted-by": "crossref",
+      "unstructured": "B.D. Baets, E.E. Kerre, S. Nasuto, Measuring fuzziness: an evaluation problem, in: Proc. of Second Int. Symp. on Uncertainty Modeling and Analysis, April 25\u201328, 1993, pp. 65\u201372.",
+      "DOI": "10.1109/ISUMA.1993.366789"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib2",
+      "series-title": "A Course in Universal Algebra",
+      "author": "Burris",
+      "year": "1981"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib3",
+      "series-title": "The Practical Handbook of GENETIC ALGORITHMS",
+      "author": "Chambers",
+      "year": "2001"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib4",
+      "doi-asserted-by": "crossref",
+      "first-page": "617",
+      "DOI": "10.1016/j.fss.2004.11.011",
+      "article-title": "Genetic fuzzy logic controller: an iterative evolution algorithm with new encoding method",
+      "volume": "152",
+      "author": "Chiou",
+      "year": "2005",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib5",
+      "unstructured": "L. Fachao, S. Lianquin, L. Shuxin, A general model of fuzziness measure, in: Proc. 2004 Int. Conf. on Machine Learning and Cybernetic, vol. 3, 2004, pp. 1831\u20131835."
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib6",
+      "unstructured": "N.C. Ho, Fuzziness in structure of linguistic truth values: a foundation for development of fuzzy reasoning, in: Proc. Int. Symp. on Multiple-Valued Logic, May 26\u201328, 1987, Boston University, Boston, Massachusetts, IEEE Computer Society Press, 1987, pp. 325\u2013335."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.fss.2007.11.001_bib7",
+      "doi-asserted-by": "crossref",
+      "first-page": "436",
+      "DOI": "10.1016/j.fss.2006.09.013",
+      "article-title": "A topological completion of refined hedge algebras and a model of fuzziness of linguistic terms and hedges",
+      "volume": "158",
+      "author": "Ho",
+      "year": "2007",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib8",
+      "first-page": "1",
+      "article-title": "Hedges Algebras: An algebraic approach to domains of linguistic variables and their applicability",
+      "volume": "23",
+      "author": "Ho",
+      "year": "2006",
+      "journal-title": "ASEAN J. Sci. Technol. Development"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib9",
+      "unstructured": "N.C. Ho , V.N. Lan, L.X. Viet, An interpolative reasoning method based on Hedge Algebras and its application to a problem of fuzzy control, in: Proc. 10th WSEAS Int. on Computers, July 13\u201315, 2006, Vouliagmeni, Athens, Greece, pp. 526\u2013534."
+    },
+    {
+      "issue": "11",
+      "key": "10.1016/j.fss.2007.11.001_bib10",
+      "first-page": "2519",
+      "article-title": "Quantifying hedge algebras, interpolative reasoning method and its application to some problems of fuzzy control",
+      "volume": "5",
+      "author": "Ho",
+      "year": "2006",
+      "journal-title": "WSEAS Trans. Comput."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.fss.2007.11.001_bib11",
+      "doi-asserted-by": "crossref",
+      "first-page": "452",
+      "DOI": "10.1016/j.fss.2006.10.023",
+      "article-title": "Fuzziness measure on complete hedge algebras and quantifying semantics of terms in linear hedge algebras",
+      "volume": "158",
+      "author": "Ho",
+      "year": "2007",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib12",
+      "series-title": "Third Int. AIP Conf. Proc. on Computing Anticipatory Systems, CASYS\u201999",
+      "first-page": "98",
+      "article-title": "Ordered structure-based semantics of linguistic terms of linguistic variables and approximate reasoning",
+      "author": "Ho",
+      "year": "1999"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib13",
+      "doi-asserted-by": "crossref",
+      "first-page": "281",
+      "DOI": "10.1016/0165-0114(90)90002-N",
+      "article-title": "Hedge algebra: an algebraic approach to structures of sets of linguistic truth values",
+      "volume": "35",
+      "author": "Ho",
+      "year": "1990",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib14",
+      "doi-asserted-by": "crossref",
+      "first-page": "259",
+      "DOI": "10.1016/0165-0114(92)90237-X",
+      "article-title": "Extended algebra and their application to fuzzy logic",
+      "volume": "52",
+      "author": "Ho",
+      "year": "1992",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.fss.2007.11.001_bib15",
+      "doi-asserted-by": "crossref",
+      "first-page": "347",
+      "DOI": "10.1142/S0218488599000301",
+      "article-title": "Hedge algebras, linguistic-valued logic and their application to fuzzy reasoning",
+      "volume": "7",
+      "author": "Ho",
+      "year": "1999",
+      "journal-title": "Internat. J. Uncertainty, Fuzziness and Knowledge-Based Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib16",
+      "doi-asserted-by": "crossref",
+      "first-page": "197",
+      "DOI": "10.1016/0888-613X(93)90010-B",
+      "article-title": "Approximate reasoning by linear rule interpolation and general approximation",
+      "volume": "9",
+      "author": "Koczy",
+      "year": "1993",
+      "journal-title": "Internat. J. Approx. Reason."
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib17",
+      "doi-asserted-by": "crossref",
+      "first-page": "1182",
+      "DOI": "10.1109/TC.1977.1674779",
+      "article-title": "Application of fuzzy logic to approximate reasoning using linguistic synthesis",
+      "volume": "26",
+      "author": "Mamdani",
+      "year": "1977",
+      "journal-title": "IEEE Trans. Comput."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.fss.2007.11.001_bib18",
+      "doi-asserted-by": "crossref",
+      "first-page": "41",
+      "DOI": "10.1016/S0165-0114(97)00057-2",
+      "article-title": "About simple fuzzy control and fuzzy control based on fuzzy relation equations",
+      "volume": "101",
+      "author": "Pavlica",
+      "year": "1999",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib19",
+      "series-title": "Fuzzy Logic with Engineering Application",
+      "author": "Ross",
+      "year": "1997"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib20",
+      "doi-asserted-by": "crossref",
+      "first-page": "63",
+      "DOI": "10.1016/0165-0114(94)00337-7",
+      "article-title": "Reasoning conditions on Koczy's interpolative reasoning methods in sparse fuzzy rules bases",
+      "volume": "75",
+      "author": "Shi",
+      "year": "1995",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib21",
+      "doi-asserted-by": "crossref",
+      "unstructured": "H. Xiaoshu, X. Fanlun, Measures of fuzziness and entropy of fuzzy information, Intelligent Control and Automation, 2000, in: Proc. Third World Congress, vol. 4, 2000, pp. 2448\u20132452.",
+      "DOI": "10.1109/WCICA.2000.862480"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib22",
+      "doi-asserted-by": "crossref",
+      "first-page": "129",
+      "DOI": "10.1016/0165-0114(94)90082-5",
+      "article-title": "Aggregation operators and fuzzy systems modelling",
+      "volume": "67",
+      "author": "Yager",
+      "year": "1994",
+      "journal-title": "Fuzzy Sets and Systems"
+    },
+    {
+      "key": "10.1016/j.fss.2007.11.001_bib23",
+      "doi-asserted-by": "crossref",
+      "first-page": "199",
+      "DOI": "10.1016/0020-0255(75)90036-5",
+      "article-title": "The concept of linguistic variable and its application to approximate reasoning",
+      "volume": "8",
+      "author": "Zadeh",
+      "year": "1975",
+      "journal-title": "Inform. Sci."
+    }
+  ],
+  "container-title": [
+    "Fuzzy Sets and Systems"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0165011407005040?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0165011407005040?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        1,
+        22
+      ]
+    ],
+    "date-time": "2025-01-22T20:49:53Z",
+    "timestamp": 1737578993000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0165011407005040"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2008,
+        4
+      ]
+    ]
+  },
+  "references-count": 23,
+  "journal-issue": {
+    "issue": "8",
+    "published-print": {
+      "date-parts": [
+        [
+          2008,
+          4
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "S0165011407005040"
+  ],
+  "URL": "https://doi.org/10.1016/j.fss.2007.11.001",
+  "relation": {},
+  "ISSN": [
+    "0165-0114"
+  ],
+  "issn-type": [
+    {
+      "value": "0165-0114",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2008,
+        4
+      ]
+    ]
+  }
+}

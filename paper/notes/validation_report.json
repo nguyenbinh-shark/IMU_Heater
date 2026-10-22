@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "issues": [],
+  "pdf_pages": 20,
+  "abstract_source_words": 182,
+  "cited_keys": [
+    "anh2013",
+    "bmi088",
+    "chen2021",
+    "din2023",
+    "djicode",
+    "djitypec",
+    "duylan2010",
+    "holanviet2008",
+    "howechler1990",
+    "prikhodko2013",
+    "px4heater",
+    "taprootheater",
+    "tello2023",
+    "tipcb",
+    "xia2009"
+  ],
+  "bibliography_entries": 15,
+  "pdf_sha256": "d4b88ceae53e95b7262afaf41b2209c8b6b5f042f7106965bc7650342bd9c680",
+  "source_provenance": "generated/provenance.json",
+  "live_context_changes_since_snapshot": [
+    "sim/sim.py",
+    "sim/plant.py"
+  ],
+  "scope": "Draft validation only; does not validate hardware results or complete outstanding author decisions."
+}

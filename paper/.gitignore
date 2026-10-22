@@ -1,0 +1,10 @@
+# TeX build intermediates; retain main.pdf as the review artifact.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

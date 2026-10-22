@@ -1,0 +1,371 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class ImuHeater &mdash; mcb-project 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/collapsible-lists/js/CollapsibleLists.compressed.js?v=73120307"></script>
+      <script src="../_static/collapsible-lists/js/apply-collapsible-lists.js?v=660e4f45"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class LimitSwitchInterface" href="classtap_1_1communication_1_1sensors_1_1limit__switch_1_1_limit_switch_interface.html" />
+    <link rel="prev" title="Class Transform" href="classtap_1_1communication_1_1sensors_1_1imu_1_1_transform.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mcb-project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="library_root.html">Library API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="library_root.html#page-hierarchy">Page Hierarchy</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="library_root.html#full-api">Full API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="library_root.html#namespaces">Namespaces</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="library_root.html#classes-and-structs">Classes and Structs</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="struct_board_1_1_system_clock.html">Struct SystemClock</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1ballistics_1_1_abstract_kinematic_state.html">Struct AbstractKinematicState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1ballistics_1_1_second_order_kinematic_state.html">Struct SecondOrderKinematicState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1_c_m_s_i_s_mat.html">Template Struct CMSISMat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1_fuzzy_p_d_config.html">Struct FuzzyPDConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1_smooth_pid_config.html">Struct SmoothPidConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1transforms_1_1always__false.html">Template Struct always_false</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1transforms_1_1_intrinsic_euler_extractor.html">Template Struct IntrinsicEulerExtractor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1transforms_1_1_intrinsic_euler_extractor_3_01_axis_1_1_x_00_01_axis_1_1_y_00_01_axis_1_1_x_01_4.html">Template Struct IntrinsicEulerExtractor&lt; Axis::X, Axis::Y, Axis::X &gt;</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1transforms_1_1_intrinsic_euler_extractor_3_01_axis_1_1_x_00_01_axis_1_1_y_00_01_axis_1_1_z_01_4.html">Template Struct IntrinsicEulerExtractor&lt; Axis::X, Axis::Y, Axis::Z &gt;</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1transforms_1_1_intrinsic_euler_extractor_3_01_axis_1_1_z_00_01_axis_1_1_y_00_01_axis_1_1_x_01_4.html">Template Struct IntrinsicEulerExtractor&lt; Axis::Z, Axis::Y, Axis::X &gt;</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1algorithms_1_1transforms_1_1_orientation_1_1_transpose_proxy.html">Struct Orientation::TransposeProxy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1arch_1_1_profiler_1_1_profiler_data.html">Struct Profiler::ProfilerData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1sensors_1_1current_1_1_analog_current_sensor_1_1_config.html">Struct AnalogCurrentSensor::Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1sensors_1_1imu_1_1_abstract_i_m_u_1_1_imu_data.html">Struct AbstractIMU::ImuData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1sensors_1_1imu_1_1_orientation_1_1_transpose_proxy.html">Struct Orientation::TransposeProxy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_d_j_i_serial_1_1_frame_header.html">Struct DJISerial::FrameHeader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_d_j_i_serial_1_1_serial_message.html">Template Struct DJISerial::SerialMessage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_air_support_data.html">Struct Rx::AirSupportData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_chassis_data.html">Struct Rx::ChassisData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_custom_controller_data.html">Struct Rx::CustomControllerData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_damage_event.html">Struct Rx::DamageEvent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_dart_info.html">Struct Rx::DartInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_dart_station_info.html">Struct Rx::DartStationInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_event_data.html">Struct Rx::EventData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_game_data.html">Struct Rx::GameData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_ground_robot_positions.html">Struct Rx::GroundRobotPositions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_radar_info.html">Struct Rx::RadarInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_referee_warning_data.html">Struct Rx::RefereeWarningData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_robot_buff_status.html">Struct Rx::RobotBuffStatus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_robot_data.html">Struct Rx::RobotData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_robot_hp_data.html">Struct Rx::RobotHpData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_robot_hp_data_1_1_robot_hp.html">Struct RobotHpData::RobotHp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_robot_position.html">Struct Rx::RobotPosition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_sentry_info.html">Struct Rx::SentryInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_supplier_action.html">Struct Rx::SupplierAction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx_1_1_turret_data.html">Struct Rx::TurretData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_delete_graphic_layer_message.html">Struct Tx::DeleteGraphicLayerMessage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_graphic1_message.html">Struct Tx::Graphic1Message</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_graphic2_message.html">Struct Tx::Graphic2Message</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_graphic5_message.html">Struct Tx::Graphic5Message</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_graphic7_message.html">Struct Tx::Graphic7Message</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_graphic_character_message.html">Struct Tx::GraphicCharacterMessage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_graphic_data.html">Struct Tx::GraphicData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_interactive_header.html">Struct Tx::InteractiveHeader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx_1_1_robot_to_robot_message.html">Struct Tx::RobotToRobotMessage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_remote_1_1_remote_info.html">Struct Remote::RemoteInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1communication_1_1serial_1_1_terminal_serial_1_1cmp_by_string_equality.html">Struct TerminalSerial::cmpByStringEquality</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1_command_composition_helper.html">Struct CommandCompositionHelper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1_command_scheduler_1_1_command_iterator.html">Struct CommandScheduler::CommandIterator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1_command_scheduler_1_1_subsystem_iterator.html">Struct CommandScheduler::SubsystemIterator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1setpoint_1_1_move_integral_command_1_1_config.html">Struct MoveIntegralCommand::Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1setpoint_1_1_unjam_integral_command_1_1_config.html">Struct UnjamIntegralCommand::Config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1_strict_readiness_check.html">Struct StrictReadinessCheck</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1_trigger_helpers.html">Struct TriggerHelpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1control_1_1_weak_readiness_check.html">Struct WeakReadinessCheck</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structtap_1_1display_1_1_analog_config.html">Struct AnalogConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="class_mahony.html">Class Mahony</a></li>
+<li class="toctree-l4"><a class="reference internal" href="class_setpoint_subsystem.html">Class SetpointSubsystem</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_angle.html">Class Angle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_extended_kalman.html">Class ExtendedKalman</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_fuzzy_p_d.html">Class FuzzyPD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_fuzzy_p_d_rule_table.html">Class FuzzyPDRuleTable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_fuzzy_rule_table_interface.html">Template Class FuzzyRuleTableInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_kalman_filter.html">Template Class KalmanFilter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_linear_interpolation_predictor.html">Class LinearInterpolationPredictor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_linear_interpolation_predictor_wrapped.html">Class LinearInterpolationPredictorWrapped</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1odometry_1_1_chassis_displacement_observer_interface.html">Class ChassisDisplacementObserverInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1odometry_1_1_chassis_world_yaw_observer_interface.html">Class ChassisWorldYawObserverInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1odometry_1_1_odometry2_d_interface.html">Class Odometry2DInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1odometry_1_1_odometry2_d_tracker.html">Class Odometry2DTracker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_ramp.html">Class Ramp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_smooth_pid.html">Class SmoothPid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1transforms_1_1_angular_velocity.html">Class AngularVelocity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1transforms_1_1_dynamic_orientation.html">Class DynamicOrientation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1transforms_1_1_dynamic_position.html">Class DynamicPosition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1transforms_1_1_orientation.html">Class Orientation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1transforms_1_1_position.html">Class Position</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1transforms_1_1_transform.html">Class Transform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1transforms_1_1_vector.html">Class Vector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1algorithms_1_1_wrapped_float.html">Class WrappedFloat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1arch_1_1_conditional_timer.html">Template Class ConditionalTimer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1arch_1_1_periodic_timer.html">Template Class PeriodicTimer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1arch_1_1_profiler.html">Class Profiler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1arch_1_1_timeout.html">Template Class Timeout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1can_1_1_can.html">Class Can</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1can_1_1_can_rx_handler.html">Class CanRxHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1can_1_1_can_rx_listener.html">Class CanRxListener</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1referee_1_1_state_h_u_d_indicator.html">Template Class StateHUDIndicator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1current_1_1_analog_current_sensor.html">Class AnalogCurrentSensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1current_1_1_current_sensor_interface.html">Class CurrentSensorInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1imu_1_1_abstract_i_m_u.html">Class AbstractIMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1imu_1_1_imu_interface.html">Class ImuInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1imu_1_1_imu_menu.html">Class ImuMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1imu_1_1_imu_terminal_serial_handler.html">Class ImuTerminalSerialHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1imu_1_1mpu6500_1_1final__mockable.html">Class final_mockable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1imu_1_1_orientation.html">Class Orientation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1imu_1_1_transform.html">Class Transform</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Class ImuHeater</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1limit__switch_1_1_limit_switch_interface.html">Class LimitSwitchInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1_sensor_interface.html">Class SensorInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1sensors_1_1voltage_1_1_voltage_sensor_interface.html">Class VoltageSensorInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_d_j_i_serial.html">Class DJISerial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_ref_serial.html">Class RefSerial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_ref_serial_data.html">Class RefSerialData</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_robot_to_robot_message_handler.html">Class RefSerialData::RobotToRobotMessageHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_rx.html">Class RefSerialData::Rx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_ref_serial_data_1_1_tx.html">Class RefSerialData::Tx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_ref_serial_transmitter.html">Class RefSerialTransmitter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_remote.html">Class Remote</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_terminal_serial.html">Class TerminalSerial</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_terminal_serial_callback_interface.html">Class TerminalSerialCallbackInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_uart.html">Class Uart</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1communication_1_1serial_1_1_uart_terminal_device.html">Class UartTerminalDevice</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1chassis_1_1_chassis_subsystem_interface.html">Class ChassisSubsystemInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1chassis_1_1_power_limiter.html">Class PowerLimiter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_command.html">Class Command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_command_mapper.html">Class CommandMapper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_command_mapping.html">Class CommandMapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_command_scheduler.html">Class CommandScheduler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_comprised_command.html">Class ComprisedCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_concurrent_template_command.html">Template Class ConcurrentTemplateCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_conditional_command.html">Class ConditionalCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_finite_repeat_command.html">Class FiniteRepeatCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_generic_remote_map_state.html">Class GenericRemoteMapState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1governor_1_1_command_governor_interface.html">Class CommandGovernorInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1governor_1_1_governor_limited_command.html">Template Class GovernorLimitedCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1governor_1_1_governor_with_fallback_command.html">Template Class GovernorWithFallbackCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_hold_command_mapping.html">Class HoldCommandMapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_hold_repeat_command_mapping.html">Class HoldRepeatCommandMapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_instant_command.html">Template Class InstantCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_press_command_mapping.html">Class PressCommandMapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_remote_map_state.html">Class RemoteMapState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_repeat_command.html">Class RepeatCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_safe_disconnect_function.html">Class SafeDisconnectFunction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_scheduler_terminal_handler.html">Class SchedulerTerminalHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_sequential_command.html">Template Class SequentialCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_calibrate_command.html">Class CalibrateCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_integrable_setpoint_subsystem.html">Class IntegrableSetpointSubsystem</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_move_absolute_command.html">Class MoveAbsoluteCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_move_command.html">Class MoveCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_move_integral_command.html">Class MoveIntegralCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_move_unjam_comprised_command.html">Class MoveUnjamComprisedCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_move_unjam_integral_comprised_command.html">Class MoveUnjamIntegralComprisedCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_setpoint_continuous_jam_checker.html">Class SetpointContinuousJamChecker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_setpoint_subsystem.html">Class SetpointSubsystem</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_unjam_command.html">Class UnjamCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_unjam_command_interface.html">Class UnjamCommandInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1setpoint_1_1_unjam_integral_command.html">Class UnjamIntegralCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_subsystem.html">Class Subsystem</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_timeout_command.html">Class TimeoutCommand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_toggle_command_mapping.html">Class ToggleCommandMapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_trigger.html">Class Trigger</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1_trigger_binding.html">Class TriggerBinding</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1control_1_1turret_1_1_turret_subsystem_interface.html">Class TurretSubsystemInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_command_scheduler_menu.html">Class CommandSchedulerMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_dummy_allocator.html">Template Class DummyAllocator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_hardware_test_menu.html">Class HardwareTestMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_motor_menu.html">Class MotorMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_motor_specific_menu.html">Class MotorSpecificMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_oled_button_handler.html">Class OledButtonHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_ref_serial_menu.html">Class RefSerialMenu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_sh1106.html">Template Class Sh1106</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_sh1107.html">Template Class Sh1107</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1display_1_1_vertical_scroll_logic_handler.html">Class VerticalScrollLogicHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1_drivers.html">Class Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1encoder_1_1_aligning_encoder.html">Template Class AligningEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1encoder_1_1_can_encoder.html">Class CanEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1encoder_1_1_encoder_interface.html">Class EncoderInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1encoder_1_1_fallback_encoder.html">Template Class FallbackEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1encoder_1_1_multi_encoder.html">Template Class MultiEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1encoder_1_1_wrapped_encoder.html">Class WrappedEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1errors_1_1_error_controller.html">Class ErrorController</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1errors_1_1_system_error.html">Class SystemError</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1gpio_1_1_analog.html">Class Analog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1gpio_1_1_digital.html">Class Digital</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1gpio_1_1_leds.html">Class Leds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1gpio_1_1_pwm.html">Class Pwm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_dji_motor.html">Class DjiMotor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_dji_motor_encoder.html">Class DjiMotorEncoder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_dji_motor_terminal_serial_handler.html">Class DjiMotorTerminalSerialHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_dji_motor_tx_handler.html">Class DjiMotorTxHandler</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_double_dji_motor.html">Class DoubleDjiMotor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_m3508_constants.html">Class M3508Constants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_motor_constants.html">Class MotorConstants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_motor_interface.html">Class MotorInterface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1motor_1_1_servo.html">Class Servo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1sensors_1_1_analog_distance_sensor.html">Class AnalogDistanceSensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1sensors_1_1_distance_sensor.html">Class DistanceSensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1sensors_1_1_sharp_ir_g_p2_y0_a41.html">Class SharpIrGP2Y0A41</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classtap_1_1storage_1_1_little_f_s_internal.html">Class LittleFSInternal</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="library_root.html#enums">Enums</a></li>
+<li class="toctree-l3"><a class="reference internal" href="library_root.html#functions">Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="library_root.html#variables">Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="library_root.html#defines">Defines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="library_root.html#typedefs">Typedefs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mcb-project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="library_root.html">Library API</a></li>
+      <li class="breadcrumb-item active">Class ImuHeater</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="class-imuheater">
+<span id="exhale-class-classtap-1-1communication-1-1sensors-1-1imu-heater-1-1-imu-heater"></span><h1>Class ImuHeater<a class="headerlink" href="#class-imuheater" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Defined in <a class="reference internal" href="file_src_tap_communication_sensors_imu_heater_imu_heater.hpp.html#file-src-tap-communication-sensors-imu-heater-imu-heater-hpp"><span class="std std-ref">File imu_heater.hpp</span></a></p></li>
+</ul>
+<section id="class-documentation">
+<h2>Class Documentation<a class="headerlink" href="#class-documentation" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3tap13communication7sensors10imu_heater9ImuHeaterE">
+<span id="_CPPv3N3tap13communication7sensors10imu_heater9ImuHeaterE"></span><span id="_CPPv2N3tap13communication7sensors10imu_heater9ImuHeaterE"></span><span id="tap::communication::sensors::imu_heater::ImuHeater"></span><span class="target" id="classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImuHeater</span></span></span><a class="headerlink" href="#_CPPv4N3tap13communication7sensors10imu_heater9ImuHeaterE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater9ImuHeaterEP7Drivers">
+<span id="_CPPv3N3tap13communication7sensors10imu_heater9ImuHeater9ImuHeaterEP7Drivers"></span><span id="_CPPv2N3tap13communication7sensors10imu_heater9ImuHeater9ImuHeaterEP7Drivers"></span><span id="tap::communication::sensors::imu_heater::ImuHeater::ImuHeater__DriversP"></span><span class="target" id="classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater_1ab9b7cf29b418238a444f9c3d1c51d4ae"></span><span class="sig-name descname"><span class="n"><span class="pre">ImuHeater</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="classtap_1_1_drivers.html#_CPPv4N3tap7DriversE" title="tap::Drivers"><span class="n"><span class="pre">Drivers</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">drivers</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater9ImuHeaterEP7Drivers" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3tap13communication7sensors10imu_heater9ImuHeaterD0Ev">
+<span id="_CPPv3N3tap13communication7sensors10imu_heater9ImuHeaterD0Ev"></span><span id="_CPPv2N3tap13communication7sensors10imu_heater9ImuHeaterD0Ev"></span><span id="tap::communication::sensors::imu_heater::ImuHeater::~ImuHeater"></span><span class="target" id="classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater_1abe95d4e9a1db009143e7ca09cc805a7b"></span><span class="sig-name descname"><span class="n"><span class="pre">~ImuHeater</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3tap13communication7sensors10imu_heater9ImuHeaterD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater10initializeEv">
+<span id="_CPPv3N3tap13communication7sensors10imu_heater9ImuHeater10initializeEv"></span><span id="_CPPv2N3tap13communication7sensors10imu_heater9ImuHeater10initializeEv"></span><span id="tap::communication::sensors::imu_heater::ImuHeater::initialize"></span><span class="target" id="classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater_1a97f10591eb2866b835f502a1fdc9b03f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initialize</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater10initializeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Configures the imu heater timer’s frequency. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater24runTemperatureControllerEf">
+<span id="_CPPv3N3tap13communication7sensors10imu_heater9ImuHeater24runTemperatureControllerEf"></span><span id="_CPPv2N3tap13communication7sensors10imu_heater9ImuHeater24runTemperatureControllerEf"></span><span id="tap::communication::sensors::imu_heater::ImuHeater::runTemperatureController__float"></span><span class="target" id="classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater_1af6540c28bd016ae9f2462aa591bc3ac3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">runTemperatureController</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">temperature</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater24runTemperatureControllerEf" title="Link to this definition"></a><br /></dt>
+<dd><p>Runs a PID controller to regulate the temperature of the IMU.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>temperature</strong> – <strong>[in]</strong> The temperature of the imu, units degrees C. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater21setDesiredTemperatureEf">
+<span id="_CPPv3N3tap13communication7sensors10imu_heater9ImuHeater21setDesiredTemperatureEf"></span><span id="_CPPv2N3tap13communication7sensors10imu_heater9ImuHeater21setDesiredTemperatureEf"></span><span id="tap::communication::sensors::imu_heater::ImuHeater::setDesiredTemperature__float"></span><span class="target" id="classtap_1_1communication_1_1sensors_1_1imu__heater_1_1_imu_heater_1a3c9fdd8fdb55752586017f0daff40308"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setDesiredTemperature</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">temperature</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3tap13communication7sensors10imu_heater9ImuHeater21setDesiredTemperatureEf" title="Link to this definition"></a><br /></dt>
+<dd><p>Set the target temperature for the IMU heater. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>temperature</strong> – Setpoint in degrees C. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="classtap_1_1communication_1_1sensors_1_1imu_1_1_transform.html" class="btn btn-neutral float-left" title="Class Transform" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="classtap_1_1communication_1_1sensors_1_1limit__switch_1_1_limit_switch_interface.html" class="btn btn-neutral float-right" title="Class LimitSwitchInterface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, mcb-project.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

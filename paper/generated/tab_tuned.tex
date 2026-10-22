@@ -1,0 +1,21 @@
+\begin{table}[tb]
+\centering\small
+\caption{Preliminary tuned controller parameters from the saved seven-parameter snapshot. PI uses $K_p$ and $T_i$; rule controllers use $K_e$, $K_d$, $K_u$, input/output shape parameters, and input/output asymmetry. All optimized configurations receive the same evaluation budget.}
+\label{tab:tuned}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Controller & $K_p$ & $T_i$ & & & & & \\
+PI & \TunedPIKp & \TunedPITi &  &  &  &  &  \\
+PI+FF & \TunedPIFFKp & \TunedPIFFTi &  &  &  &  &  \\
+\midrule
+Controller & $K_e$ & $K_d$ & $K_u$ & $\gamma_{in}$ & $\gamma_{out}$ & $\theta_{in}$ & $\theta_{out}$ \\
+Fuzzy & \TunedFuzzyKe & \TunedFuzzyKd & \TunedFuzzyKu & \TunedFuzzyShapeIn & \TunedFuzzyShapeOut & \TunedFuzzyThetaIn & \TunedFuzzyThetaOut \\
+Fuzzy+FF & \TunedFuzzyFFKe & \TunedFuzzyFFKd & \TunedFuzzyFFKu & \TunedFuzzyFFShapeIn & \TunedFuzzyFFShapeOut & \TunedFuzzyFFThetaIn & \TunedFuzzyFFThetaOut \\
+\midrule
+Controller & $K_e$ & $K_d$ & $K_u$ & $\alpha_{in}$ & $\alpha_{out}$ & $\theta_{in}$ & $\theta_{out}$ \\
+HAC & \TunedHACKe & \TunedHACKd & \TunedHACKu & \TunedHACShapeIn & \TunedHACShapeOut & \TunedHACThetaIn & \TunedHACThetaOut \\
+HAC+FF & \TunedHACFFKe & \TunedHACFFKd & \TunedHACFFKu & \TunedHACFFShapeIn & \TunedHACFFShapeOut & \TunedHACFFThetaIn & \TunedHACFFThetaOut \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $K_p$ and $K_e$: K$^{-1}$; $T_i$: s; $K_d$: s/K; all other parameters dimensionless. FF denotes voltage compensation during feedback. Rounded values are for reporting; implementation uses full precision from the saved JSON.
+\end{table}

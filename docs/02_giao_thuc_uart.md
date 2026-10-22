@@ -13,7 +13,7 @@ số nguyên đã nhân hệ số, để firmware không phải in số thực.
 | `MODE IDLE\|OPEN\|EXT\|CTRL` | Chế độ: tắt / duty cố định / u từ PC / bộ điều khiển trên MCU | `I,OK,MODE,<m>` |
 | `DUTY <f>` | Duty cho chế độ OPEN (0.03 = 3 %), bị chặn theo giới hạn công suất | `I,OK,DUTY` |
 | `U <u>` | u ∈ [0, 1] cho chế độ EXT, gửi sau mỗi dòng `C` | không (để giảm tải) |
-| `CTRL <id> [p0 … p4]` | Chọn bộ điều khiển: 0 Vendor, 1 PI, 2 Fuzzy, 3 HAC. Tham số giống `sim/results/tuned_params.json` | `I,OK,CTRL,<id>` |
+| `CTRL <id> [p0 … p6]` | Chọn bộ điều khiển: 0 Vendor, 1 PI, 2 Fuzzy, 3 HAC. Tham số giống `sim/results/tuned_params.json` | `I,OK,CTRL,<id>` |
 | `FF 0\|1` | Bù áp pin | `I,OK,FF,<v>` |
 | `SP <°C>` | Điểm đặt, 20–55 °C | `I,OK,SP,<v>` |
 | `FAN <f>` | Quạt 0–1 | `I,OK,FAN,<v>` |
@@ -26,8 +26,10 @@ Lệnh sai hoặc bị từ chối: `I,ERR,<lệnh>,<lý do>`.
 
 Tham số bộ điều khiển:
 - PI: `[log10 Kp, log10 Ti]`
-- Fuzzy: `[log10 Ke, log10 Kd, log10 Ku, γ_in, γ_out]`
-- HAC: `[log10 Ke, log10 Kd, log10 Ku, α_in, α_out]`
+- Fuzzy: `[log10 Ke, log10 Kd, log10 Ku, γ_in, γ_out, θ_in, θ_out]`
+- HAC: `[log10 Ke, log10 Kd, log10 Ku, α_in, α_out, θ_in, θ_out]`
+- Fuzzy và HAC nhận cả dạng 5 tham số cũ (θ_in = θ_out = 0,5, đối xứng). θ bất đối xứng có từ
+  firmware 0.2.1.
 
 ### Khởi động nhanh (`BOOST`)
 
@@ -41,6 +43,10 @@ theo mô hình bậc nhất (`firmware/App/boost.c`):
 
 Nếu y0 ≥ SP − margin thì bỏ qua bước 1–2, vào thẳng bước 3. Đổi `SP` giữa chừng không tính
 lại; `RST`, `CTRL`, `MODE` khác hoặc lỗi đều hủy. Trong bước 1–2, dòng `C` báo u đang áp.
+
+Từ 0.2.1, bước 1–2 luôn bù áp nguồn như `FF 1` (duty nhân (24/V)²), kể cả khi bộ điều khiển chạy
+`FF 0`: thời gian toàn công suất tính theo công suất ở 24 V, nên pin đầy 25,2 V mà không bù thì
+công suất dư 10 % và mô phỏng vọt khoảng 2 K. Bước 3 vẫn theo `FF` đã đặt.
 
 Giá trị theo lần đo 22/10 (`data/stlink_20261022_115648/first_order_fit.json`), ở 24 V với
 `FF 0`: `K` = 9,05 K/% × 5 % ≈ 45,27, `τ` ≈ 14,95 s. Ví dụ:

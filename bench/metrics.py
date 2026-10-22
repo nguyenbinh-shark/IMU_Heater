@@ -2,7 +2,20 @@
 log viewer. numpy only, so the packaged viewer carries no pandas."""
 import numpy as np
 
-BAND, GATE_N, STEADY_WINDOW = 0.5, 5, 300.0
+BAND, GATE_N, STEADY_WINDOW = 0.5, 10, 300.0
+GATE_SPREAD = 0.125   # K: the GATE_N readings must also sit within one LSB (temperature settled)
+
+
+def ready_time(t, y, sp, band=BAND, n=GATE_N, spread=GATE_SPREAD):
+    """Calibration gate (same rule as sim/sim.py): time of the n-th of n
+    consecutive readings that are all within band of sp and within spread of
+    each other. spread=None drops the settled check (the old in-band-only gate)."""
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    for k in range(n - 1, len(y)):
+        w = y[k - n + 1:k + 1]
+        if np.abs(w - sp).max() <= band and (spread is None or w.max() - w.min() <= spread):
+            return float(t[k])
+    return np.nan
 
 
 def temp_metrics(t, y, sp, t_dist, t_end):

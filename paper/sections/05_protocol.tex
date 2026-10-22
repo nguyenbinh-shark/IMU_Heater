@@ -1,0 +1,78 @@
+\subsection{Tuning, Test Separation, and Performance Measures}
+\label{sec:tuning}
+All tuned configurations minimize the same objective over the same training scenarios. For a scenario of duration $D$, true simulated die temperature $T_i(t)$, and pre-disturbance interval $\mathcal P$, the objective is
+\begin{equation}
+ J_D=\frac{\int_{\NumZero}^{D}t\,|T_i(t)-T_r|\,\mathrm dt}{D^{\NumTwo}/\NumTwo}
+      +\max\!\left\{\NumZero,\max_{t\in\mathcal P}[T_i(t)-T_r]\right\}.
+ \label{eq:cost}
+\end{equation}
+The total cost is the sum of $J_D$ over training scenarios. The first term is a normalized time-weighted absolute error; the second penalizes positive overshoot before the imposed disturbance. Both terms have temperature units with the implemented unit overshoot weight. The optimizer has access to true simulated temperature when evaluating cost, while each controller receives only the held, quantized sensor output. This is a tuning convenience in simulation, not an additional sensor available to the deployed controller.
+
+Differential evolution uses an explicitly constructed population of \NumTunePopulation{} candidates, \NumTuneGenerations{} generations, common random seed \NumTuneSeed, no local polishing, and disabled tolerance-based early termination. This yields \NumTuneEvals{} objective evaluations per configuration, including the initial population. The population size is fixed as an absolute number instead of being multiplied by parameter dimension. The FF and non-FF versions of each controller are optimized separately. Equal evaluation counts remove a direct budget imbalance but do not guarantee equally converged solutions, especially when comparing the smaller PI search space with the nonlinear controller search spaces.
+
+The training set contains a nominal cold start, changing supply voltage, and airflow disturbance. Test-only cases change the initial ambient temperature, ambient trajectory, or low-voltage condition. Table~\ref{tab:scenarios} states the scenario definitions. The initial thermal state in the simulator places all nodes at ambient temperature, whereas the repeated board tests require an already powered board to reach a reproducible resting condition. Simulated cold boot and powered-board startup are therefore different initial conditions and should not share an unqualified warm-up-time claim.
+
+\begin{table}[t]
+ \centering
+ \caption{Simulation scenarios. Airflow is a multiplier on convective conductance, not a measured wind speed. All runs use a \NumSetpoint~$^\circ$C setpoint.}
+ \label{tab:scenarios}
+ \begin{tabular}{p{\dimexpr\linewidth/5\relax}p{\dimexpr\linewidth/8\relax}p{\dimexpr\linewidth*11/20\relax}}
+ \toprule
+ Scenario & Set & Conditions\\
+ \midrule
+ Nominal cold start & Train & Ambient \NumColdNominal~$^\circ$C, supply \NumVnom~V, duration \NumShortRun~s.\\
+ Battery sag & Train & Supply ramps from \NumBatteryHigh{} to \NumVlow~V; after \NumDisturbanceAt~s, a \NumSagDepth~V sag lasts \NumSagDuration~s every \NumSagPeriod~s; duration \NumLongRun~s.\\
+ Airflow & Train & Convective conductance multiplied by \NumAirFactor{} from \NumDisturbanceAt{} to \NumDisturbanceOff~s; duration \NumLongRun~s.\\
+ Cooler/warmer starts & Test & Initial ambient \NumColdLow{} or \NumColdHigh~$^\circ$C; nominal supply; duration \NumShortRun~s.\\
+ Ambient decrease & Test & Ambient changes from \NumColdNominal{} toward \NumColdLow~$^\circ$C at \NumDisturbanceAt~s with time constant \NumAmbientTau~s; duration \NumLongRun~s.\\
+ Cool, low voltage & Test & Initial ambient \NumColdLow~$^\circ$C and constant \NumVlow~V; duration \NumShortRun~s.\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The integration step is \NumSimStep~s. A Monte Carlo assessment uses \NumMcPlants{} perturbed plants with independent multiplicative variations of $\pm\NumMcPercent\,\%$ in heater resistance, heat capacities, thermal resistances, and board self-heating, together with a random sensor phase. These perturbations are a stress-test distribution chosen for simulation. They are not confidence intervals inferred for a production population, and do not resolve the nonidentifiability of the slow thermal parameters.
+
+The settling time is the earliest time after which $|T_i-T_r|\leq\NumGateBand$~K for the remainder of the pre-disturbance interval or, in an undisturbed run, until its end. Overshoot is the greatest positive pre-disturbance error. The steady-state mean and RMS error use the \NumSteadyWindow~s interval immediately before the disturbance or the run end. Disturbance maximum error is computed over the post-disturbance interval. Heater energy is the time integral of $P_h$, converted to watt-hours. These simulation metrics use $T_i$, whereas board metrics necessarily use the available temperature readings.
+
+Command activity is summarized as total variation of the normalized command per minute:
+\begin{equation}
+ A_u=\frac{\sum_{k\in\mathcal S}|u_k-u_{k-\NumOne}|}
+                {D_s/\NumSixty},
+ \label{eq:tv}
+\end{equation}
+where $\mathcal S$ covers the steady-state window of duration $D_s$ seconds. A smaller value indicates less command movement under this definition. It does not alone imply less temperature error, lower switching loss, or longer component life. The PWM carrier frequency remains fixed.
+
+\subsection{Calibration Readiness and Gyroscope Evaluation}
+\label{sec:gate}
+Entering a temperature band once is insufficient evidence that temperature has stopped changing. The implemented gate requires $N_g=\NumGateSamples$ consecutive update readings to satisfy both
+\begin{equation}
+ \max_{j\in\mathcal W_k}|y_j-T_r|\leq\NumGateBand~\mathrm K,
+ \qquad
+ \max_{j\in\mathcal W_k}y_j-\min_{j\in\mathcal W_k}y_j
+ \leq\NumGateSpread~\mathrm K.
+ \label{eq:gate}
+\end{equation}
+At ideal periodic spacing, the interval from the first reading to the last is $(N_g-\NumOne)T_c$. The approximately \NumGateDuration~s description in the source protocol represents $N_gT_c$ update opportunities, rather than an additional dwell requirement. The first accepted time is reported as readiness, $t_r$. This rule uses only temperature records; a stationary condition must additionally be imposed before estimating a zero-rate gyroscope bias. Because update detection can repeat an unchanged register value, hardware analysis must confirm that the gate counts credible update opportunities and report timing gaps. The gate is an initialization rule, not proof that the entire board has reached thermal equilibrium.
+
+The preliminary simulation includes a temperature-only heading-error proxy,
+\begin{equation}
+ \psi_T=\max_{\NumZero\leq s\leq D_\psi}
+ \left|\int_{t_r}^{t_r+s}b_T[T_i(t)-T_i(t_r)]\,\mathrm dt\right|,
+ \qquad D_\psi=\NumYawWindow~\mathrm s.
+ \label{eq:yawproxy}
+\end{equation}
+The assumed coefficient is $b_T=\NumTco$~degrees/s/K, using the magnitude of a typical datasheet temperature coefficient~\cite{bmi088}. The datasheet characterizes this value under a different full-scale condition from the acquisition range used here; it is an illustrative proxy coefficient, not a measured coefficient or guaranteed bound for this board. This proxy excludes stochastic bias, vibration, orientation error, and sensor-specific nonlinear or hysteretic effects. A run with insufficient time after readiness has no proxy value. Pooled comparisons use only plant--scenario cases with available values for every compared configuration, so a late-locking configuration cannot improve its score by omitting difficult cases. The resulting matched subset must be reported and should not be interpreted as the full scenario population.
+
+\subsection{Planned Hardware Comparison and Statistical Analysis}
+\label{sec:hardwareprotocol}
+The hardware protocol separates nominal-voltage comparison, low-voltage assessment, implementation checks, and gyroscope measurements. These experiments have not yet supplied controller-comparison results. Their identifiers are retained to connect the manuscript to the recorded plans.
+
+In \textbf{E3a}, the manufacturer reference, PI+FF, Mamdani+FF, and HAC+FF are compared at \NumVnom~V. Each run lasts \NumHardwareRun~s and applies the fixed fan command \NumFanSetting{} from \NumFanOn{} to \NumFanOff~s. In \textbf{E3b}, the same scenario is repeated at constant \NumVlow~V with FF and non-FF variants. This tests a reduced supply level, not a dynamic battery sag. A programmable source would be needed to reproduce the time-varying simulation waveform on hardware. In \textbf{E3c}, the HAC implementation on the microcontroller is compared with the host implementation using the same recorded configuration and command mapping.
+
+Before a block, the powered board is allowed to approach a resting thermal condition with heater and fan off. Before each run, both the IMU temperature and the microcontroller proxy must return near the saved baseline; a subsequent fan-off interval allows airflow to decay. Using both channels avoids accepting a cooled IMU while the board remains warm. Configuration order is randomized within repeated blocks, and the seed, configuration, voltage calibration, ambient reading, and any abnormalities are saved. At least \NumMinRepeats{} valid runs per configuration are planned; \NumRecommendedRepeats{} or more are preferable for the principal comparisons.
+
+Device fault and communication failure are exclusion reasons. Exclusions, partial runs, and reasons must be reported rather than silently replaced. Thermal performance outliers that satisfy the protocol remain part of the analysis. Each run contributes one set of performance metrics; telemetry rows are not independent replicates. The final report should present the individual runs, mean and standard deviation where useful, and paired within-block differences with \NumConfidence\,\% confidence intervals. The statistical method and any primary endpoint must be fixed before viewing the completed comparison. With a small number of blocks, effect estimates and uncertainty are more informative than a stand-alone significance label.
+
+Controller computation time will be measured from the firmware cycle counter using the actual clock configuration, nominally \NumCpuMHz~MHz. The transmitted cycle count permits reporting median and maximum update time. The measurement boundary, interrupt policy, compiler settings, floating-point options, and whether rate estimation and actuator mapping are included must accompany the numbers. Setup work and cached membership tables must be described consistently. Python timing is excluded as evidence for microcontroller speed.
+
+In \textbf{E4}, a stationary rig will measure gyroscope bias over temperature plateaus, followed by heated and unheated static recordings. The planned analysis estimates sensor-specific temperature coefficients, compares Allan-deviation characteristics, and evaluates heading drift after alternative calibration gates. A model-compensated unheated record can provide an additional baseline if its temperature model is trained on separate data. The completed analysis must use matched post-calibration windows, stationary conditions, and identical bias-estimation durations. These data are needed before Equation~\eqref{eq:yawproxy} can be replaced by a measured robot-relevant heading result.

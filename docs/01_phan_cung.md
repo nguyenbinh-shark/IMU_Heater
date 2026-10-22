@@ -15,6 +15,12 @@ Board DM-MC02 (STM32H723VGT6). Firmware thí nghiệm chỉ dùng các chân sau
 | Nguồn motor XT30 OUT1/OUT2 | PC14, PC13 | GPIO | **Luôn TẮT** trong firmware này |
 | 5V ra ngoài | PC15 | GPIO | Bật, để cấp nguồn cho quạt |
 
+**Đảo IMU**: BMI088 và dãy điện trở sấy nằm trên một đảo PCB 5 × 7 mm, dày 2 mm, cắt rời
+khỏi board ở 3 cạnh, chỉ nối qua một cầu rộng 3 mm để đi dây. Dãy sấy theo sơ đồ là R77–R84,
+R88, R89, mỗi con 470 Ω/0402/1 %, song song, nên R = 47 Ω (0,61 W ở mức chặn 5 %, 24 V). Đường cắt vừa cách nhiệt (đảo nhỏ
+nên sấy nhanh) vừa chặn ứng suất cơ từ board sang IMU. Trong mô hình 3 nút của `sim/plant.py`,
+đảo là nút h, vỏ BMI088 là nút i, phần còn lại của board là nút b, và cầu nối là R_hb.
+
 Firmware này **thay thế firmware robot**. Thí nghiệm xong phải nạp lại firmware robot.
 Trong thời gian chạy firmware thí nghiệm, motor không có điện vì PC13/PC14 luôn ở mức thấp.
 
@@ -64,7 +70,7 @@ Quạt 5 V nhỏ (30–40 mm, ≤ 200 mA). Chân MCU không kéo trực tiếp �
 
 1. **Điện trở sấy R_heater** (bắt buộc cho `identify.py`): tắt nguồn, đo hai đầu một điện
    trở sấy bất kỳ trên đảo IMU. Vì cả dãy mắc song song, số đo là điện trở tương đương của
-   cả dãy. Kiểm tra chéo trong E0: ΔI nguồn ≈ duty·V/R.
+   cả dãy. Theo sơ đồ phải ra khoảng 47 Ω; ra khoảng 52 Ω nghĩa là có một con bị hở. Kiểm tra chéo trong E0: ΔI nguồn ≈ duty·V/R.
 2. **Hệ số VCAL**: trong E0, so số đo VCC_IN của board (cột `vbat` trong `G.csv`) với đồng hồ
    vạn năng. VCAL = V_đồng_hồ / V_board. Truyền vào các lần chạy sau bằng `--vcal`.
 3. **Nhiệt kế phòng**: đặt cạnh board, ngoài luồng gió quạt. Nhập số đo khi `run_plan.py` hỏi.

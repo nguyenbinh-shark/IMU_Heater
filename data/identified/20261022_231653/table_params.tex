@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Identified three-node model (M3) with 95\,\% intervals (variance inflated by the integrated autocorrelation time of the residuals; derived quantities by the delta method). n.i.: not identifiable from these data (interval wider than a factor of 1000). Heater power uses $R=47\,\Omega$ (schematic value, not yet measured): capacitances scale with $R_\mathrm{nom}/R$, thermal resistances with $R/R_\mathrm{nom}$.}
+\label{tab:m3_params}
+\begin{tabular}{lrrl}
+\toprule
+Parameter & Estimate & 95\,\% interval & Unit \\
+\midrule
+$C_h$ & 0.14 & [0.114, 0.171] & J/K \\
+$C_b$ & 16.6 & n.i. & J/K \\
+$R_{hi}$ & 21.3 & [12.6, 36.1] & K/W \\
+$R_{ha}$ & 280 & n.i. & K/W \\
+$R_{hb}$ & 91.8 & n.i. & K/W \\
+$R_{ba}$ & 39 & n.i. & K/W \\
+$L$ & 0.293 & [0, 0.622] & s \\
+$C_i$ (fixed) & 0.05 & -- & J/K \\
+\midrule
+$\tau_1$ & 0.767 & [0.468, 1.26] & s \\
+$\tau_2$ & 13.3 & [9.15, 19.4] & s \\
+$\tau_3$ & 590 & [14.7, 2.36e+04] & s \\
+$K_{dc}$ & 89.2 & [41.5, 192] & K/W \\
+$K_{dc}$, 1\,\% duty at 24\,V & 10.9 & [5.08, 23.5] & K \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Model structures: fit on the fit session, mean over validation sessions. $k$: estimated parameters including per-session offsets; peak: mean absolute error of the per-segment maximum.}
+\label{tab:model_comparison}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Fit} & \multicolumn{3}{c}{Validation} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Model & $k$ & Fit\,\% & RMSE (K) & Fit\,\% & RMSE (K) & Peak (K) & AIC \\
+\midrule
+M1 (FOPDT) & 4 & 85.0 & 0.314 & 89.5 & 0.198 & 0.142 & -4984 \\
+M2 (two-node) & 8 & 92.8 & 0.150 & 92.8 & 0.136 & 0.124 & -8157 \\
+M3 (three-node) & 9 & 94.1 & 0.123 & 93.6 & 0.123 & 0.085 & -8996 \\
+\bottomrule
+\end{tabular}
+\end{table}

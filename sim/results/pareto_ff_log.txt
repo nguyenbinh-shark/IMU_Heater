@@ -1,0 +1,20 @@
+R<=  15s PI     cost=0.4281 ready=  20.5s ss_rms=0.0517 dist=1.115 utv=0.155 t=81.8s
+R<=  15s Fuzzy  cost=1.0151 ready=  30.7s ss_rms=0.1021 dist=1.797 utv=0.117 t=166.8s
+R<=  15s HAC    cost=0.5959 ready=  37.1s ss_rms=0.0679 dist=1.438 utv=0.106 t=114.3s
+R<=  20s PI     cost=0.4279 ready=  20.5s ss_rms=0.0518 dist=1.145 utv=0.156 t=83.4s
+R<=  20s Fuzzy  cost=1.3200 ready=  32.0s ss_rms=0.1474 dist=1.673 utv=0.229 t=146.1s
+R<=  20s HAC    cost=0.9432 ready=  33.3s ss_rms=0.1161 dist=1.347 utv=0.121 t=110.6s
+R<=  30s PI     cost=0.4265 ready=  23.0s ss_rms=0.0516 dist=1.109 utv=0.152 t=80.6s
+R<=  30s Fuzzy  cost=0.5952 ready=  29.4s ss_rms=0.0686 dist=1.503 utv=0.162 t=145.8s
+R<=  30s HAC    cost=1.7180 ready=  30.7s ss_rms=0.2186 dist=1.658 utv=0.248 t=109.0s
+R<=  45s PI     cost=0.4275 ready=  20.5s ss_rms=0.0517 dist=1.124 utv=0.154 t=81.2s
+R<=  45s Fuzzy  cost=0.3352 ready=  38.4s ss_rms=0.0351 dist=1.411 utv=0.034 t=145.3s
+R<=  45s HAC    cost=0.5040 ready=  38.4s ss_rms=0.0441 dist=1.255 utv=0.115 t=109.7s
+R<=  60s PI     cost=0.4281 ready=  23.0s ss_rms=0.0523 dist=1.113 utv=0.160 t=80.6s
+R<=  60s Fuzzy  cost=0.2427 ready=  52.5s ss_rms=0.0747 dist=1.385 utv=0.137 t=146.9s
+R<=  60s HAC    cost=0.2782 ready=  52.5s ss_rms=0.0788 dist=1.267 utv=0.184 t=109.5s
+R<=  90s PI     cost=0.4309 ready=  21.8s ss_rms=0.0529 dist=1.225 utv=0.135 t=81.7s
+R<=  90s Fuzzy  cost=0.2330 ready=  51.2s ss_rms=0.0713 dist=1.462 utv=0.125 t=150.0s
+R<=  90s HAC    cost=0.2398 ready=  66.6s ss_rms=0.0671 dist=1.613 utv=0.124 t=113.7s
+wrote P:\Prj_STM32\IMU_Heater\sim\results\pareto_ff.json
+P:\Prj_STM32\IMU_Heater\sim\results\paper\fig_pareto_ff.pdf

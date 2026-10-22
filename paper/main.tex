@@ -1,0 +1,38 @@
+% MDPI Sensors structure; article fallback because the official template archive
+% could not be retrieved in this environment. See README.md for conversion.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newcommand{\TBD}[1]{\textcolor{red}{\textbf{[TBD: #1]}}}
+\input{generated/macros}
+\graphicspath{{../sim/results/paper/}{../data/identified/20261022_231653/}{../sim/results/figures/}}
+\title{Hedge-Algebra-Based Temperature Control of a MEMS IMU Heater on a Robot Controller: Design and a Fair Comparison Protocol}
+\author{Nguyen-Binh Tran\\Hanoi University of Science and Technology, Hanoi, Vietnam\\\TBD{Confirm author list, affiliations, and corresponding author}}
+\date{Working draft --- preliminary simulation and incomplete hardware validation}
+\begin{document}
+\maketitle
+\begin{abstract}
+ \input{sections/00_abstract}
+\end{abstract}
+\noindent\textbf{Keywords:} hedge algebras; MEMS inertial measurement unit; temperature control; Mamdani control; PI control; quantized sensing; calibration readiness
+
+\input{sections/01_introduction}
+\input{sections/02_methods}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusions}
+\input{sections/09_backmatter}
+
+\renewcommand{\bibfont}{\small}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

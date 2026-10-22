@@ -22,7 +22,7 @@ int ctrl_param_count(ctrl_kind_t kind)
     case CTRL_VENDOR: return 0;
     case CTRL_PI:     return 2;
     case CTRL_FUZZY:
-    case CTRL_HAC:    return 5;
+    case CTRL_HAC:    return 7;
     default:          return -1;
     }
 }
@@ -36,6 +36,13 @@ static void power_centers(float gamma, float out[7])
         float x = (float)(k - 3) / 3.0f;
         out[k] = (x < 0.0f ? -1.0f : (x > 0.0f ? 1.0f : 0.0f)) * powf(fabsf(x), gamma);
     }
+}
+
+/* Stretch symmetric centres on [-1, 1] to [-2 theta, 2 (1 - theta)]. */
+static void asymmetric(float c[7], float theta)
+{
+    for (int k = 0; k < 7; k++)
+        c[k] *= c[k] < 0.0f ? 2.0f * theta : 2.0f * (1.0f - theta);
 }
 
 /* {Vc-, c-, Lc-, W, Lc+, c+, Vc+}, hedges L (alpha) and V (beta = 1 - alpha). */
@@ -124,14 +131,16 @@ static float fuzzy_infer(const ctrl_t *c, float en, float dn)
         num += agg * (-1.0f + 2.0f * (float)z / (FUZZY_N_UNIVERSE - 1));
         den += agg;
     }
-    return den > 0.0f ? num / den : 0.0f;
+    float y = den > 0.0f ? num / den : 0.0f;
+    /* theta_out: one gain per side on the defuzzified value (sim/controllers.py). */
+    return y * 2.0f * (y < 0.0f ? c->th_out : 1.0f - c->th_out);
 }
 
 static float hac_infer(const ctrl_t *c, float en, float dn)
 {
     const float *g = c->c_in;
-    float xe = clampf((en + 1.0f) * 0.5f, g[0], g[6]);
-    float xd = clampf((dn + 1.0f) * 0.5f, g[0], g[6]);
+    float xe = clampf(c->th_in + 0.5f * en, g[0], g[6]);
+    float xd = clampf(c->th_in + 0.5f * dn, g[0], g[6]);
     int i = xe > g[0] ? segment(g, xe) : 0;
     int j = xd > g[0] ? segment(g, xd) : 0;
     if (i > 5) i = 5;
@@ -141,17 +150,22 @@ static float hac_infer(const ctrl_t *c, float en, float dn)
     float (*s)[7] = (float (*)[7])c->hac_surface;
     float y = (1 - wi) * (1 - wj) * s[i][j] + wi * (1 - wj) * s[i + 1][j]
             + (1 - wi) * wj * s[i][j + 1] + wi * wj * s[i + 1][j + 1];
-    return 2.0f * y - 1.0f;
+    return 2.0f * (y - c->th_out);
 }
 
 /* --- public API ------------------------------------------------------------ */
 
 int ctrl_configure(ctrl_t *c, ctrl_kind_t kind, const float *p, int n)
 {
-    if (kind >= CTRL_COUNT || n != ctrl_param_count(kind))
+    int rule = kind == CTRL_FUZZY || kind == CTRL_HAC;
+    if (kind >= CTRL_COUNT || !(n == ctrl_param_count(kind) || (rule && n == 5)))
         return -1;
     memset(c, 0, sizeof(*c));
     c->kind = kind;
+    c->th_in = n == 7 ? p[5] : 0.5f;
+    c->th_out = n == 7 ? p[6] : 0.5f;
+    c->lo = -2.0f * c->th_in;
+    c->hi = 2.0f * (1.0f - c->th_in);
     switch (kind)
     {
     case CTRL_PI:
@@ -164,6 +178,7 @@ int ctrl_configure(ctrl_t *c, ctrl_kind_t kind, const float *p, int n)
         c->ke = powf(10.0f, p[0]); c->kd = powf(10.0f, p[1]); c->ku = powf(10.0f, p[2]);
         power_centers(p[3], c->c_in);
         power_centers(p[4], c_out);
+        asymmetric(c->c_in, c->th_in);
         for (int k = 0; k < 7; k++)
         {
             /* Triangles peaking at c_out[k], feet on the neighbours; the end
@@ -184,8 +199,8 @@ int ctrl_configure(ctrl_t *c, ctrl_kind_t kind, const float *p, int n)
     {
         float s_out[7];
         c->ke = powf(10.0f, p[0]); c->kd = powf(10.0f, p[1]); c->ku = powf(10.0f, p[2]);
-        hedge_semantics(0.5f, p[3], c->c_in);
-        hedge_semantics(0.5f, p[4], s_out);
+        hedge_semantics(c->th_in, p[3], c->c_in);
+        hedge_semantics(c->th_out, p[4], s_out);
         for (int i = 0; i < 7; i++)
             for (int j = 0; j < 7; j++)
                 c->hac_surface[i][j] = s_out[rule_label(i, j)];
@@ -244,8 +259,8 @@ float ctrl_update(ctrl_t *c, float y, int new_sample)
             return c->u;
         float e = c->sp - y;
         float de = -rate_update(c, y);
-        float en = clampf(c->ke * e, -1.0f, 1.0f);
-        float dn = clampf(c->kd * de, -1.0f, 1.0f);
+        float en = clampf(c->ke * e, c->lo, c->hi);
+        float dn = clampf(c->kd * de, c->lo, c->hi);
         float f = c->kind == CTRL_FUZZY ? fuzzy_infer(c, en, dn) : hac_infer(c, en, dn);
         c->u = clampf(c->u + c->ku * f, 0.0f, 1.0f);
         return c->u;

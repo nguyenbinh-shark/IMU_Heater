@@ -1,0 +1,1177 @@
+ 
+109
+TẠP CHÍ KHOA HỌC VÀ CÔNG NGHỆ 
+Tập 48, số 2, 2010 
+Tr.  109-121
+SO SÁNH CÁC BỘ ĐIỀU KHIỂN MỜ VỚI BỘ ĐIỀU KHIỂN               
+SỬ DỤNG ĐẠI SỐ GIA TỬ ĐỐI VỚI LÒ NHIỆT 
+NGUYỄN TIẾN DUY, VŨ NHƯ LÂN 
+1. MỞ ĐẦU 
+Lí thuyết đại số gia tử (ĐSGT) [9, 10] đã được nghiên cứu phát triển từ cuối nhưng năm 80, 
+đầu những năm 90 thế kỉ trước và đã được ứng dụng vào một số lĩnh vực tin học và điều khiển 
+học như lí thuyết cơ sở dữ liệu với thông tin không chắc chắn, phương pháp hỗ trợ quyết định và 
+ứng dụng cho một số bài toán điều khiển trong môi trường thông tin mờ. Nhiều kết quả nghiên 
+cứu đã được công bố trên những tạp chí quốc tế và trong kỉ yếu hội nghị quốc tế. Mục tiêu của 
+bài báo này là phát triển hơn nữa lí thuyết ĐSGT và đặc biệt nghiên cứu mở rộng ứng dụng của 
+nó trong lĩnh vực điều khiển để khẳng định thêm ý nghĩa của ĐSGT, một cấu trúc đại số ngữ 
+nghĩa định tính của miền giá trị ngôn ngữ của biến ngôn ngữ. Nếu xem lí thuyết tập mờ như là 
+một tiếp cận giải tích cho việc giải quyết nhiệm vụ nêu trên, thì ĐSGT có thể được xem như là 
+một cách tiếp cận đại số. Nó rất khác biệt với cách tiếp cận giải tích và do đó hướng và nội dung 
+nghiên cứu có đặc trưng khác biệt với các hướng nghiên cứu dựa trên lí thuyết tập mờ. ĐSGT là 
+một lí thuyết mới. Nhiều kết quả đã được công bố trên các tạp chí và hội nghị quốc tế rất có uy 
+tín [11 - 17] và điều đó chứng tỏ rằng lí thuyết đã được thừa nhận trên bình diện quốc tế. Tiếp 
+cận ĐSGT có đặc trưng khác biệt so với cách tiếp cận dựa trên tập mờ ở chỗ vai trò của gia tử 
+ngôn ngữ luôn luôn hiện diện (explicit) và được xem như là các toán tử 1-ngôi của đại số. Vì vậy 
+có thể xem lí thuyết ĐSGT là một tiếp cận tính toán trên từ (word computing) một cách trực tiếp 
+không thông qua bất kì hàm thuộc của nhãn ngôn ngữ.  
+ Một số kết quả của lí thuyết ĐSGT đã được nhiều tác giả nước ngoài sử dụng để phát triển 
+phương pháp luận hay tham chiếu ý tưởng để phát triển công trình của họ. Có thể kể đến một số 
+hướng nghiên cứu của các tác giả nước ngoài sử dụng hoặc tham chiếu đến lí thuyết ĐSGT như 
+sau: 
+- Xây dựng họ các tập mờ sao cho thỏa các tiên đề của ĐSGT và xây dựng phương pháp 
+lập luận xấp xỉ [1 - 3]; 
+- Bài toán trò chơi trong lĩnh vực xã hội với ma trận định giá bởi giá trị ngôn ngữ của 
+ĐSGT [4, 5]; 
+- Xây dựng dàn các giá trị chân lí ngôn ngữ dựa trên gia tử và phương pháp lập luận dựa 
+trên logic giá trị chân lí ngôn ngữ với ứng dụng trong trợ giúp quyết định [6, 7]. 
+Sau phần mở đầu, bài báo có nội dung cơ bản như sau: Phần Đặt vấn đề nêu lên bài toán 
+nghiên cứu so sánh một số phương pháp điều khiển lò nhiệt truyền thống với phương pháp dựa 
+trên lí thuyết ĐSGT. Những phần tiếp theo xây dựng mô hình mô phỏng trên cơ sở SIMULINK 
+MATLAB để so sánh phương pháp điều khiển mờ truyền thống đối tượng lò nhiệt và phương 
+pháp điều khiển sử dụng lí thuyết ĐSGT. Phần Phụ lục là kết quả thu được từ quá trình mô 
+phỏng trên cơ sở SIMULINK, qua đó thấy rõ hiệu quả điều khiển sử dụng lí thuyết ĐSGT. Phần 
+Kết luận tóm tắt kết quả thu được qua các nghiên cứu so sánh. 
+
+ 
+110
+2. VÀI KHÁI NIỆM CƠ SỞ VỀ ĐẠI SỐ GIA TỬ 
+Xét một tập giá trị ngôn ngữ là miền của biến ngôn ngữ (linguistic domain) của biến chân lí 
+TEMPERATURE gồm các từ sau:  
+T = dom(TEMPERATURE) = {Large, Small, very Large, very Small, more Large, more 
+Small, approximately Large, approximately Small, little Large, little Small, less Large, less 
+Small, very more Large, very more Small, very possible Large, very possible Small, …} 
+Khi đó miền ngôn ngữ T = dom(TEMPERATURE) có thể biểu thị như là một cấu trúc đại 
+số AT = (T, G, H, ≤), trong đó: T là tập nền của AT; G là tập các từ nguyên thủy (tập các phần 
+tử sinh: Large, Small; H là tập các toán tử một ngôi, gọi là các gia tử (các trạng từ nhấn); ≤ là 
+biểu thị quan hệ thứ tự trên các từ (các khái niệm mờ), nó được “cảm sinh” từ ngữ nghĩa tự 
+nhiên <của các từ>. Ví dụ: dựa trên ngữ nghĩa, các quan hệ thứ tự sau là đúng: Small ≤ Large, 
+more Large ≤ very Large, very Small ≤ more Small, possible Small ≤ Large, Small ≤ possible 
+Small, … 
+ Định nghĩa 2.1. Cho ĐSGT mở rộng đối xứng AT = (T, G, H, ≤), f: T→[0, 1] là một hàm định 
+lượng ngữ nghĩa (ĐLNN) của AT nếu ∀h, k ∈ H+ hoặc ∀h, k ∈H- và ∀x, y ∈T, ta có:  
+( x)- (x)
+(
+)- ( )
+( x)- (x)
+(
+)- ( )
+f h
+f
+f hy f y
+f k
+f
+f ky f y
+=
+.  
+ 
+ 
+ 
+(2.1) 
+Xét các giá trị: Large, Very Small, … Trên quan điểm ĐSGT, ta có một cách định nghĩa 
+tính mờ khá trực quan dựa trên kích cỡ của tập H(x) như hình 2.1. 
+Cho trước một hàm ĐLNN f của X. Xét bất kì x∈X, tính mờ của x khi đó được đo bằng 
+đường kính tập f(H(x)) ⊆ [0, 1]. 
+ 
+Hình 2.1. Tính mờ của giá trị ngôn ngữ 
+Định nghĩa 2.2. Độ đo tính mờ. 
+Hàm fm: T→[0, 1] được gọi là độ đo tính mờ nếu: fm(c-) = θ > 0 và fm(c+) = 1 - θ > 0, 
+trong đó c- và c+ là các phần tử sinh âm và dương. 
+Giả sử tập các gia tử H = H+∪H-, H- = {h1, h2, …, hp} với h1>h2> … >hp, H+ = {hp+1, h p+2, 
+…, h p+q} với hp+1<hp+2< … <hp+q. Khi đó: 
+LittleLarge 
+Diameter of 
+f(H(LittleLarge)) 
+PossLarge 
+Diameter of
+f(H(PossLarge)) 
+Large
+MoreLarge 
+VeryLarge 
+Diameter of 
+f(H(MoreLarge)) 
+Diameter of 
+f(H(VeryLarge)) 
+Diameter of f(H(Large)) 
+0.5
+1
+0.75
+
+ 
+111
+Với bất kì x, y ∈T, h∈H, 
+( x)
+(
+)
+(x)
+( )
+fm h
+fm hy
+fm
+fm y
+=
+, đẳng thức này không phụ thuộc vào các 
+phần tử x, y và do đó ta có thể kí hiệu là µ(h) và gọi là độ đo tính mờ (fuzziness measure) của 
+gia tử h. 
+Tính chất của fm(x) và µ(h).  
+fm(hx) = µ(h)fm(x), ∀x∈T  
+ 
+ 
+ 
+(2.2) 
+1
+(
+)
+( )
+p q
+i
+i
+fm h c
+fm c
++
+=
+=
+∑
+, với c∈{c-, c+} 
+ 
+ 
+ 
+(2.3) 
+1
+(
+)
+( )
+p q
+i
+i
+fm h x
+fm x
++
+=
+=
+∑
+ 
+ 
+ 
+ 
+ 
+(2.4) 
+1
+( )
+p
+i
+i
+h
+µ
+α
+=
+=
+∑
+ và 
+1
+( )
+q
+i
+i
+p
+h
+µ
+β
+= +
+=
+∑
+với α, β > 0 và α+β = 1  
+(2.5) 
+2.1. Xây dựng hàm định lượng ngữ nghĩa trên cơ sở độ đo tính mờ của gia tử 
+Xét mô hình mờ sau đây: 
+IF x = A1 THEN y = B1 
+IF x = A2 THEN y = B2 
+… 
+ 
+ 
+ 
+ 
+ 
+ 
+ (2.6) 
+IF x = An THEN y = Bn
+. 
+Giả sử cho trước độ đo tính mờ của các gia tử µ(h) và các giá trị độ đo tính mờ của các 
+phần tử sinh 
+(
+)
+fm c−, 
+(
+)
+fm c+ và θ là phần tử trung hoà (neutral). 
+Hàm định lượng ngữ nghĩa v của T được xây dựng như sau với x = him…hi2hi1c: 
+(
+)
+(
+)
+v c
+fm c
+θ
+α
+−
+−
+=
+−
+, (
+)
+(
+)
+v c
+fm c
+θ
+α
++
++
+=
++
+ 
+2
+1
+2
+1
+( )
+(
+...
+)
+(
+)... (
+) (
+)
+( )
+im
+i
+i
+im
+i
+i
+fm x
+fm h
+h h c
+h
+h
+h
+fm c
+µ
+µ
+µ
+=
+=
+ 
+1
+1
+(
+)
+( )
+sgn(
+)
+(
+)
+(1 sgn(
+)sgn(
+)(
+)
+(
+)
+2
+p
+j
+j
+i
+i
+i
+i
+i
+j
+v h x
+v x
+h x
+fm h x
+h x
+h h x
+fm h x
+β
+α
+=
+
+
+=
++
+−
+−
+−
+
+
+
+
+∑
+ 
+nếu j<p và 
+1
+1
+1
+(
+)
+( )
+sgn(
+)
+(
+)
+(1 sgn(
+)sgn(
+)(
+)
+(
+)
+2
+j
+j
+j
+i
+i
+i
+i
+i
+p
+v h x
+v x
+h x
+fm h x
+h x
+h h x
+fm h x
+β
+α
+= +
+
+
+=
++
+−
+−
+−
+
+
+
+
+∑
+ 
+nếu j>p. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(2.7) 
+ Một cách trực cảm ta có thể xem mỗi mệnh đề if - then xác định một điểm vào và do đó n 
+mệnh đề của mô hình (2.6) sẽ xác định cho ta một đường cong trong không gian ngôn ngữ X×Y 
+và gọi là đường cong mờ C. Khi đó bài toán lập luận xấp xỉ trên tập mờ có thể chuyển về bài 
+
+ 
+112
+toán nội suy đối với đường cong mờ C. Giả sử 
+Xf  và 
+Yf  là các hàm ngữ nghĩa định lượng 
+tương ứng của X và Y. Các hàm này sẽ chuyển đường cong mờ C thành đường cong thực C 
+trong không gian [0, 1] × [0, 1]. Như vậy bài toán lập luận mờ được chuyển về bài toán nội suy 
+thông thường nhờ hàm định lượng ngữ nghĩa. 
+2.2. Điều khiển sử dụng đại số gia tử 
+Trên cơ sở lí thuyết ĐSGT [9, 10 ], trong [17] đã đưa ra sơ đồ điều khiển sử dụng ĐSGT 
+(HAC: Hedge Algebras – based controller) với ánh xạ ĐLNN (Semantically Quantifying 
+Mappings) như sau: 
+ 
+Sử dụng tiếp cận ĐSGT trong bài toán điều khiển lò nhiệt sẽ được xem xét cụ thể dưới đây. 
+3. ĐẶT VẤN ĐỀ 
+Hàm truyền của lò là một khâu quán tính bậc nhất có trễ: 
+lò
+exp(
+)
+W (P) = K
+1
+P
+tP
+τ
+−
++
+ 
+ 
+ 
+ 
+(3.1) 
+Với K là hệ số khuếch đại của đối tượng, K = 10oC/số; T hằng số thời gian, T = 1300 s;              
+τ thời gian trễ, τ = 30 s. 
+30
+lò
+W (S)
+K
+10
+1
+1300
+1
+P
+P
+e
+e
+TS
+S
+τ
+−
+−
+=
+=
++
++
+. 
+ 
+ 
+(3.2) 
+Vấn đề đặt ra là nghiên cứu so sánh dựa trên mô phỏng trên SIMULINK MATLAB một số 
+phương pháp điều khiển lò nhiệt như điều khiển mờ và phương pháp điều khiển sử dụng ĐSGT. 
+4. MÔ HÌNH MÔ PHỎNG CÁC BỘ ĐIỀU KHIỂN LÒ NHIỆT TRÊN SIMULINK 
+MATLAB 
+4.1. Mô hình mô phỏng các bộ điều khiển mờ và bộ điều khiển dựa trên ĐSGT khi không 
+có tác động của nhiễu phụ tải đối với lò nhiệt 
+Hình 2.2. Sơ đồ điều khiển sử dụng ĐSGT 
+Semantization
+(Ngữ nghĩa hoá) 
+HA-based
+controller
+Desemantization
+(Giải nghĩa) 
+QSMs
+(Ánh xạ NNĐL) 
+Plant
+(Đối tượng) 
+e
+u
+
+ 
+113
+ 
+Hình 4.1. Hệ thống không có tác động của nhiễu phụ tải 
+4.2. Mô hình mô phỏng các bộ điều khiển mờ và bộ điều khiển dựa trên ĐSGT khi có tác 
+động của nhiễu phụ tải đối với lò nhiệt  
+ 
+Hình 4.2. Hệ thống có tác động của nhiễu phụ tải 
+ 
+ 
+Các bộ điều khiển mờ và bộ điều khiển HAC được mô phỏng sử dụng phần mềm 
+SIMULINK MATLAB cho hai trường hợp không có nhiễu phụ tải (hình 4.1) và có nhiễu phụ tải 
+(hình 4.2), trong đó phép mờ hoá được xây dựng dựa trên phân hoạch các tập mờ dạng tam giác 
+đối với các đầu vào ET (hình 4.3), DET (hình 4.4) và đầu ra điều khiển OUT (hình 4.5). Hệ luật 
+điều khiển được cho trong bảng 4.1. Kết quả mô phỏng mô tả trong Phần 6. Phụ Lục.  
+ 
+ 
+
+ 
+114
+mf1      mf2      mf3      mf4      mf5       mf6       mf7      mf8        mf9 
+     1 
+ 
+ 
+ 
+ 
+ 
+  0 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ET     -5        -4        -3        -2        -1         0         1         2         3         4          5         (Volt) 
+Hình 4.3. Phân hoạch các hàm thuộc đầu vào ET 
+      mf1       mf2       mf3       mf4      mf5      mf6       mf7      mf8       mf9 
+     1 
+ 
+ 
+ 
+ 
+ 
+     0 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        
+DET     -2                         -1                          0                          1                         2         (Volt) 
+Hình 4.4. Phân hoạch các hàm thuộc đầu vào DET 
+ 
+      mf1       mf2        mf3       mf4       mf5      mf6      mf7       mf8       mf9 
+     1 
+ 
+ 
+ 
+ 
+ 
+     0 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        
+OUT       0                                                    0.5                                                   1          (Volt) 
+Hình 4.5. Phân hoạch các hàm thuộc đầu ra điều khiển OUT 
+ 
+Từ [8] các luật được mô tả trong bảng 4.1. 
+ 
+ 
+
+ 
+115
+Bảng 4.1. FAM 
+ ET 
+DET 
+mf1 
+mf2 
+mf3 
+mf4 
+mf5 
+mf6 
+mf7 
+mf8 
+mf9 
+mf1 
+mf1 
+  
+  
+  
+  
+  
+  
+  
+  
+mf2 
+  
+mf2 
+  
+  
+  
+  
+  
+  
+  
+mf3 
+  
+  
+mf3 
+  
+  
+  
+  
+  
+  
+mf4 
+  
+  
+  
+mf4 
+  
+  
+  
+  
+  
+mf5 
+  
+  
+  
+  
+mf5 
+  
+  
+  
+  
+mf6 
+  
+  
+  
+  
+  
+mf6 
+  
+  
+  
+mf7 
+  
+  
+  
+  
+  
+  
+mf7 
+  
+  
+mf8 
+  
+  
+  
+  
+  
+  
+  
+mf8 
+  
+mf9 
+  
+  
+  
+  
+  
+  
+  
+  
+mf9 
+Trong đó mfi (i = 1 ... 9) là các hàm thuộc dạng tam giác được phân bố trên các khoảng xác 
+định của hai biến vào ET, DET và 1 biến ra điều khiển OUT có thứ nguyên đơn vị là Volt với 
+các khoảng xác định [-5, 5], [-2, 2] và [0, 1] tương ứng.  
+4.3. Điều khiển dựa trên đại số gia tử (hình 4.1 và hình 4.2) 
+4.3.1. Ngữ nghĩa hoá (Semantization) các biến vào và biến ra điều khiển 
+Bộ tham số tính toán các giá trị trên đường cong ngữ nghĩa định lượng gồm: 
+C={0, Small, θ, Large,1}; H- = {Little} = {h-1}; q = 1; H+ = {Very} = { h1}; 
+p = 1; θ = 0,5 ;α = β = 0,5; µ(Very) = 0,5 = µ(h1); µ(Little) = 0,5 = µ(h-1);   
+Như vậy: fm(Small) = θ = 0,5 và fm(Large) = 1-fm(Small) = 1 – 0,5 = 0,5. 
+Các giá trị ngữ nghĩa định lượng cụ thể của 2 biến vào ET, DETvà 1 biến ra điều khiển 
+OUT được tính trên cơ sở các công thức (2.7) như sau: 
+1)      ν(Small) = θ - αfm(Small) = 0,25 
+2)    ν(Very Small) = ν(Small) + Sign(Very Small) * 
+ 
+ 
+3) ν(Little Small) = ν(Small) + Sign(Little Small) * 
+ 
+ 
+4) ν(Large) = θ + α fm(Large) = 0,75 
+5) ν(Very Large) = ν(Large) + Sign(Very Large)* 
+ 
+0,875
+})
+arg
+(
+5,0
+)
+arg
+fm(h
+{
+1
+1
+1
+i
+i
+=
+−
+∑
+=
+e
+L
+h
+fm
+e
+L
+0,125
+})
+(
+5,0
+)
+fm(h
+{
+1
+1
+1
+i
+i
+=
+−
+∑
+=
+Small
+h
+fm
+Small
+0.375
+}
+)
+Small
+h
+(
+fm
+5.0
+)
+Small
+fm(h
+{
+1
+1
+-
+1
+i
+i
+=
+∑
+−
+−
+−
+=
+
+ 
+116
+ 
+6) ν(Little Large) = ν(Large) + Sign(Little Large)* 
+ 
+ 
+Bảng 4.2 mô tả các biến ngôn ngữ và định lượng hoá ngữ nghĩa các biến này trên cơ sở 
+mục 4.2 cho cả 2 đầu vào ET, DET và 1 đầu ra điều khiển OUT.  
+Bảng 4.2. Ngữ nghĩa định lượng các tập mờ fmi (i = 1, 2, .. 9) 
+fm1 
+⇒ 
+Absolute Small = 0,0 
+fm2 
+⇒ 
+Very Small = 0,125 
+fm3 
+⇒ 
+Small = 0,25 
+fm4 
+⇒ 
+Little Small = 0,375 
+fm5 
+⇒ 
+Medium = 0,5 
+fm6 
+⇒ 
+Little Large = 0,625 
+fm7 
+⇒ 
+Large = 0,75 
+fm8 
+⇒ 
+Very Large = 0,875 
+fm9 
+⇒ 
+Absolute Large = 1,0 
+4.3.2. Ánh xạ ngữ nghĩa định lượng (SQMs) 
+Chuyển bảng FAM sang bảng SAM - bảng 4.3 trên cơ sở các kết quả tính toán tại phần trên 
+và các chuyển đổi ở bảng 4.2. 
+Bảng 4.3. SAM 
+ ET 
+DET 
+mf
+1 
+mf2 
+mf3
+mf4 
+mf
+5 
+mf6 
+mf7
+mf8 
+mf
+9 
+0 
+0,12
+5 
+0,2
+5 
+0,37
+5 
+0,5 
+0,62
+5 
+0,7
+5 
+0,87
+5 
+1 
+mf
+1 
+0 
+0 
+  
+  
+  
+  
+  
+  
+  
+  
+mf
+2 
+0,12
+5 
+  
+0,12
+5 
+  
+  
+  
+  
+  
+  
+  
+mf
+3 
+0,25 
+  
+  
+0,2
+5 
+  
+  
+  
+  
+  
+  
+mf
+4 
+0,37
+5 
+  
+  
+  
+0,37
+5 
+  
+  
+  
+  
+  
+0.625
+}
+)
+e
+arg
+L
+h
+(
+fm
+5.0
+)
+e
+arg
+L
+fm(h
+{
+1
+1
+-
+1
+i
+i
+=
+∑
+−
+−
+−
+=
+
+ 
+117
+mf
+5 
+0,5 
+  
+  
+  
+  
+0,5 
+  
+  
+  
+  
+mf
+6 
+0,62
+5 
+  
+  
+  
+  
+  
+0,62
+5 
+  
+  
+  
+mf
+7 
+0,75 
+  
+  
+  
+  
+  
+  
+0,7
+5 
+  
+  
+mf
+8 
+0,87
+5 
+  
+  
+  
+  
+  
+  
+  
+0,87
+5 
+  
+mf
+9 
+1 
+  
+  
+  
+  
+  
+  
+  
+  
+1 
+4.4 Xây dựng đường cong ngữ nghĩa định lượng với phép AND=PRODUCT 
+Bảng 4.4. AND=PRODUCT 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Đường cong ngữ nghĩa điều khiển
+0
+0,2
+0,4
+0,6
+0,8
+1
+1,2
+0
+0,2
+0,4
+0,6
+0,8
+1
+1,2
+ET*DET
+OUT
+ 
+Hình 4.6. Tập điểm trên đường cong ngữ nghĩa 
+ET 
+DET 
+ET & DET 
+OUT 
+0 
+0 
+0 
+0 
+0,125 
+0,125 
+0,015625 
+0,125 
+0,25 
+0,25 
+0,0625 
+0,25 
+0,375 
+0,375 
+0,140625 
+0,375 
+0,5 
+0,5 
+0,25 
+0,5 
+0,625 
+0,625 
+0,390625 
+0,625 
+0,75 
+0,75 
+0,5625 
+0,75 
+0,875 
+0,875 
+0,765625 
+0,875 
+1 
+1 
+1 
+1 
+
+ 
+118
+4.5. Giải nghĩa (Desematization) biến điều khiển ra 
+Trên cơ sở điều kiện đặt nhiệt độ lò ban đầu (150o, 175o, 200o, 225o, 250o) hoặc tổng hợp 
+theo quá trình tăng hoặc giảm nhiệt độ trong khoảng [150o, 250o] tính được các đại lượng ET và 
+DET tương ứng. Đây là điều kiện ban đầu cho quá trình tính toán ngữ nghĩa của hai biến vào ET 
+và DET dựa trên phép ngữ nghĩa hoá (Sematization). Trên cơ sở ánh xạ NNĐL (SQMs Hình 
+4.6) tính được ngữ nghĩa định lượng của biến ra điều khiển OUT. Từ đó, phép giải nghĩa 
+(Desemantization) cho phép tính giá trị thực của biến ra điều khiển OUT. 
+ Để so sánh, kết quả điều khiển dựa trên ĐSGT được thể hiện trên cùng đồ thị với các 
+phương pháp điều khiển mờ truyền thống trong Phần 6 Phụ lục. 
+Trong ví dụ cụ thể trên, đối tượng lò gia nhiệt công nghiệp [8] được cho dưới dạng hàm 
+truyền là một khâu quán tính bậc nhất có trễ (3.1) và (3.2). Các bộ điều khiển lò nhiệt như bộ 
+điều khiển mờ và bộ điều khiển sử dụng ĐSGT được thiết kế và mô phỏng bằng SIMULINK 
+MATLAB. Qua mô phỏng quá trình điều khiển lò nhiệt của các bộ điều khiển trên, có thể thấy 
+rõ về tổng thể tính ưu việt riêng của bộ điều khiển theo tiếp cận ĐSGT so với bộ điều mờ: 
+- Thời gian quá độ của điều khiển dựa trên ĐSGT với các giá trị đặt nhiệt độ khác nhau 
+luôn tốt hơn điều khiển mờ. Tuy nhiên, lượng quá điều chỉnh của tiếp cận điều khiển bằng 
+ĐSGT trong một vài trường hợp chưa phải đã tốt hơn tiếp cận mờ. 
+- Khi không có nhiễu phụ tải, trong quá trình điều khiển tổng hợp theo chiều tăng nhiệt độ 
+(150o:200o:250oC) hoặc giảm nhiệt độ (250o:200o:150oC), điều khiển dựa trên ĐSGT luôn cho 
+chất lượng điều khiển tốt hơn hẳn so với bộ điều khiển mờ. 
+- Đặc biệt khi có nhiễu phụ tải tác động vào hệ thống, điều khiển dựa trên ĐSGT luôn có 
+chất lượng điều khiển tốt hơn so với bộ điều khiển mờ. 
+5. KẾT LUẬN 
+- Tính quyết định trong bài toán điều khiển thông minh là lập luận xấp xỉ dựa trên các 
+thông tin ước lượng, không chính xác (lập luận mờ, suy luận mờ). Hạn chế của phương pháp lập 
+luận xấp xỉ dựa trên tập mờ trong điều khiển mờ là: 
++ Có nhiều yếu tố ảnh hưởng đến kết quả điều khiển qua các giai đoạn mờ hoá, suy 
+luận mờ và khử mờ. 
++ Không đảm bảo thứ tự ngữ nghĩa trong quá trình xử lí dữ liệu cho điều khiển. 
+- Với tiếp cận ĐSGT, việc tính toán là đơn giản và có khả năng điều khiển với độ chính 
+xác cao hơn so với phương pháp điều khiển mờ vì có rất ít các yếu tố ảnh hưởng đến quá trình 
+lập luận. 
+- Với lò nhiệt, là một đối tượng được sử dụng rộng rãi trong các lĩnh vực khác nhau, khi 
+biết rõ hàm truyền của đối tượng thì việc thiết kế một bộ điều khiển kinh điển là khá dễ dàng. 
+Tuy nhiên trong thực tế, thường ta không biết rõ tham số của hệ thống, ngoài việc thông qua 
+nhận dạng ta có thể dựa trên kinh nghiệm vận hành để thiết kế bộ điều khiển mờ cho hệ thống. 
+Trong trường hợp này, việc thiết kế một bộ điều khiển dựa trên cơ sở ĐSGT cho ưu điểm rõ rệt. 
+- Những nghiên cứu tiếp tục trong tương lai gần về ĐSGT sẽ hướng đến bài toán điều 
+khiển đối tượng có độ phức tạp cao hơn và bài toán tối ưu hoá chất lượng điều khiển trên cơ sở 
+bộ tham số của ĐSGT. 
+
+ 
+119
+Lời cảm ơn. Bài báo được sự hỗ trợ của Phòng thí nghiệm trọng điểm Công nghệ Mạng và Đa 
+phương tiện. 
+ 
+ 
+ 
+ 
+6. PHỤ LỤC 
+6.1. Đáp ứng của bộ điều khiển khi không có nhiễu 
+a. Đặt nhiệt độ lò 200oC 
+b. Đặt nhiệt độ lò 225oC 
+c. Đặt nhiệt độ lò 250oC 
+d. Đặt nhiệt độ lò 175oC 
+e. Đặt nhiệt độ lò 150oC 
+g. Điều khiển tổng hợp theo quá trình tăng nhiệt 
+
+ 
+120
+(150:200:250)oC  
+ 
+h. Điều khiển tổng hợp theo quá trình giảm nhiệt (250:200:150)oC 
+ 
+6.2. Đáp ứng của bộ điều khiển khi có tác động của nhiễu phụ tải 
+ 
+TÀI LIỆU THAM KHẢO 
+1. 
+L. Di Lascio, A. Gasilfi, and V. Loia, A New Model for Linguistic Modifiers - 
+International Journal of Approximate Reasoning 15 (1996) 25-47. 
+
+ 
+121
+2. 
+L. Di Lascio and A. Gisolfi - Averaging Linguistic Truth Values in Fuzzy Approximate 
+Reasoning, International Journal of Intelligent Systems 13 (1998) 301-318. 
+3. 
+Cavaliere Luisa, Di Lascio Luigi, Gisolfi Antonio - The algebraic properties of the 
+linguistic truth-values, J. Fuzzy Math. 5 (4) (1997) 805-827 (1997).  
+4. 
+Badredine Arfi - Linguistic Fuzzy-Logic Game Theory, Journal of Conflict Resolution 50 
+(1) (2006) 28-57. 
+5. 
+Badredine Arfi - Linguistic Fuzzy-Logic Social Game of Cooperation, Rationality and 
+Society 18 (4) (2006) 471-537. 
+6. 
+Li Zou, Wenjiang Li, and Yang Xu - Six-Element Linguistic Truth-Valued Intuitionistic 
+Reasoning in Decision Making, Lecture Notes in Computer Science, Springer Berlin, 
+Heidelberg, Vol. 5263/2008, 266-274. 
+7. 
+Zou Li, Da Ruan, Pei Zheng, Xu Yang - A linguistic truth-valued reasoning approach in 
+decision making with incomparable information, Journal of Intelligent and Fuzzy Systems 
+19 (4-5) (2008) 335-343. 
+8. 
+Nguyễn Hữu Công - Điều khiển tối ưu cho hệ có phân bố, Luận án Tiến sĩ kỹ thuật, 2003. 
+9. 
+Nguyen Cat Ho, W. Wechler - Hedge algebra: An algebraic approach to structures of sets 
+of linguistic truth values, Fuzzy sets and systems 35 (1990) 281-293. 
+10. Nguyen Cat Ho, W. Wechler - Extended algebra and their application to fuzzy logic, 
+Fuzzy sets and systems 52 (1992) 259-281. 
+11. N. C. Ho, V. N. Lan, and L. X. Viet - Quantifying Hedge Algebras. Interpolative 
+reasoning method and its application to some problems of fuzzy control, Wseas 
+Transactions On Computer 5 (11) (2006) 2519-2529. 
+12. N. C. Ho, V. N. Lan - Hedge Algebras, An algebraic approach to domains of linguistic 
+variables and their applicability. 
+13. ASEAN Journal on Science and Technology for Development – Vol. 23, N1&2, 1-18, 
+2006. 
+14. N. C. Ho , V. N. Lan, L. X. Viet - An interpolative reasoning method based on Hedge 
+Algebras and its application to a problem of fuzzy control, Proceedings of the 10th 
+WSEAS International on COMPUTERS, Vouliagmeni, Athens, Greece, July 13-15, 2006, 
+526-534. 
+15. Vũ Như Lân, Nguyễn Tiến Duy - Nhận dạng mô hình hệ dựa trên luật sử dụng đại số gia 
+tử, Tạp chí Khoa học và Công nghệ 45 (1) (2007) 1-6. 
+16. N. C. Ho, V. N. Lan - Hedge Algebras – An order – based structure of terms – domains: 
+An algebraic approach to human reasoning, Journal of Science and Technology 45 (6)        
+77-108. 
+17. N. C. Ho, V. N. Lan, and L. X. Viet - Optimal hedge-algebras-based controller: Design 
+and application, Fuzzy Sets and Systems 159 (2008) 968-989. 
+SUMMARY 
+PERFOMACE COMPARISON BETWEEN FUZZY LOGIC CONTROLLERS AND                
+HEDGE ALGEBRAS – BASED CONTROLLER FOR FURNACE 
+
+ 
+122
+In this paper, two controllers such as FLC (Fuzzy Logic Controller) and HAC (Hedge 
+Algebras – Based Controller) are simulated in MATLAB SIMULINK. All the successfully 
+designed controllers were compared. The responses of each controller were plotted in one 
+window to verify the performance of each control algorithm. Simulation study has been done in 
+MATLAB SIMULINK shows that the new controller – HAC produced better response and 
+better performance compared to FLC   strategies for controlling the temperature plant. 
+Địa chỉ: 
+Nhận bài ngày 12  tháng 8 năm 2008
+Nguyễn Tiến Duy, 
+Đại học Kỹ thuật công nghiệp Thái Nguyên. 
+Vũ Như Lân, 
+Viện Công nghệ thông tin, VAST. 

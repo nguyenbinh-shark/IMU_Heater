@@ -76,7 +76,9 @@ def cases():
     tuned = os.path.join(ROOT, "sim", "results", "tuned_params.json")
     out = [("Vendor", []), ("PI", [0.0, 2.0]), ("Fuzzy", [0.3, 1.5, -1.5, 1.0, 1.0]),
            ("HAC", [0.3, 1.5, -1.5, 0.5, 0.5]), ("Fuzzy", [-0.7, 0.3, -0.6, 1.8, 0.5]),
-           ("HAC", [-0.8, 0.2, -0.5, 0.25, 0.75])]
+           ("HAC", [-0.8, 0.2, -0.5, 0.25, 0.75]),
+           ("Fuzzy", [-0.5, 0.3, -1.0, 1.4, 0.7, 0.3, 0.65]), ("HAC", [-0.5, 0.3, -1.0, 0.1, 0.8, 0.3, 0.65]),
+           ("HAC", [-0.4, 0.2, -1.2, 0.9, 0.2, 0.8, 0.2])]
     if os.path.exists(tuned):
         with open(tuned, encoding="utf-8") as f:
             for key, v in json.load(f)["controllers"].items():

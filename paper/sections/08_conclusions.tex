@@ -1,0 +1,7 @@
+\section{Conclusions}
+\label{sec:conclusions}
+An asymmetric hedge-algebra-based incremental temperature controller has been specified for an IMU heater with slow and quantized measurements. The implementation keeps the neutral input pair at a zero command increment and shares its measurement estimator, rule table, startup policy, voltage mapping, and actuator constraints with a tuned Mamdani comparator. A PI controller receives the same optimization budget and provides an essential reference for the dominant thermal dynamics.
+
+The available records support a preliminary local thermal model and demonstrate repeated short startup followed by PI holding under the recorded board conditions. The current identified-plant simulations show a tradeoff: HAC+FF produces less command variation, while PI retains better readiness and disturbance rejection in the pooled numerical assessment. They do not establish HAC superiority or measured heading improvement.
+
+The next evidence required is the frozen-parameter randomized board comparison, DWT cycle-count measurements, and stationary gyroscope evaluation with matched calibration windows. Until those experiments are complete, the manuscript supports the controller formulation and comparison protocol, with explicit preliminary numerical findings and \TBD{pending hardware conclusions}.

@@ -204,6 +204,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
     ap.add_argument("--port", help="serial port of the USB-UART adapter, e.g. COM7")
+    ap.add_argument("--stlink", action="store_true",
+                    help="no USB-UART: same protocol over ST-Link SWD (bench/stlink_transport.py)")
     ap.add_argument("--fake", action="store_true", help="simulated board (bench/fake_rig.py)")
     ap.add_argument("--speed", type=float, default=200.0, help="fake rig speed-up")
     ap.add_argument("--out", default=os.path.join(ROOT, "data"))
@@ -228,8 +230,12 @@ def main():
         transport = FakeRig(v_in=plan.get("expect_vbat", 24.0), speed=args.speed)
     elif args.port:
         transport = SerialTransport(args.port)
+    elif args.stlink:
+        from stlink_transport import StlinkTransport
+        os.makedirs(args.out, exist_ok=True)
+        transport = StlinkTransport(os.path.join(args.out, dt.datetime.now().strftime("openocd_%Y%m%d_%H%M%S.log")))
     else:
-        ap.error("--port or --fake")
+        ap.error("--port, --stlink or --fake")
 
     rig = Rig(transport)
     rig.start()
@@ -257,6 +263,7 @@ def main():
         ref = idle_reference(rig, pc) if pc.get("cooldown") else None
         with open(os.path.join(session, "session.json"), "w", encoding="utf-8") as f:
             json.dump({"plan": plan, "room_c": room, "fake": args.fake, "seed": args.seed, "vcal": args.vcal,
+                       "transport": "fake" if args.fake else "stlink" if args.stlink else f"serial {args.port}",
                        "idle_ref": ref, "start": stamp}, f, indent=2)
 
         todo = schedule(plan, args.seed)
@@ -268,6 +275,9 @@ def main():
             t_host = time.time()
             status = execute(rig, run, run_dir, plan, ref)
             print(f"  -> {status} ({time.time() - t_host:.0f} s host)", flush=True)
+            if args.stlink:
+                print(f"     SWD: longest poll gap {transport.max_poll_gap_s:.2f} s, "
+                      f"firmware TX drops {transport.tx_dropped()}", flush=True)
             if status.startswith("fault"):
                 print("Stopping the plan on a board fault; inspect before continuing.", flush=True)
                 break

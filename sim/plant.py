@@ -13,7 +13,7 @@ from scipy.linalg import expm
 @dataclass(frozen=True)
 class PlantParams:
     # Heater: resistor bank fed from VCC_IN, switched by Q9 on TIM3_CH4 (PB1).
-    r_heater: float = 28.8   # ohm, whole bank (assumed: 20 W at 24 V, 100 % duty)
+    r_heater: float = 28.8   # ohm, whole bank (assumed: 20 W at 24 V, 100 % duty; schematic says 10 x 470 = 47)
     duty_max: float = 0.05   # vendor code: MAX_OUT 500 / ARR 10000
     duty_abs: float = 0.07   # firmware hard ceiling (board.h HEATER_DUTY_ABS)
     v_nom: float = 24.0      # V, voltage the power cap is defined at
@@ -26,6 +26,7 @@ class PlantParams:
     r_hb: float = 25.0       # heater zone -> board (spreading)
     r_ba: float = 15.0       # board -> ambient (convection, still air)
     p_self: float = 0.5      # MCU + DC/DC self-heating into the board
+    sensor_delay: float = 0.0  # s, die -> temperature register lag (identified L)
 
     @property
     def p_cap(self) -> float:
@@ -42,7 +43,23 @@ def load_plant(path):
     with open(path, encoding="utf-8") as f:
         rep = json.load(f)
     known = PlantParams.__dataclass_fields__
-    return PlantParams(**{k: v for k, v in rep["params"].items() if k in known}), rep.get("k_fan")
+    params = {k: v for k, v in rep["params"].items() if k in known}
+    params["sensor_delay"] = rep.get("delay_s", 0.0)
+    return PlantParams(**params), rep.get("k_fan")
+
+
+def load_first_order(path, params: PlantParams):
+    """(gain K per unit u, tau s) of the first-order fit stored next to the
+    identified model (other_models.M1), or None. This is the model the firmware
+    fast start uses: u = 1 is the power cap at v_nom."""
+    if not path:
+        return None
+    import json
+    with open(path, encoding="utf-8") as f:
+        m1 = json.load(f).get("other_models", {}).get("M1")
+    if not m1:
+        return None
+    return m1["q"]["K"] * params.p_cap, m1["q"]["tau"]
 
 
 def perturb(p: PlantParams, rng: np.random.Generator, spread: float) -> PlantParams:

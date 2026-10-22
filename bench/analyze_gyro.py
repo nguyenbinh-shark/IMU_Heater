@@ -17,11 +17,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from data import load_run, run_dirs, sp_events
+from metrics import ready_time
 
 AXES = ("gx", "gy", "gz")
 COLORS = {"gx": "#2a78d6", "gy": "#eb6834", "gz": "#1baf7a"}
 CAL_S = 3.0
-GATES = [("±0.5 K × 5", 0.5, 5), ("±0.25 K × 5", 0.25, 5), ("±0.125 K × 10", 0.125, 10)]
+# (label, band, n, spread): spread None is the in-band-only rule; 0.125 K adds the settled check
+GATES = [("±0.5 K × 5", 0.5, 5, None), ("±0.5 K × 10, settled", 0.5, 10, 0.125),
+         ("±0.25 K × 5", 0.25, 5, None), ("±0.125 K × 10", 0.125, 10, None)]
 
 
 def tco(run, out):
@@ -101,17 +104,13 @@ def gate_study(run, horizons=(600.0, 1800.0)):
     g, c, sp = run["G"], run["C"], run["sp"]
     tg, gz = g["t"].to_numpy(), g["gz_dps"].to_numpy()
     dt = np.diff(tg, prepend=tg[0])
-    rules = GATES if run["meta"]["mode"] == "CTRL" else [("boot + 60 s", None, None)]
+    rules = GATES if run["meta"]["mode"] == "CTRL" else [("boot + 60 s", None, None, None)]
     res = []
-    for label, band, n in rules:
+    after = c["t"] >= 0
+    for label, band, n, spread in rules:
         ready = 60.0
         if band is not None:
-            ready, k = np.nan, 0
-            for ti, yi in zip(c["t"], c["temp"]):
-                k = k + 1 if ti >= 0 and abs(yi - sp) <= band else 0
-                if k >= n:
-                    ready = float(ti)
-                    break
+            ready = ready_time(c["t"][after], c["temp"][after], sp, band, n, spread)
         row = {"run": run["id"], "gate": label, "ready_s": ready}
         if not np.isnan(ready):
             cal = (tg >= ready) & (tg < ready + CAL_S)

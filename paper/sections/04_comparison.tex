@@ -1,0 +1,49 @@
+\subsection{Comparator Controllers}
+\label{sec:comparators}
+
+\subsubsection{Centroid Mamdani Incremental Controller}
+The fuzzy comparator uses the state update in Equation~\eqref{eq:incremental} and the rate estimate in Equation~\eqref{eq:rate}. Its inference uses triangular input partitions with shoulder sets at the ends. Let
+\begin{equation}
+ c_i=\operatorname{sgn}(i)|i/\NumThree|^{\gamma_{\rm in}},\qquad
+ \widetilde c_i=\begin{cases}
+ \NumTwo\theta_{\rm in}c_i,&c_i<\NumZero,\\
+ \NumTwo(\NumOne-\theta_{\rm in})c_i,&c_i\geq\NumZero,
+ \end{cases}
+ \label{eq:fuzzycenters}
+\end{equation}
+for the same ordered label indices as the HAC. Neighboring centers define the input triangles. Within an interior interval, only the two adjacent sets have nonzero membership and their grades sum to unity. The output centers use an independent exponent $\gamma_{\rm out}$ on a symmetric universe. This symmetry keeps the neutral output set centered at zero; applying input-style asymmetric triangles directly to the output would in general move their centroids away from their peaks.
+
+Each rule uses minimum conjunction and minimum implication. Rules with the same output label are combined by maximum, and the output sets are aggregated by maximum. The centroid is evaluated on \NumCentroidPoints{} uniformly spaced output samples $v_m$:
+\begin{equation}
+ \bar v=\frac{\sum_m v_m\mu_{\rm agg}(v_m)}{\sum_m\mu_{\rm agg}(v_m)},\qquad
+ F_{\rm M}(x_k,z_k)=\begin{cases}
+ \NumTwo\theta_{\rm out}\bar v,&\bar v<\NumZero,\\
+ \NumTwo(\NumOne-\theta_{\rm out})\bar v,&\bar v\geq\NumZero.
+ \end{cases}
+ \label{eq:mamdani}
+\end{equation}
+A zero denominator returns zero. The output-side asymmetry is a sign-dependent gain after defuzzification, preserving $F_{\rm M}(\NumZero,\NumZero)=\NumZero$. The Mamdani vector contains the same three logarithmic gains as HAC, followed by $\gamma_{\rm in},\gamma_{\rm out},\theta_{\rm in},\theta_{\rm out}$. Equal vector dimension gives the nonlinear controllers comparable freedom, although the families of representable surfaces remain different.
+
+The selected comparator is specifically a sampled-centroid Mamdani implementation. It does not represent all fuzzy inference systems. In particular, a zero-order Sugeno controller with the same semantic knots, triangular partitions of unity, product conjunction, singleton consequents $S_{ij}$, and normalized product-weighted averaging reproduces the bilinear interpolation in Equation~\eqref{eq:hacinference} when the input clipping and output affine scaling are also retained. An efficiency difference against the present Mamdani code would therefore be an implementation-specific comparison, not evidence that linguistic fuzzy control intrinsically requires more computation than HAC.
+
+\subsubsection{PI with Back-Calculation Anti-Windup}
+The conventional baseline is a positional PI controller, updated only on temperature events. With internal integral state $I_k$, the implemented order is
+\begin{align}
+ v_k&=K_pe_k+I_k,\qquad u_k=\operatorname{clip}(v_k,\NumZero,\NumOne),\nonumber\\
+ I_{k+\NumOne}&=I_k+\frac{K_pT_c}{T_i}e_k+
+                         \frac{T_c}{T_i}(u_k-v_k).
+ \label{eq:pi}
+\end{align}
+The tracking time constant for back calculation equals $T_i$. The startup preload sets the output and integral state to $u_h$; the subsequent proportional term is evaluated in the normal update. PI optimizes $\log K_p$ and $\log T_i$. Its smaller parameter vector is not given a smaller evaluation budget. PI is a substantive comparator because the available plant evidence indicates a dominant thermal mode and a long steady operating interval.
+
+\subsubsection{Unchanged Manufacturer Reference}
+The manufacturer reference retains its shipped computational structure:
+\begin{equation}
+ v_k=K_Pe_k+K_I(e_k+e_{k-\NumOne}+e_{k-\NumTwo})+
+ K_D(e_k-e_{k-\NumOne}),\qquad
+ u_k=\operatorname{clip}(v_k,\NumZero,M)/M.
+ \label{eq:vendor}
+\end{equation}
+Its source gains are $K_P=\NumVendorKp$, $K_I=\NumVendorKi$, $K_D=\NumVendorKd$, with saturation scale $M=\NumVendorMax$; they are retained rather than optimized. The quantity multiplied by $K_I$ is a finite sum of recent errors, not an unbounded integral state. Consequently, the algorithm should not be interpreted as a conventional PID with integral rejection of a constant thermal load. The firmware executes this reference more frequently than the temperature refreshes, using held temperature readings; the simulator evaluates it at every simulation step. Timing effects in this comparison must therefore be checked by the hardware experiment.
+
+The primary feedback-law comparison is among separately tuned PI, Mamdani, and HAC configurations using the shared startup path. The manufacturer trace answers a different question: how the configured experimental stack differs from the shipped reference. It is useful operational context but cannot isolate the benefit of semantic interpolation.

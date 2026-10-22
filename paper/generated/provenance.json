@@ -1,0 +1,31 @@
+{
+  "refreshed_utc": "2026-10-22T18:00:09.538377+00:00",
+  "sources": {
+    "sim/results/summary.md": "a6da22b2a029daeececb64f42799307977f00128c1336dcd8ef91e24d3ad038b",
+    "sim/results/tuned_params.json": "d04fcee6f0c825adf895eef8f27a0c481125a1dce69f4ce9bc51bf8f9d0b0743",
+    "sim/results/paper/fig_ctrl_surfaces.pdf": "46ce074a5934c4171675fea3129dcfcdbeed378ef6225eaabc9711bf92a6fe48",
+    "data/identified/20261022_231653/fig3_validation.pdf": "04db3bda1b8bb6bdca7754b8d6a9d6b61019f05d70f841360c7f239484e46a86",
+    "sim/results/figures/airflow.png": "28a0b5df5c7a953d12d7ecc2ff7aa0c6403833117bb613331dbd88d8972f33f6"
+  },
+  "simulation_evals": 3050,
+  "simulation_controller_dimensions": {
+    "PI": 2,
+    "PI+FF": 2,
+    "Fuzzy": 7,
+    "Fuzzy+FF": 7,
+    "HAC": 7,
+    "HAC+FF": 7
+  },
+  "status": "Frozen preliminary snapshot preceding the independent fitted-sensor-delay revision. Later source-context changes are disclosed separately.",
+  "context_sources": {
+    "docs/01_phan_cung.md": "aef3428979e8f1280e8afd56fb230a30bf8fba6fb0fb61c71473633cb616bd95",
+    "docs/02_giao_thuc_uart.md": "aee294ae179641e85f52af0783f2642a6b31251e1a9238f043da516a869012c3",
+    "docs/03_quy_trinh_thi_nghiem.md": "f6e464fed944ee5aabb0085264cbae2b0c573607c14e1c3c674fb29ef80dc659",
+    "sim/controllers.py": "01ae03de1c9eaebd19475774269597c458ec0e71d01df10ad2dbc9e62503adc4",
+    "sim/sim.py": "a91869cdd18713a3bf0c603db87b370bffd1d3d36cde0cbc6242482bb29d8af9",
+    "data/identified/20261022_231653/report.md": "e7cf8978d99cd6c930431e7af9b13b89832815a4d326a9ebe4274011b404bf35",
+    "data/heat/20261022_195804/metrics.json": "eb34e42d1c238355382684186dacfc020a9920494328e40bb090ecd1e02dc76d",
+    "sim/plant.py": "82fb9a054f784a759892ca0179661cd654fa9d6e160214e3d76e41a48967bc01"
+  },
+  "context_source_note": "Pre-revision code hashes from the captured baseline; no archived source checkout is implied. Frozen numerical results precede the fitted-delay rerun."
+}

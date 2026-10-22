@@ -20,6 +20,9 @@ và không có bù áp pin (FF).
 1. [docs/01_phan_cung.md](docs/01_phan_cung.md): chân, đấu adapter UART và quạt, đo trước khi chạy, an toàn.
 2. [docs/02_giao_thuc_uart.md](docs/02_giao_thuc_uart.md): lệnh và định dạng dữ liệu.
 3. [docs/03_quy_trinh_thi_nghiem.md](docs/03_quy_trinh_thi_nghiem.md): E0–E4, phân tích, đối chiếu với đóng góp của bài.
+4. [docs/07_mo_hinh_nhiet_de_hieu.md](docs/07_mo_hinh_nhiet_de_hieu.md): mô hình nhiệt giải thích cho người không chuyên, câu hỏi phản biện, đoạn văn mẫu.
+5. [docs/08_y_tuong_bai_bao.md](docs/08_y_tuong_bai_bao.md): ý tưởng bài báo (HAC), bằng chứng còn thiếu, đánh giá tầm tạp chí.
+6. [docs/09_bao_cao_dem_23_10.md](docs/09_bao_cao_dem_23_10.md): so sánh chỉ bộ điều khiển (không boost), hàm chi phí, Pareto, chạy E3 qua ST-Link.
 4. [sim/README.md](sim/README.md): mô hình, bộ điều khiển, quy trình so sánh công bằng.
 
 ## Bắt đầu nhanh
@@ -91,16 +94,18 @@ khoảng tin cậy 95 % (hiệu chỉnh theo tự tương quan của phần dư)
 (booktabs), CSV, `identified_params.json` (dùng cho `sim/tune.py --plant`), và `report.md` (phương pháp, kết quả, giới
 hạn, đoạn văn mẫu tiếng Anh). Đọc được cả log ST-Link và log `run_plan.py` (E1).
 
-Kết quả sơ bộ ([báo cáo](data/identified/20261022_212237/report.md)): M3 có AIC nhỏ nhất, fit 93,6 % trên các phiên
+Kết quả sơ bộ ([báo cáo](data/identified/20261022_231653/report.md)): M3 có AIC nhỏ nhất, fit 93,6 % trên các phiên
 kiểm chứng (RMSE 0,123 K, sai số đỉnh 0,085 K), so với 89,5 % của FOPDT. Hằng số thời gian 0,77 s (lõi IMU), 13,3 s (vùng
 sấy) và khoảng 600 s (board, chưa xác định chặt). Đường chậm qua board không nhận dạng riêng từng tham số được vì dữ liệu
-chỉ có xung sấy ngắn; cần E1. R sấy chưa đo nên đang dùng 28,8 Ω.
+chỉ có xung sấy ngắn; cần E1. R sấy lấy theo sơ đồ: 10 × 470 Ω song song = 47 Ω (chưa đo). Với R này nhiệt dung
+vùng sấy C_h = 0,14 J/K [0,11; 0,17], khớp ước lượng từ kích thước đảo 5 × 7 × 2 mm (khoảng 0,16 J/K). Phòng 26 °C
+(điều hòa) cho board tự tỏa P_self ≈ 0,26 W (nhiệt nền fit 32,9 °C).
 
 ## Trạng thái
 
 | Phần | Trạng thái |
 |---|---|
-| Mô phỏng + tối ưu + Monte Carlo | Chạy được. Tham số mặc định trong `plant.py` là **giả định**, lệch xa board thật (1 % duty: giả định +5,3 K xác lập, đo được ~+11 K với τ ≈ 13 s). Đã có mô hình nhận dạng sơ bộ từ log ngày 22/10 ([báo cáo](data/identified/20261022_212237/report.md)): đường nhanh xác định tốt, đường chậm qua board cần E1. Tham số `tuned_params.json` hiện có vẫn tune trên mô hình giả định; `run_plan.py` từ chối kế hoạch dùng `tuned` cho tới khi chạy `tune.py --plant` |
+| Mô phỏng + tối ưu + Monte Carlo | Chạy được. Tham số mặc định trong `plant.py` là **giả định**, lệch xa board thật (1 % duty: giả định +5,3 K xác lập, đo được ~+11 K với τ ≈ 13 s). Đã có mô hình nhận dạng sơ bộ từ log ngày 22/10 ([báo cáo](data/identified/20261022_231653/report.md)): đường nhanh xác định tốt, đường chậm qua board cần E1. `tuned_params.json` và `sim/results/summary.md` đã tune và đánh giá lại trên mô hình sơ bộ này; tune lại lần cuối sau E1, E2 |
 | Bộ điều khiển C | Trùng bản Python, sai lệch ≤ 1.5e-6 (`tests/test_controllers_c.py`) |
 | Firmware | Đã nạp, verify và thử trên STM32H723 ngày 22/10/2026. Ở VCC_IN ≈24,06 V, PWM 1% làm BMI088 tăng từ 31,9 lên 39,9 °C trong ≈33 s; tắt sấy thì nguội. Không báo lỗi cảm biến. Chưa kiểm chứng giữ nhiệt vòng kín/E1–E4. Xem [biên bản kiểm tra](docs/04_kiem_tra_board.md). Bản 0.2.0 (khởi động nhanh `BOOST`, ngắt khi nhiệt độ đứng, ngắt dự phòng theo MCU, NMI tắt sấy) đã nạp ngày 22/10 và chạy 23 chu kỳ boost trên firmware ([data/heat](data/heat/README.md): `20261022_145715`, `20261022_195804`) |
 | Script thí nghiệm + phân tích | Đã chạy trọn trên rig giả. Trên dữ liệu giả, nhận dạng tìm lại tham số đúng trong ~1–2 % |

@@ -1,0 +1,72 @@
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Robot Controller and Measurement Constraints}
+\label{sec:hardware}
+The experimental platform is a DM-MC02 robot controller using an STM32H723VGT6 microcontroller and a BMI088 inertial measurement unit. The heater and IMU occupy an approximately \NumIslandWidth{} by \NumIslandLength~mm PCB island with a board thickness of \NumIslandThickness~mm. Three cut edges separate this region from the surrounding board; a bridge approximately \NumBridgeWidth~mm wide carries the connections. This geometry reduces the thermal path to the rest of the board. The present work does not quantify its mechanical stress isolation or compare alternative island geometries.
+
+The heater consists of \NumHeaterCount{} parallel resistors of nominal resistance \NumResistorOhm~$\Omega$, giving an equivalent schematic resistance of \NumHeaterOhm~$\Omega$. A MOSFET switches the supply through this array using an \NumPwmHz~Hz PWM output. The nominal supply is \NumVnom~V. The nominal maximum duty of \NumDutyPercent\,\% corresponds to approximately \NumPmax~W with the schematic resistance. The heater resistance has not yet been measured independently, so absolute power and energy estimates retain this qualification. The island geometry and component values are taken from the board documentation and schematic, rather than inferred from thermal response alone.
+
+The temperature output is quantized in \NumSensorStep~K steps and updates nominally every \NumSensorPeriod~s~\cite{bmi088}. The implementation polls the temperature register; a changed value indicates an update, while a timeout permits a held value to be treated as a subsequent reading. Consequently, repeated log rows and repeated register values are not independent fast temperature measurements. The control and analysis paths distinguish controller-update records from the faster telemetry stream. A register update can also be detected late, which matters when evaluating a short startup transient.
+
+Gyroscope acquisition uses a nominal \NumGyroHz~Hz rate and a range of $\pm\NumGyroRange$~degrees/s. The telemetry stream reports window-averaged gyroscope data at \NumTelemetryHz~Hz and includes device timestamps, temperature, supply voltage, heater command, and fault flags. A UART link operates at \NumUartBaud{} baud. The microcontroller temperature is logged as a proxy for the thermal condition of the surrounding board, not as a calibrated measurement of the IMU island or ambient air.
+
+\begin{figure}[t]
+ \centering
+ \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering
+ \vspace{\baselineskip}
+ \TBD{Hardware photograph and dimensioned board detail}\par
+ Show the BMI088 island, heater array, connecting bridge, supply connection,
+ fixed fan position, and an independent room-temperature probe.
+ \vspace{\baselineskip}}}
+ \caption{Required hardware documentation for the final experiment. This framed panel marks a missing photograph; it is not a measured or reconstructed board image.}
+ \label{fig:hardware}
+\end{figure}
+
+\subsection{Shared Command and Startup Path}
+\label{sec:actuation}
+All controllers return a normalized heater command $u\in[\NumZero,\NumOne]$. Let $d_n$ be the nominal maximum duty, $d_a$ the absolute duty cap, $V_n$ the nominal voltage, and $V$ the measured supply voltage. The applied duty and heater power are
+\begin{align}
+ s_V &= (V_n/V)^{\NumTwo}, \qquad
+ d_c(V)=\min\{d_n\max(s_V,\NumOne),d_a\},\nonumber\\
+ d &= \operatorname{clip}\!\left(d_nu\,s_V^{\chi},\NumZero,d_c(V)\right),
+ \qquad P_h=dV^{\NumTwo}/R_h,
+ \label{eq:heatermap}
+\end{align}
+where $\chi$ is enabled for voltage feedforward (FF) and disabled otherwise. Here $d_n=\NumDutyPercent\,\%$ and $d_a=\NumDutyAbsPercent\,\%$. Thus the command is bounded by the same voltage-dependent physical cap in every configuration. The squared voltage correction follows the resistive-heater power relation and is already present in practical flight-controller heater software~\cite{px4heater}. It is a shared implementation feature in this study, rather than a proposed control principle. Compensation ceases to maintain the nominal power when the absolute duty cap is reached.
+
+A common model-based startup sequence is applied to the tuned controllers. Let $y_0$ be the initial measured temperature, $T_r$ the setpoint, $K_b$ the fitted first-order gain per unit normalized command, $\tau_b$ its time constant, and $m_b$ a startup margin. The planned full-power interval and holding command are
+\begin{equation}
+ t_b=\operatorname{clip}\!\left[-\tau_b\log\!\left(\NumOne-
+ \frac{T_r-m_b-y_0}{K_b}\right),\NumZero,t_{b,\max}\right],
+ \qquad
+ u_h=\operatorname{clip}\!\left(\frac{T_r-y_0}{K_b},\NumZero,\NumOne\right).
+ \label{eq:boost}
+\end{equation}
+The implementation handles a nonpositive target rise by skipping the startup phases and handles an unreachable logarithm argument by using the maximum full-power duration. Full power is followed by a holding interval before the selected feedback controller takes over. The default margin, hold interval, and maximum full-power interval are \NumBoostMargin~K, \NumBoostHold~s, and \NumBoostMax~s, respectively. The firmware schedules the phases from device time and preloads the subsequent controller at $u_h$.
+
+During both startup phases the voltage compensation is enabled, including when the subsequent feedback experiment has FF disabled. This matches the implemented startup model, which assumes nominal-voltage power, and prevents a supply change from altering the intended pulse energy before feedback begins. The FF label therefore describes the feedback phase. The manufacturer reference retains its original startup behavior. Improvements relative to that reference cannot be assigned entirely to the HAC inference law because startup and tuning also differ.
+
+\input{sections/03_hac}
+\input{sections/04_comparison}
+
+\subsection{Compact Thermal Plant Used for Tuning}
+\label{sec:model}
+The tuning plant represents the heater island, IMU package, and surrounding board as a three-node lumped thermal network. Its role is to generate comparable tuning trajectories, rather than to establish a new heat-transfer model. With node temperatures $T_h,T_i,T_b$, ambient temperature $T_a$, heat capacities $C_h,C_i,C_b$, thermal resistances $R_{hi},R_{ha},R_{hb},R_{ba}$, board self-heating $P_s$, and airflow multiplier $k_a$, the model is
+\begin{align}
+ C_h\dot T_h &=P_h-\frac{T_h-T_i}{R_{hi}}
+             -k_a\frac{T_h-T_a}{R_{ha}}-\frac{T_h-T_b}{R_{hb}},\nonumber\\
+ C_i\dot T_i &=\frac{T_h-T_i}{R_{hi}},\nonumber\\
+ C_b\dot T_b &=P_s+\frac{T_h-T_b}{R_{hb}}
+             -k_a\frac{T_b-T_a}{R_{ba}}.
+ \label{eq:thermal}
+\end{align}
+An exact zero-order-hold discretization supplies the simulated state update. The frozen simulation snapshot holds and quantizes the IMU-node temperature, with a variable sampling phase. The preliminary identification report also estimates an effective output delay; this delay combines sensing and acquisition effects and should not be interpreted as a separately measured physical transport delay. The numerical results retained in this draft do not include that additional fitted delay. A separate source revision and rerun were in progress when the snapshot was frozen; their results must be reviewed before replacing the tables or strengthening the conclusions.
+
+Nonlinear least squares fitted the network to \ModelSamples{} temperature readings from a \ModelFitMinutes~min session containing \ModelCycles{} heating cycles. The fit was checked against \ModelValidationSessions{} further recorded sessions. The physical network parameters were held fixed during these checks, while session-specific effective ambient offsets and initial board offsets were estimated. This is an independent-session validation with nuisance-offset adjustment, rather than a fully parameter-free prediction of absolute temperature. First-order-plus-dead-time and two-node alternatives were fitted to the same records.
+
+The three-node model has a preliminary mean validation fit of \ModelFit\,\% and RMSE of \ModelRmse~K. The corresponding first-order results are \ModelFopdtFit\,\% and \ModelFopdtRmse~K. The three fitted time constants are approximately \ModelTauFast, \ModelTauControl, and \ModelTauSlow~s. However, the individual slow board-path parameters are not practically identifiable from these short heating pulses. The fixed package heat capacity is \ModelCi~J/K; the data primarily constrain its product with the heater-to-package resistance. The nominal fitted island heat capacity is \ModelIslandC~J/K, and the reported steady-state gain of \ModelDutyGain~K per percent duty remains an extrapolation beyond the short-pulse observations.
+
+The records cover approximately \ModelRangeLow--\ModelRangeHigh~$^\circ$C and contain no fan-identification experiment. The airflow coefficient is therefore provisional. Long open-loop steps and a controlled fan experiment are still required before the slow modes, steady-state gain, and fan response are used for strong performance claims. The thermal plant is shared by all tuned controllers; this removes a controller-specific plant advantage but does not eliminate common model error.
+
+\input{sections/05_protocol}

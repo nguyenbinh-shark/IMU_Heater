@@ -125,7 +125,9 @@ static void apply_heater(void)
         {
         case MODE_OPEN: duty = heater_clamp_duty(R.duty_open, R.vbat); break;
         case MODE_EXT:  duty = heater_duty_from_u(R.u_ext, R.vbat, R.ff); break;
-        case MODE_CTRL: duty = heater_duty_from_u(ctrl_output(), R.vbat, R.ff); break;
+        /* The fast start is planned in watts, so it is always supply-compensated:
+         * uncompensated, a full 25.2 V pack gives 10 % more power and ~2 K overshoot. */
+        case MODE_CTRL: duty = heater_duty_from_u(ctrl_output(), R.vbat, R.ff || boosting()); break;
         default: break;
         }
     }

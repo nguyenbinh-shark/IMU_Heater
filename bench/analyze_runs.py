@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from data import fan_events, load_run, run_dirs
-from metrics import BAND, GATE_N, STEADY_WINDOW, temp_metrics  # noqa: F401 (re-exported for replay.py)
+from metrics import BAND, GATE_N, STEADY_WINDOW, ready_time, temp_metrics  # noqa: F401 (re-exported for replay.py)
 from protocol import CPU_HZ
 
 CAL_S, YAW_WINDOW = 3.0, 300.0
@@ -38,6 +38,14 @@ def run_metrics(run, r_heater=None):
     t_dist = disturbance_time(run)
     m = {"id": run["id"], "dir": os.path.basename(run["dir"]), "status": run["meta"].get("status")}
     m.update(temp_metrics(t, y, sp, t_dist, t_end))
+    # What the board can show of the steady state (docs/09, 3.5): share of readings off
+    # the setpoint, and actuator activity as sim/sim.py u_tv_per_min. u comes from the
+    # C lines, one per sensor update, so for the vendor loop (every 1 ms) it undercounts.
+    end_pre = t_dist if t_dist is not None else t_end
+    st = (t >= end_pre - STEADY_WINDOW) & (t < end_pre)
+    m["off_sp_frac"] = float(np.mean(np.abs(y[st] - sp) > 1e-6)) if st.any() else np.nan
+    u = c["u"].to_numpy()[st]
+    m["u_tv_per_min"] = float(np.abs(np.diff(u)).sum() / (STEADY_WINDOW / 60.0)) if u.size > 1 else np.nan
     if t_dist is None:
         t_dist = t_end
 
@@ -47,13 +55,7 @@ def run_metrics(run, r_heater=None):
     m["duty_V2_s"] = float(np.sum(v2d * dtg))
     m["energy_Wh"] = m["duty_V2_s"] / r_heater / 3600.0 if r_heater else np.nan
 
-    run_in = 0
-    m["ready_s"] = np.nan
-    for ti, yi in zip(t, y):
-        run_in = run_in + 1 if abs(yi - sp) <= BAND else 0
-        if run_in >= GATE_N:
-            m["ready_s"] = float(ti)
-            break
+    m["ready_s"] = ready_time(t, y, sp)
     m["yaw_drift_deg"] = np.nan
     if not np.isnan(m["ready_s"]) and m["ready_s"] + CAL_S + YAW_WINDOW <= t_dist:
         gz = g["gz_dps"].to_numpy()
@@ -73,12 +75,41 @@ def run_metrics(run, r_heater=None):
     return m
 
 
+TEST_COLS = ["ready_s", "ss_rms_K", "off_sp_frac", "u_tv_per_min", "dist_max_K"]
+
+
+def compare(ok, ref):
+    """Two-sided Mann-Whitney p of every configuration against ref. With n runs per
+    side the smallest attainable p is 2 / C(2n, n): 0.10 at n = 3, 0.029 at n = 4."""
+    from scipy.stats import mannwhitneyu
+    if ref not in set(ok["id"]):
+        return ""
+    lines = [f"Mann-Whitney U, two-sided, against {ref}: p (median of the configuration / of {ref})", "",
+             "| config | n | " + " | ".join(TEST_COLS) + " |", "|---" * (len(TEST_COLS) + 2) + "|"]
+    base = ok[ok["id"] == ref]
+    for cfg, grp in ok[ok["id"] != ref].groupby("id"):
+        cells = []
+        for k in TEST_COLS:
+            a, b = grp[k].dropna().to_numpy(), base[k].dropna().to_numpy()
+            if len(a) < 2 or len(b) < 2:
+                cells.append("—")
+                continue
+            # Exact for small samples: with ties scipy otherwise switches to the normal
+            # approximation, which at n = 3 reports p ~ 0.05, below the attainable 0.10.
+            method = "exact" if max(len(a), len(b)) <= 8 else "asymptotic"
+            p = mannwhitneyu(a, b, alternative="two-sided", method=method).pvalue
+            cells.append(f"{p:.3g} ({np.median(a):.3g} / {np.median(b):.3g})")
+        lines.append(f"| {cfg} | {len(grp)} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--r-heater", type=float, help="measured heater resistance, ohm")
     ap.add_argument("--out", help="output folder (default: first session)")
+    ap.add_argument("--ref", default="PI+FF", help="configuration the others are tested against")
     args = ap.parse_args()
 
     rows = [run_metrics(load_run(d), args.r_heater) for d in run_dirs(args.paths)]
@@ -90,7 +121,8 @@ def main():
     df.to_csv(os.path.join(out, "runs_metrics.csv"), index=False)
 
     cols = ["settle_s", "overshoot_K", "ss_mean_K", "ss_rms_K", "dist_max_K", "dist_rms_K",
-            "energy_Wh", "ready_s", "yaw_drift_deg", "ctrl_us_median", "ctrl_us_max"]
+            "energy_Wh", "ready_s", "yaw_drift_deg", "off_sp_frac", "u_tv_per_min",
+            "ctrl_us_median", "ctrl_us_max"]
     ok = df[df["status"] == "ok"]
     agg = ok.groupby("id")[cols].agg(["mean", "std", "count"])
     agg.to_csv(os.path.join(out, "config_summary.csv"))
@@ -104,6 +136,11 @@ def main():
     with open(os.path.join(out, "config_summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
+    tests = compare(ok, args.ref)
+    if tests:
+        with open(os.path.join(out, "config_tests.md"), "w", encoding="utf-8") as f:
+            f.write(tests + "\n")
+        print("\n" + tests)
     bad = df[df["status"] != "ok"]
     if len(bad):
         print(f"\n{len(bad)} run(s) not ok and excluded:", bad[["dir", "status"]].to_string(index=False))

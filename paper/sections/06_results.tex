@@ -1,0 +1,151 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Available Evidence and Preliminary Plant Validation}
+\label{sec:validationresults}
+Table~\ref{tab:evidence} distinguishes measurements already recorded from numerical results and outstanding experiments. This distinction is necessary because the identification and startup records do not contain a randomized HAC--Mamdani--PI hardware comparison.
+
+\begin{table}[t]
+ \centering
+ \caption{Evidence available for the present draft. Missing experiments remain explicit and must be completed before a hardware-comparison submission.}
+ \label{tab:evidence}
+ \begin{tabular}{p{\dimexpr\linewidth/3\relax}p{\dimexpr\linewidth*3/5\relax}}
+ \toprule
+ Item & Evidence status\\
+ \midrule
+ Thermal plant & Recorded heating cycles and independent-session validation; slow modes and fan gain remain provisional.\\
+ Repeated startup & Recorded board session with PI holding; \BoostCycles{} completed cycles.\\
+ Controller simulation & Preliminary identified-plant snapshot; \SimSnapshotEvals{} evaluations per tuned configuration and \SimSnapshotHacParams{} HAC parameters.\\
+ E3a/E3b controller comparison & \TBD{Unmeasured: repeated board temperature, energy, and command activity.}\\
+ Microcontroller update cost & \TBD{Unmeasured: DWT cycle-count distributions.}\\
+ E3c implementation comparison & \TBD{Unmeasured: matched onboard and host runs.}\\
+ E4 gyroscope benefit & \TBD{Unmeasured: bias, Allan deviation, and heading drift.}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The three-node network reproduces the independent-session temperature records with a mean fit of \ModelFit\,\% and RMSE of \ModelRmse~K, compared with \ModelTwoFit\,\% and \ModelTwoRmse~K for the two-node model and \ModelFopdtFit\,\% and \ModelFopdtRmse~K for the first-order model. These errors concern the BMI088 temperature channel and the stated nuisance-offset adjustments. They are not an absolute-temperature calibration against an independent reference thermometer.
+
+Figure~\ref{fig:modelvalidation} shows the recorded validation traces and model predictions. The agreement supports using the model as a local tuning surrogate. It does not establish the long-horizon response of the weakly identified board path or the airflow response. Controller rankings derived from disturbances or initialization far outside the observed temperature interval remain provisional.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth,height=\dimexpr\textheight*3/5\relax,keepaspectratio]{fig3_validation.pdf}
+ \caption{Existing independent-session thermal-model validation. The figure is used directly from the identification artifact. Physical parameters are shared across sessions; effective ambient and initial board offsets are adjusted per session. No controller hardware-comparison result is contained in this figure.}
+ \label{fig:modelvalidation}
+\end{figure}
+
+\subsection{Recorded Board Startup with PI Holding}
+\label{sec:boostresults}
+The completed repeated-startup session contains \BoostCycles{} cycles. Its recorded time to the defined holding threshold has a median of \BoostMedian~s and a range of \BoostMin--\BoostMax~s. The wide maximum is retained: a median close to the target does not establish that every cycle completed startup within that time. The time is taken from the device/register logging process and the experiment's threshold definition, rather than from a continuously measured external temperature.
+
+Each completed cycle subsequently maintained the experiment's required temperature band for at least its prescribed holding interval; the recorded continuous intervals range from \BoostHoldMin{} to \BoostHoldMax~s. The measured hold temperatures span \BoostHoldTempMin--\BoostPeak~$^\circ$C, and the overall recorded peak is \BoostPeak~$^\circ$C. Supply readings range from \BoostVmin{} to \BoostVmax~V. The resting IMU baseline changes from approximately \BoostBaselineStart{} to \BoostBaselineEnd~$^\circ$C across the session, consistent with a powered board whose slow thermal condition is changing.
+
+These results support the feasibility of a short, model-scheduled startup followed by PI holding under the recorded conditions. They do not show an HAC advantage, long-term regulation accuracy, or an invariant warm-up time across ambient conditions. The cycle protocol and threshold also differ from the asymptotic settling-time definition used in simulation. The two quantities should therefore not be merged into a single comparative performance column.
+
+\subsection{Current Tuned Simulation Snapshot}
+\label{sec:simulationresults}
+The results below use the preliminary identified plant and a frozen coherent output set. The saved metadata reports \SimSnapshotEvals{} evaluations per configuration over \SimSnapshotGenerations{} generations; Mamdani and HAC each use \SimSnapshotHacParams{} parameters, including independent input and output asymmetry. The snapshot replaces earlier symmetric-controller outputs. It precedes a separate revision adding the identified output delay and its associated retuning. The fan gain remains unmeasured and the slow thermal parameters remain weakly identified, so these are numerical findings within the stated model and perturbation distribution.
+
+\IfFileExists{generated/tab_tuned.tex}{\input{generated/tab_tuned}}{}
+
+Table~\ref{tab:nominal} reports the nominal cold-start case. The tuned controllers have the same startup-dominated settling time and overshoot in this case, while readiness and command movement differ. The repeated equality of their initial transient metrics is consistent with their shared boost sequence; it should not be presented as independent evidence of identical feedback dynamics. The manufacturer reference has a persistent offset and a much longer settling time under this scenario, but it also lacks the shared startup treatment and independent retuning.
+
+\begin{table}[t]
+ \centering
+ \caption{Preliminary nominal cold-start simulation. RMS is the true die-temperature error over the steady window. $A_u$ is normalized command variation per minute.}
+ \label{tab:nominal}
+ \begin{tabular}{lrrrrr}
+ \toprule
+ Configuration & Settling (s) & Overshoot (K) & RMS (K) & Ready (s) & $A_u$\\
+ \midrule
+ Manufacturer & \SimNomVendorSettle & \SimNomVendorOvershoot & \SimNomVendorRms & \SimNomVendorReady & \SimNomVendorUtv\\
+ PI & \SimNomPISettle & \SimNomPIOvershoot & \SimNomPIRms & \SimNomPIReady & \SimNomPIUtv\\
+ PI+FF & \SimNomPIFFSettle & \SimNomPIFFOvershoot & \SimNomPIFFRms & \SimNomPIFFReady & \SimNomPIFFUtv\\
+ Mamdani & \SimNomFuzzySettle & \SimNomFuzzyOvershoot & \SimNomFuzzyRms & \SimNomFuzzyReady & \SimNomFuzzyUtv\\
+ Mamdani+FF & \SimNomFuzzyFFSettle & \SimNomFuzzyFFOvershoot & \SimNomFuzzyFFRms & \SimNomFuzzyFFReady & \SimNomFuzzyFFUtv\\
+ HAC & \SimNomHACSettle & \SimNomHACOvershoot & \SimNomHACRms & \SimNomHACReady & \SimNomHACUtv\\
+ HAC+FF & \SimNomHACFFSettle & \SimNomHACFFOvershoot & \SimNomHACFFRms & \SimNomHACFFReady & \SimNomHACFFUtv\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The pooled Monte Carlo summary is shown in Table~\ref{tab:montecarlo}. With FF enabled, the mean steady-state RMS errors of PI, Mamdani, and HAC are \SimMcPIFFRms, \SimMcFuzzyFFRms, and \SimMcHACFFRms~K, respectively. These small numerical differences are below the temperature register step and are computed from an unquantized simulated state. They do not establish corresponding hardware accuracy. The PI+FF median readiness is \SimMcPIFFReadyTime~s, compared with \SimMcFuzzyFFReadyTime~s for Mamdani+FF and \SimMcHACFFReadyTime~s for HAC+FF. The disturbance-error percentile is also smaller for PI+FF than for HAC+FF in this snapshot.
+
+\begin{table}[t]
+ \centering
+ \caption{Preliminary pooled Monte Carlo simulation across training and test scenarios. Ready share includes all runs; readiness time is the median among available values. Disturbance error is its \NumNinetyFive{}th percentile over applicable disturbed runs.}
+ \label{tab:montecarlo}
+ \begin{tabular}{lrrrrr}
+ \toprule
+ Configuration & Ready share & Ready (s) & Mean RMS (K) & Disturbance (K) & Mean $A_u$\\
+ \midrule
+ Manufacturer & \SimMcVendorReady & \SimMcVendorReadyTime & \SimMcVendorRms & \SimMcVendorDistPninetyfive & \SimMcVendorUtv\\
+ PI & \SimMcPIReady & \SimMcPIReadyTime & \SimMcPIRms & \SimMcPIDistPninetyfive & \SimMcPIUtv\\
+ PI+FF & \SimMcPIFFReady & \SimMcPIFFReadyTime & \SimMcPIFFRms & \SimMcPIFFDistPninetyfive & \SimMcPIFFUtv\\
+ Mamdani & \SimMcFuzzyReady & \SimMcFuzzyReadyTime & \SimMcFuzzyRms & \SimMcFuzzyDistPninetyfive & \SimMcFuzzyUtv\\
+ Mamdani+FF & \SimMcFuzzyFFReady & \SimMcFuzzyFFReadyTime & \SimMcFuzzyFFRms & \SimMcFuzzyFFDistPninetyfive & \SimMcFuzzyFFUtv\\
+ HAC & \SimMcHACReady & \SimMcHACReadyTime & \SimMcHACRms & \SimMcHACDistPninetyfive & \SimMcHACUtv\\
+ HAC+FF & \SimMcHACFFReady & \SimMcHACFFReadyTime & \SimMcHACFFRms & \SimMcHACFFDistPninetyfive & \SimMcHACFFUtv\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+There is a command-activity tradeoff. HAC+FF has a pooled mean $A_u$ of \SimMcHACFFUtv, compared with \SimMcPIFFUtv{} for PI+FF and \SimMcFuzzyFFUtv{} for Mamdani+FF. Thus the present HAC tuning moves the command less, while it does not deliver the best readiness or disturbance error. This tradeoff is compatible with a less aggressive feedback surface. Since command variation is not itself a term in Equation~\eqref{eq:cost}, these observations do not establish an optimal regulation--activity frontier. A dedicated multiobjective or constrained comparison would be required to make that claim.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth,height=\dimexpr\textheight*3/5\relax,keepaspectratio]{airflow.png}
+ \caption{Preliminary simulated airflow response from the current evaluation output. The conductance change is a modeled disturbance with an unmeasured fan gain. The figure cannot substitute for E3a/E3b temperature records.}
+ \label{fig:airflow}
+\end{figure}
+
+Voltage feedforward reduces the direct effect of supply changes on resistive-heater power before feedback corrects the residual error. Its benefit is therefore scenario dependent: it addresses voltage-driven power variation, not an increase in convective loss. The present results do not show that enabling FF improves every pooled metric in every controller. The low-voltage hardware comparison is needed to evaluate the implemented voltage measurement, cap, and heater map together.
+
+The temperature-based heading proxy is deliberately not reported as an observed gyroscope result. It depends on an assumed temperature coefficient, the weakly identified long thermal response, and the matched-subset availability rule. Its values can help select experimental cases, but neither a favorable nor an unfavorable ranking establishes heading performance on this board.
+
+\subsection{Outstanding Hardware and Computation Results}
+\label{sec:missingresults}
+The primary hardware comparison and microcontroller timing results are \TBD{unmeasured}. Table~\ref{tab:hardwarepending} reserves their final reporting structure. No Python execution time is substituted for the DWT measurement, and no simulation number is placed in a hardware column.
+
+\begin{table}[t]
+ \centering
+ \caption{Required hardware comparison. Each cell must contain a run-level summary with uncertainty after E3; all entries are currently unmeasured. FF/non-FF pairs at reduced voltage require additional rows.}
+ \label{tab:hardwarepending}
+ \begin{tabular}{lcccc}
+ \toprule
+ Metric & Manufacturer & PI+FF & Mamdani+FF & HAC+FF\\
+ \midrule
+ Settling time & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\
+ Steady RMS error & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\
+ Disturbance error & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\
+ Command variation & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\
+ Heater energy & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\
+ DWT median/max time & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering
+ \vspace{\baselineskip}
+ \TBD{E3 temperature and actuator trajectories}\par
+ Plot all valid repeated board runs at nominal and reduced voltage, indicate
+ the fan interval, and show update-level temperature and applied duty.
+ \vspace{\baselineskip}}}
+ \caption{Placeholder for the repeated hardware-controller comparison. No E3 measurement is presently available.}
+ \label{fig:e3pending}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering
+ \vspace{\baselineskip}
+ \TBD{E4 bias and heading-drift measurements}\par
+ Show measured gyro bias against temperature, heated/unheated stationary
+ records, and matched heading windows for the compared calibration gates.
+ \vspace{\baselineskip}}}
+ \caption{Placeholder for measured gyroscope outcomes. The temperature-only simulation proxy does not fill this panel.}
+ \label{fig:e4pending}
+\end{figure}

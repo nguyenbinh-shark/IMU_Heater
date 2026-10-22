@@ -1,0 +1,8 @@
+R<=  35s PI     cost=0.2391 ready=  20.5s ss_rms=0.0518 dist=1.131 utv=0.157 t=221.0s
+R<=  35s Fuzzy  cost=0.2232 ready=  34.6s ss_rms=0.0394 dist=1.542 utv=0.070 t=342.1s
+R<=  35s HAC    cost=0.1578 ready=  34.6s ss_rms=0.0342 dist=1.093 utv=0.022 t=260.3s
+R<=  40s PI     cost=0.2391 ready=  23.0s ss_rms=0.0516 dist=1.126 utv=0.154 t=175.5s
+R<=  40s Fuzzy  cost=0.1512 ready=  34.6s ss_rms=0.0385 dist=1.302 utv=0.041 t=298.4s
+R<=  40s HAC    cost=0.1522 ready=  39.7s ss_rms=0.0341 dist=1.175 utv=0.026 t=220.9s
+wrote results/os_deadband/pareto_full_seed2\pareto_ff.json
+results/os_deadband/pareto_full_seed2\paper\fig_pareto_ff.pdf

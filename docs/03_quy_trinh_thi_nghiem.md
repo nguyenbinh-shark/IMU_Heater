@@ -59,6 +59,17 @@ python run_plan.py plans/E0_check.json --port COM7
 python run_plan.py plans/E1_step_identification.json --port COM7 --vcal 1.012
 ```
 
+Không có USB-UART thì dùng `--stlink` thay cho `--port`: cùng giao thức, đi qua SWD
+(`bench/stlink_transport.py`). Lệnh được ghi vào hàng đợi lệnh RX của firmware; các dòng
+G/C/I/E, kể cả ack, được đọc lại từ vòng đệm TX 4096 byte của firmware (`tx_buf`), khoảng 1 s
+telemetry. Script đọc vòng đệm mỗi 0,1 s và sau mỗi lần chạy in khoảng nghỉ dài nhất giữa hai
+lần đọc; nếu vượt khoảng 1 s thì có thể đã mất dòng (xem `t_ms` trong `G.csv`). Firmware trên
+board phải trùng `firmware/build/imu_heater_rig.elf`, nếu không script từ chối chạy.
+
+```bash
+python run_plan.py plans/E3a_compare_24V.json --stlink --room 26 --yes
+```
+
 Mọi kế hoạch đều chạy thử được trên rig giả trước, không cần phần cứng:
 
 ```bash
@@ -87,8 +98,11 @@ kế hoạch.
 - `repeats: 3` nghĩa là 3 khối. Trong mỗi khối, thứ tự các cấu hình được xáo trộn (seed lưu
   trong `session.json`), để độ trôi nhiệt độ phòng trong ngày không trùng với một cấu hình
   nào.
-- n = 3 là tối thiểu. Nếu có thời gian, nên tăng E3a lên 5 cho các cấu hình chính
-  (`--repeats 5`).
+- n = 3 đủ để báo trung bình ± độ lệch chuẩn, nhưng **không đủ cho kiểm định phi tham số**: với
+  Mann–Whitney 3 lần so với 3 lần, p hai phía nhỏ nhất là 0,10, không bao giờ dưới 0,05. Muốn
+  kiểm định thì cần ít nhất 4 lần (p nhỏ nhất 0,029); nên chạy 5 (`--repeats 5`, p nhỏ nhất
+  0,008). Mô phỏng Monte Carlo cho hiệu ứng rất lớn giữa PI và HAC ở độ giật u, RMS xác lập và
+  thời gian sẵn sàng (d > 5), nên 5 lần là đủ nếu board không ồn hơn mô phỏng nhiều.
 - Lần chạy có trạng thái khác `ok` (lỗi board, mất liên lạc) bị loại khỏi thống kê, nhưng
   phải báo cáo số lần bị loại.
 
@@ -121,7 +135,7 @@ kế hoạch.
   ```
   Script so sánh FOPDT, 2 nút và 3 nút, xuất hình, bảng LaTeX, `identified_params.json` và `report.md` vào
   `data/identified/<thời_điểm>/`. Nhận dạng sơ bộ chỉ từ log xung sấy ngày 22/10 đã có ở
-  [data/identified/20261022_212237](../data/identified/20261022_212237/report.md): đường nhanh xác định tốt, còn từng
+  [data/identified/20261022_231653](../data/identified/20261022_231653/report.md): đường nhanh xác định tốt, còn từng
   tham số của đường chậm qua board thì không. Bước dài của E1 là để khẳng định đường chậm và hệ số khuếch đại tĩnh.
   Nên giữ phiên 20 chu kỳ làm dữ liệu kiểm chứng: mô hình fit trên bước dài phải dự đoán đúng cả xung ngắn.
 - **Đưa vào bài**:
@@ -166,6 +180,11 @@ Kịch bản gió trong mô phỏng tự dùng 1 + k_fan·0.6, giống nhiễu c
   python analyze_runs.py <phiên E3a> --r-heater <Ω>
   python replay.py <phiên E3a> --plant ../data/identified/identified_params.json
   ```
+  `analyze_runs.py` còn tính hai chỉ tiêu mà board thấy rõ nhất (docs/09, mục 3.5) trong 300 s
+  trước nhiễu: `off_sp_frac` (tỉ lệ số đo khác điểm đặt) và `u_tv_per_min` (độ giật u, cùng định
+  nghĩa với mô phỏng; với Vendor bị đếm thiếu vì Vendor chạy mỗi 1 ms còn dòng `C` chỉ có ở mỗi lần
+  cảm biến cập nhật). `config_tests.md`: Mann–Whitney hai phía, chính xác khi mẫu nhỏ, của mỗi cấu
+  hình so với `--ref` (mặc định PI+FF).
 - **Đưa vào bài**:
   - Bảng trung bình ± độ lệch chuẩn: thời gian xác lập, vọt lố, sai số RMS xác lập, đỉnh nhiễu,
     năng lượng.

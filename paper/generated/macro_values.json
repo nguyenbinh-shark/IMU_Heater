@@ -1,0 +1,13 @@
+{
+  "NumZero": "0", "NumOne": "1", "NumTwo": "2", "NumThree": "3", "NumFour": "4", "NumFive": "5", "NumSix": "6", "NumSeven": "7", "NumTen": "10", "NumHalf": "0.5",
+  "NumSetpoint": "40", "NumSensorPeriod": "1.28", "NumSensorStep": "0.125", "NumRateSamples": "4", "NumRuleLabels": "7", "NumCentroidPoints": "201",
+  "NumHeaterCount": "10", "NumResistorOhm": "470", "NumHeaterOhm": "47", "NumIslandWidth": "5", "NumIslandLength": "7", "NumIslandThickness": "2", "NumBridgeWidth": "3",
+  "NumPwmHz": "800", "NumVnom": "24", "NumVlow": "21", "NumDutyPercent": "5", "NumDutyAbsPercent": "7", "NumPmax": "0.613", "NumCpuMHz": "192", "NumTelemetryHz": "50", "NumGyroHz": "1000", "NumGyroRange": "250", "NumUartBaud": "460800",
+  "NumGateSamples": "10", "NumGateBand": "0.5", "NumGateSpread": "0.125", "NumGateDuration": "12.8", "NumSteadyWindow": "300", "NumYawWindow": "600", "NumTco": "0.015",
+  "NumBoostMargin": "0.3", "NumBoostHold": "5", "NumBoostMax": "10", "NumMcPlants": "30", "NumMcPercent": "20", "NumTrainScenarios": "3", "NumTestScenarios": "4", "NumTunePopulation": "50", "NumTuneGenerations": "60", "NumTuneEvals": "3050", "NumOldTuneEvals": "2050",
+  "NumHardwareRun": "1500", "NumFanOn": "900", "NumFanOff": "1200", "NumFanSetting": "0.6", "NumMinRepeats": "3", "NumRecommendedRepeats": "5",
+  "ModelSamples": "2152", "ModelFitMinutes": "46.3", "ModelCycles": "20", "ModelValidationSessions": "5", "ModelFit": "93.6", "ModelRmse": "0.123", "ModelFopdtFit": "89.5", "ModelFopdtRmse": "0.198", "ModelTwoFit": "92.8", "ModelTwoRmse": "0.136", "ModelTauFast": "0.767", "ModelTauControl": "13.3", "ModelTauSlow": "590", "ModelPowerGain": "89.2", "ModelDutyGain": "10.9", "ModelCi": "0.05", "ModelIslandC": "0.1396", "ModelSelfHeat": "0.258", "ModelRoom": "26", "ModelRangeLow": "31.8", "ModelRangeHigh": "40.6",
+  "BoostCycles": "20", "BoostMedian": "4.802", "BoostMin": "4.619", "BoostMax": "42.995", "BoostHoldMin": "5.008", "BoostHoldMax": "5.132", "BoostHoldTempMin": "39.75", "BoostPeak": "40.25", "BoostVmin": "24.059", "BoostVmax": "24.093", "BoostBaselineStart": "32.024", "BoostBaselineEnd": "33.122",
+  "NumSimStep": "0.32", "NumColdLow": "15", "NumColdNominal": "25", "NumColdHigh": "30", "NumBatteryHigh": "25.2", "NumSagDepth": "3", "NumSagDuration": "15", "NumSagPeriod": "120", "NumDisturbanceAt": "600", "NumDisturbanceOff": "1200", "NumAirFactor": "2.5", "NumShortRun": "900", "NumLongRun": "1800", "NumAmbientTau": "120", "NumNinetyFive": "95", "NumHundred": "100", "NumSixty": "60", "NumSecondsPerHour": "3600", "NumConfidence": "95", "NumEfourHold": "1200", "NumEfourStatic": "7200", "NumYawLong": "1800",
+  "NumVendorKp": "100", "NumVendorKi": "50", "NumVendorKd": "10", "NumVendorMax": "500"
+}

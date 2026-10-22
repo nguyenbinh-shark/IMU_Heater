@@ -1,0 +1,8 @@
+PI         cost=0.3113 evals=3050 t=171.8s x=[-1.048, 1.232]
+PI+FF      cost=0.2391 evals=3050 t=162.0s x=[-1.036, 1.188]
+Fuzzy      cost=0.1984 evals=3050 t=282.1s x=[-0.806, 0.033, -0.796, 0.995, 0.476, 0.367, 0.453]
+Fuzzy+FF   cost=0.1509 evals=3050 t=284.5s x=[-0.754, 0.012, -1.265, 1.331, 0.607, 0.488, 0.54]
+HAC        cost=0.1879 evals=3050 t=213.2s x=[-0.832, 0.053, -0.861, 0.579, 0.538, 0.559, 0.617]
+HAC+FF     cost=0.1436 evals=3050 t=212.0s x=[-0.726, 0.078, -0.956, 0.629, 0.479, 0.49, 0.568]
+wrote results/os_deadband\tuned_params.json
+wrote results/os_deadband\summary.md

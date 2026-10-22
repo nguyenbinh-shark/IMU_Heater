@@ -1,0 +1,20 @@
+R<=  15s PI     cost=0.2406 ready=  20.5s ss_rms=0.0517 dist=1.115 utv=0.155 t=89.5s
+R<=  15s Fuzzy  cost=0.8276 ready=  30.7s ss_rms=0.1021 dist=1.797 utv=0.117 t=169.4s
+R<=  15s HAC    cost=0.4084 ready=  37.1s ss_rms=0.0679 dist=1.438 utv=0.106 t=123.8s
+R<=  20s PI     cost=0.2404 ready=  20.5s ss_rms=0.0518 dist=1.145 utv=0.156 t=84.3s
+R<=  20s Fuzzy  cost=1.1325 ready=  32.0s ss_rms=0.1474 dist=1.673 utv=0.229 t=150.5s
+R<=  20s HAC    cost=0.7557 ready=  33.3s ss_rms=0.1161 dist=1.347 utv=0.121 t=113.6s
+R<=  30s PI     cost=0.2390 ready=  23.0s ss_rms=0.0516 dist=1.109 utv=0.152 t=83.7s
+R<=  30s Fuzzy  cost=0.4077 ready=  29.4s ss_rms=0.0686 dist=1.503 utv=0.162 t=150.6s
+R<=  30s HAC    cost=1.2035 ready=  30.7s ss_rms=0.1968 dist=1.698 utv=0.189 t=111.9s
+R<=  45s PI     cost=0.2400 ready=  20.5s ss_rms=0.0517 dist=1.124 utv=0.154 t=87.3s
+R<=  45s Fuzzy  cost=0.1477 ready=  38.4s ss_rms=0.0351 dist=1.411 utv=0.034 t=149.1s
+R<=  45s HAC    cost=0.3165 ready=  38.4s ss_rms=0.0441 dist=1.255 utv=0.115 t=113.0s
+R<=  60s PI     cost=0.2406 ready=  23.0s ss_rms=0.0523 dist=1.113 utv=0.160 t=83.6s
+R<=  60s Fuzzy  cost=0.1479 ready=  58.9s ss_rms=0.0354 dist=1.150 utv=0.036 t=150.9s
+R<=  60s HAC    cost=0.1552 ready=  52.5s ss_rms=0.0359 dist=1.067 utv=0.052 t=113.2s
+R<=  90s PI     cost=0.2434 ready=  21.8s ss_rms=0.0529 dist=1.225 utv=0.135 t=83.5s
+R<=  90s Fuzzy  cost=0.1544 ready=  47.4s ss_rms=0.0362 dist=1.234 utv=0.046 t=150.5s
+R<=  90s HAC    cost=0.1497 ready=  60.2s ss_rms=0.0367 dist=1.056 utv=0.053 t=115.0s
+wrote results/os_deadband\pareto_ff.json
+results/os_deadband\paper\fig_pareto_ff.pdf

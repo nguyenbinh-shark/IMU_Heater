@@ -5,21 +5,35 @@ baseline của hãng, PI, Fuzzy (Mamdani) và HAC (đại số gia tử), mỗi 
 bù áp pin (FF).
 
 > **Tham số nhiệt mặc định trong `plant.py` là giá trị GIẢ ĐỊNH.** Số liệu trong `results/`
-> hiện chỉ dùng để kiểm tra phương pháp, chưa được đưa vào bài báo. Sau khi nhận dạng trên
-> board (E1, E2 trong `docs/03_quy_trinh_thi_nghiem.md`), chạy lại với `--plant`.
+> hiện tune và đánh giá trên mô hình nhận dạng **sơ bộ** từ log ngày 22/10
+> (`data/identified/20261022_231653`): đường nhanh vùng sấy → IMU đã xác định, còn đường chậm
+> qua board (ảnh hưởng yaw_drift_deg) và hệ số quạt (kịch bản gió) vẫn chưa. Sau E1, E2
+> (`docs/03_quy_trinh_thi_nghiem.md`) chạy lại với `--plant` trước khi đưa vào bài báo.
 
 ## Chạy
 
 ```bash
 pip install numpy scipy matplotlib
-python tune.py          # tối ưu tham số, ~10-15 phút trên 8 nhân -> results/tuned_params.json
+python tune.py          # tối ưu tham số, ~25 phút trên 8 nhân -> results/tuned_params.json
 python evaluate.py      # danh nghĩa + Monte Carlo -> results/summary.md, *.csv, figures/
 python tune.py --quick  # chạy thử nhanh
 
-# sau khi nhận dạng trên board (bench/identify.py):
-python tune.py     --plant ../data/identified/identified_params.json
-python evaluate.py --plant ../data/identified/identified_params.json
+# sau khi nhận dạng trên board (bench/identify_logs.py):
+python tune.py     --plant ../data/identified/<thời_điểm>/identified_params.json
+python evaluate.py --plant ../data/identified/<thời_điểm>/identified_params.json
+python fig_controllers.py   # hình mặt điều khiển HAC/FC + bảng tham số -> results/paper/
 ```
+
+**So sánh chỉ các bộ điều khiển, không boost.** Mọi bộ khởi động từ u = 0, đúng như E3 trên
+board (`run_plan.py` không gửi `BOOST`). Lý do: công suất bị chặn 5 %, nên xa điểm đặt bộ nào
+cũng bão hòa ở u = 1 giống boost; boost lại làm thay luôn pha giảm công suất khi gần 40 °C, là
+phần duy nhất các bộ khác nhau. Khi tune có boost (lượt ngày 23/10 sáng), chi phí bị vọt lố của
+boost chiếm khoảng 1,26 trên tổng 1,33–1,41 và các bộ gần như hòa.
+
+`--boost` vẫn còn cho bài toán ứng dụng (khởi động nhanh trên robot): khi đó mọi bộ khởi động bằng
+boost như firmware, `evaluate.py` tự lấy cấu hình boost từ `tuned_params.json`. Boost dùng mô hình
+bậc nhất (M1) lưu cùng file nhận dạng, đúng thuật toán `firmware/App/boost.c`
+(`tests/test_boost_c.py` so hai bản). Bộ của hãng luôn chạy như code gốc, không boost.
 
 Với `--plant`, kịch bản gió dùng hệ số 1 + k_fan·0.6, giống nhiễu quạt của thí nghiệm E3.
 
@@ -33,6 +47,8 @@ Với `--plant`, kịch bản gió dùng hệ số 1 + k_fan·0.6, giống nhi�
 | `sim.py` | Vòng mô phỏng kín, chỉ tiêu, hàm chi phí |
 | `tune.py` | Differential evolution, cùng cấu hình cho mọi bộ điều khiển |
 | `evaluate.py` | Bảng chỉ tiêu, Monte Carlo, thời gian tính, hình |
+| `fig_controllers.py`, `paper_style.py` | Hình mặt điều khiển HAC/FC và bảng tham số cho bài (kiểu IEEE) |
+| `pareto.py` | Tune lại mỗi bộ với ràng buộc thời gian sẵn sàng calib ≤ R: đánh đổi khởi động/giữ nhiệt |
 
 ## Mô hình
 
@@ -51,15 +67,23 @@ chính xác (ZOH, `expm`).
 
 **Lấy từ tài liệu (có nguồn):**
 - Cảm biến nhiệt BMI088 cập nhật mỗi 1.28 s, độ phân giải 0.125 K/LSB (datasheet BST-BMI088-DS001, mục 5.3.7).
+- Thanh ghi nhiệt đọc nhiệt độ lõi IMU trễ `sensor_delay` giây (nội suy giữa các bước 0,32 s).
+  Với `--plant`, giá trị lấy từ trễ L đã nhận dạng (`delay_s`, 0,29 s); mặc định 0. Trễ áp như
+  nhau cho mọi bộ và giữ nguyên trong Monte Carlo. Thiếu trễ, mô phỏng thiên vị bộ phản hồi
+  nhanh: bộ HAC tune có boost, chạy không boost, dao động 0,30 K RMS khi có trễ so với 0,04 K khi không.
 - Độ trôi zero-rate của gyro theo nhiệt (TCO) ±0.015 °/s/K, giá trị điển hình (datasheet, bảng gyro).
 - Code hãng `CtrBoard-H7_IMU_TempCtrl`: KP=100, KI=50, KD=10, MAX_OUT=500 trên ARR=10000, nên duty tối đa là 5%.
 - Mạch sấy: dãy điện trở lấy từ VCC_IN, MOSFET Q9, PWM TIM3_CH4 (PB1).
+- Dãy sấy theo sơ đồ: R77–R84, R88, R89, mỗi con 470 Ω/0402/1 %, song song, nên R_heater = 47 Ω:
+  12,3 W ở 24 V duty 100 %, 0,61 W ở mức chặn 5 %. Khi đó mỗi điện trở tỏa trung bình 61 mW, bằng định mức
+  1/16 W thường gặp của điện trở 0402; nhiều khả năng đây là lý do code hãng chặn ở 5 %. File
+  `identified_params.json` mang giá trị này; mặc định `PlantParams` vẫn là bộ giả định cũ.
 
 **Giả định (phải thay):**
-- R_heater = 28.8 Ω, tức 20 W ở 24 V với duty 100%, và 1 W ở mức chặn 5%.
+- Mặc định `PlantParams`: R_heater = 28.8 Ω (20 W ở 24 V với duty 100 %, 1 W ở mức chặn 5 %), lệch sơ đồ.
 - Mọi giá trị C và R, P_self = 0.5 W, V_nom = 24 V.
 - Diễn giải MAX_OUT là giới hạn công suất bảo vệ điện trở. Khi bật FF, giới hạn được giữ
-  theo công suất (1 W) chứ không theo duty. Firmware có thêm trần cứng duty 7 %
+  theo công suất (0,61 W với R = 47 Ω) chứ không theo duty. Firmware có thêm trần cứng duty 7 %
   (`duty_abs`); mô phỏng áp dụng y hệt (`heater_power` = `firmware/App/heater_map.h`).
 
 ## Bộ điều khiển
@@ -73,14 +97,16 @@ Mọi bộ đều xuất u ∈ [0, 1], là tỉ lệ của công suất tối đ
 |---|---|---|
 | Vendor | Chép đúng code hãng, chạy ở mỗi lần gọi (giả lập ngắt data-ready). Phần "I" là tổng 3 sai số gần nhất nên thực chất là P, có sai số xác lập | không tối ưu |
 | PI | Dạng vị trí, chống bão hòa back-calculation (Tt = Ti), lấy mẫu theo chu kỳ 1.28 s | log Kp, log Ti |
-| Fuzzy | PI dạng gia số (u += Ku·f). Mamdani: 7×7 luật Macvicar-Whelan, MF tam giác, min/max, trọng tâm trên 201 điểm | log Ke, log Kd, log Ku, γ_in, γ_out |
-| HAC | Cùng khung PI gia số và cùng bảng luật. Định lượng ngữ nghĩa 7 nhãn {Vc-, c-, Lc-, W, Lc+, c+, Vc+}, θ = 0.5, nội suy song tuyến trên mặt ngữ nghĩa | log Ke, log Kd, log Ku, α_in, α_out |
+| Fuzzy | PI dạng gia số (u += Ku·f). Mamdani: 7×7 luật Macvicar-Whelan, MF tam giác, min/max, trọng tâm trên 201 điểm. θ_in co giãn hai phía tâm nhãn đầu vào; θ_out nhân giá trị giải mờ với một hệ số mỗi phía | log Ke, log Kd, log Ku, γ_in, γ_out, θ_in, θ_out |
+| HAC | Cùng khung PI gia số và cùng bảng luật. Định lượng ngữ nghĩa 7 nhãn {Vc-, c-, Lc-, W, Lc+, c+, Vc+}, nội suy song tuyến trên mặt ngữ nghĩa. θ = fm(c−) đặt W giữa [0, 1]: θ ≠ 0,5 cho hai phía rộng khác nhau | log Ke, log Kd, log Ku, α_in, α_out, θ_in, θ_out |
 
 - Fuzzy và HAC dùng cùng bộ ước lượng de/dt: hệ số góc bình phương tối thiểu của 4 mẫu gần
   nhất. Không dùng sai phân thô, vì với bước 0.125 K và chu kỳ 1.28 s thì sai phân gần như
   luôn bằng 0.
-- Khi γ = 1 và α = 0.5, cả Fuzzy và HAC đều suy biến về PI tuyến tính dạng gia số. Phần
-  phi tuyến chỉ đến từ γ và α. Mỗi bộ có đúng 5 tham số.
+- Khi γ = 1, α = 0.5 và θ = 0.5, cả Fuzzy và HAC đều suy biến về PI tuyến tính dạng gia số.
+  Phần phi tuyến đến từ γ hoặc α; θ thêm bất đối xứng, phù hợp với máy sấy chỉ sấy được, không
+  làm lạnh được (lên tới khoảng 3 K/s khi sấy hết công suất, nguội tự nhiên khoảng 0,5 K/s). Mỗi bộ có 7 tham số; sai số 0
+  luôn rơi đúng nhãn W và cho đầu ra 0, nên θ không tạo sai số xác lập.
 
 **Lưu ý khi viết bài:**
 - Fuzzy loại Sugeno bậc 0 (AND = tích, MF tam giác phân hoạch đơn vị) **tương đương toán
@@ -92,11 +118,19 @@ Mọi bộ đều xuất u ∈ [0, 1], là tỉ lệ của công suất tối đ
 
 ## Quy trình so sánh công bằng
 
-- Cùng bộ tối ưu (`differential_evolution`, cùng seed, maxiter và popsize), cùng hàm chi
-  phí, cùng kịch bản TRAIN.
+- Một bộ tối ưu chung (`differential_evolution`), cùng seed, cùng **quần thể 50 cá thể** (không
+  nhân theo số tham số) và 60 thế hệ, không dừng sớm: mọi bộ điều khiển được đúng 3050 lần đánh
+  giá hàm chi phí, dù PI chỉ có 2 tham số còn Fuzzy và HAC có 7. Cùng hàm chi phí, cùng kịch bản TRAIN.
 - Mỗi cấu hình có FF và không FF được tối ưu riêng.
 - Hàm chi phí: ITAE chuẩn hóa (đơn vị K) cộng phạt vọt lố, tính trên nhiệt độ thật của lõi
   IMU, không tính trên giá trị đo.
+- Vọt lố trong hàm chi phí là đỉnh của T − 40 trước nhiễu, **kể cả lúc xác lập**. Với cảm biến
+  0,125 K, bộ có tích phân đứng yên ở bất kỳ đâu trong ô mà cảm biến đọc 40,000, nên chi phí gốc
+  phạt cả độ lệch vài phần trăm kelvin mà cảm biến không thấy, và bộ 7 tham số học được cách đứng
+  ngay dưới 40 để né phạt. `--os-deadband 0.0625` (nửa bước đo) chỉ phạt phần cảm biến thấy
+  được; kết quả để riêng bằng `--results` (vd. `results/os_deadband/`). Phân tích: `docs/09`.
+- ITAE gần như không phạt pha khởi động, nên một điểm tune không nói gì về thời gian sẵn sàng.
+  `pareto.py` tune lại với ràng buộc thời gian sẵn sàng ≤ R cho nhiều R.
 - Đánh giá trên cả TEST, là các kịch bản bộ tối ưu chưa thấy. Thêm Monte Carlo: mỗi tham
   số nhiệt ±20% và pha lấy mẫu cảm biến ngẫu nhiên.
 
@@ -123,8 +157,8 @@ giả định), nên điểm đặt phải cao hơn nhiệt độ tự nóng l�
 | ss_mean_K, ss_rms_K | Trung bình và RMS sai số trong 300 s trước nhiễu, hoặc 300 s cuối |
 | dist_max_K, dist_rms_K | Sai số lớn nhất và RMS sau khi có nhiễu |
 | energy_Wh | Năng lượng sấy |
-| ready_s | Cổng firmware: 5 mẫu đo liên tiếp trong ±0.5 K thì khóa bias gyro |
-| yaw_drift_deg | max\|∫ TCO·(T(t) − T(t_ready)) dt\| trong 600 s sau lúc khóa bias. Đây là yaw trôi do nhiệt tiếp tục thay đổi sau khi đã calib. Cửa sổ cố định để bộ nào khóa muộn không được lợi; không đủ 600 s thì để trống |
+| ready_s | Cổng calib: 10 mẫu đo liên tiếp (12,8 s) đều trong ±0.5 K và lệch nhau không quá 0.125 K (1 LSB), tức nhiệt độ đã đứng yên, thì khóa bias gyro. Cổng cũ (5 mẫu trong ±0.5 K) khóa cả lúc nhiệt độ còn đang lên hoặc đang ở đỉnh vọt lố. Cùng luật với `bench/metrics.py` |
+| yaw_drift_deg | max\|∫ TCO·(T(t) − T(t_ready)) dt\| trong 600 s sau lúc khóa bias. Đây là yaw trôi do nhiệt tiếp tục thay đổi sau khi đã calib. Cửa sổ cố định; không đủ 600 s thì để trống. Trung bình Monte Carlo chỉ lấy trên các lần chạy mà mọi bộ đều có số, để không bộ nào né được các ca khó |
 
 ## Thay tham số sau khi nhận dạng
 

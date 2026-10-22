@@ -149,6 +149,19 @@ class BoostLogicTests(unittest.TestCase):
         self.assertAlmostEqual(b.u_hold, 6.0 / 45.0, places=6)
         self.assertEqual(self.lib.boost_u(ctypes.byref(b)), 1.0)
 
+    def test_simulator_fast_start_matches_firmware(self):
+        sys.path.insert(0, os.path.join(ROOT, "sim"))
+        from sim import Boost as SimBoost
+        sim_boost = SimBoost(45.0, 15.0, 0.3, 5.0)
+        for y0 in (20.0, 34.0, 39.5, 39.8, 41.0, -20.0):
+            with self.subTest(y0=y0):
+                b = self.configured()
+                self.lib.boost_start(ctypes.byref(b), SP, y0, 0)
+                full, hold_end, u_hold = sim_boost.plan(SP, y0)
+                self.assertLessEqual(abs(b.full_ms - full * 1000), 1.0)
+                self.assertAlmostEqual(b.u_hold, u_hold, places=6)
+                self.assertEqual(b.phase == OFF, hold_end == 0.0)
+
     def test_phases_end_on_the_exact_ms_across_tick_wrap(self):
         b = self.configured(settle_s=5.0)
         start = 0xFFFFF000

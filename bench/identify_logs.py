@@ -2,7 +2,7 @@
 for the paper.
 
     python bench/identify_logs.py                      # default fit / validation split
-    python bench/identify_logs.py --r-heater 27.4      # measured bank resistance (ohm)
+    python bench/identify_logs.py --r-heater 46.6      # measured bank resistance (ohm); default 47 from the schematic
     python bench/identify_logs.py --room 26.5          # room temperature: splits off self-heating
     python bench/identify_logs.py --fit data/heat/A --val data/heat/B data/cooldown_C
     python bench/identify_logs.py --fit data/<E1>/00_* data/<E1>/01_* --val data/<E1>/03_*
@@ -48,7 +48,8 @@ import plot_export as px  # noqa: E402
 from live_log import Session, heating_spans, source_for  # noqa: E402
 
 DT = 0.02                  # s, input grid; boost windows are ~2.4 s long
-R_NOM = 28.8               # ohm, placeholder resistance until --r-heater is measured
+R_NOM = 28.8               # ohm, reference for the initial guesses (scaled to the R used)
+R_SCHEMATIC = 47.0         # ohm, R77-R84, R88, R89: 10 x 470 ohm 0402 1 % in parallel (CtrBoard-H7_V1.0)
 V_NOM = 24.0
 C_I = 0.05                 # J/K, BMI088 package: with 1.28 s / 0.125 K readings only r_hi*c_i is visible
 QUANT = 0.125              # K, BMI088 temperature LSB
@@ -572,7 +573,7 @@ def write_tables(out, fits, results, r_heater, measured_r):
         w.writeheader()
         w.writerows(rows)
     note = ('' if measured_r else
-            f' Heater power uses $R={r_heater:g}\\,\\Omega$ (not yet measured): '
+            f' Heater power uses $R={r_heater:g}\\,\\Omega$ (schematic value, not yet measured): '
             r'capacitances scale with $R_\mathrm{nom}/R$, thermal resistances with $R/R_\mathrm{nom}$.')
     (out / 'table_params.tex').write_text('\n'.join([
         r'\begin{table}[t]', r'\centering',
@@ -624,7 +625,7 @@ def write_json(out, fits, r_heater, measured_r, room, p_self, sources):
     (out / 'identified_params.json').write_text(json.dumps(doc, indent=2), encoding='utf-8')
 
 
-def report(out, args, fits, datasets, results, figs, mrows, d, r_heater, measured_r, p_self, elapsed):
+def report(out, args, fits, datasets, results, figs, mrows, d, r_heater, measured_r, p_self, self_heat, elapsed):
     m3 = fits['M3']
     best = min(mrows, key=lambda r: r['aic'])
     fit_names, val_names = results['fit_names'], results['val_names']
@@ -651,8 +652,22 @@ def report(out, args, fits, datasets, results, figs, mrows, d, r_heater, measure
     ident = (f"Tham số không nhận dạng được (khoảng 95 % rộng hơn 1000 lần): **{', '.join(poorly)}**. "
              if poorly else 'Mọi tham số M3 đều có khoảng 95 % hữu hạn. ')
     r_note = (f'R sấy đo được = {r_heater} Ω.' if measured_r else
-              f'**R sấy chưa đo**: dùng R = {r_heater} Ω. Khi có số đo, chạy lại với `--r-heater`: '
+              f'**R sấy chưa đo**: dùng R = {r_heater} Ω (sơ đồ: 10 × 470 Ω/0402/1 % song song). Khi có số đo, chạy lại với `--r-heater`: '
               'nhiệt dung nhân R_nom/R, nhiệt trở nhân R/R_nom; hằng số thời gian và độ tăng theo % duty không đổi.')
+    if self_heat:
+        t_a, per_w = self_heat
+        self_note = (f'Nhiệt độ phòng {args.room:g} °C (`--room`). T_a trung bình các phiên fit = {t_a:.2f} °C; theo M3, '
+                     f'lõi IMU tăng {per_w:.1f} K mỗi W tự tỏa ở nút board, nên P_self = ({t_a:.2f} − {args.room:g}) / '
+                     f'{per_w:.1f} = **{p_self:.2f} W** (MCU, DC-DC). Sai 1 °C nhiệt độ phòng làm P_self lệch '
+                     f'{1 / per_w:.2f} W. P_self chỉ chia lại T_a, không đổi fit.')
+        self_limit = (f'- Nhiệt độ phòng {args.room:g} °C là một giá trị cho cả phiên, không đo liên tục '
+                      f'(±{1 / per_w:.2f} W P_self mỗi 1 °C); P_self giả định toàn bộ tự nóng đi vào nút board.')
+        self_en = (f' With the room at {args.room:g} °C, the fitted ambient of {t_a:.1f} °C corresponds to '
+                   f'{p_self:.2f} W of board self-heating (MCU and DC-DC converter) injected at the board node.')
+    else:
+        self_note = ''
+        self_limit = '- T_a gộp nhiệt độ phòng và tự nóng của board; cần nhiệt kế phòng (`--room`) để tách P_self.'
+        self_en = ''
     text = f"""# Nhận dạng mô hình nhiệt IMU heater (DM-MC02 / BMI088)
 
 Tạo bởi `python bench/identify_logs.py {' '.join(sys.argv[1:])}` lúc {time.strftime('%Y-%m-%d %H:%M')} ({elapsed:.0f} s).
@@ -669,6 +684,8 @@ firmware, cửa sổ 5 % lấy chính xác theo tick từ kế hoạch firmware.
 {data_rows}
 
 {r_note}
+
+{self_note}
 
 ## 2. Cấu trúc mô hình
 
@@ -750,7 +767,7 @@ Tham số cho mô phỏng: `identified_params.json` → `python sim/tune.py --pl
   Mode nhanh (vùng sấy → IMU) được xác định tốt; mode chậm của board và độ tăng xác lập ở duty cao chỉ là ngoại suy.
   Thí nghiệm E1 (bước 0,5/1/1,5 % mỗi 30 phút) cần để khẳng định chúng: chạy lại script này với `--fit` gồm các phiên E1.
 - Không có quạt trong dữ liệu (k_fan chưa nhận dạng, cần E2).
-- T_a gộp nhiệt độ phòng và tự nóng của board; cần nhiệt kế phòng (`--room`) để tách P_self.
+{self_limit}
 - Số đọc lượng tử 0,125 K, nên RMSE dưới ~0,04 K là không phân biệt được với nhiễu lượng tử.
 
 ## 6. Gợi ý đoạn văn cho bài báo (EN, số liệu tự điền)
@@ -764,7 +781,7 @@ Tham số cho mô phỏng: `identified_params.json` → `python sim/tune.py --pl
 > physical parameters and only re-estimated their ambient offset. {best['model']} gave the lowest AIC
 > ({best['aic']:.0f}) with a validation fit of {best['fit_pct_val']:.1f} % (RMSE {best['rmse_val']:.3f} K, mean
 > peak error {best['peak_err_val']:.3f} K), against {mrows[0]['fit_pct_val']:.1f} % for the FOPDT model.
-> The three-node model has time constants of {taus} s and a steady-state gain of {d['k_1pct']:.2g} K per 1 % duty at 24 V.
+> The three-node model has time constants of {taus} s and a steady-state gain of {d['k_1pct']:.2g} K per 1 % duty at 24 V.{self_en}
 > {'Practical identifiability was checked on the Jacobian: the fast heater-to-die path is well determined, whereas the individual parameters of the slow board path (' + ', '.join(poorly) + ') are not identifiable from short heating pulses and were confirmed with long open-loop steps (Section X).' if poorly else 'All parameters were practically identifiable (finite 95 % intervals).'}
 """
     (out / 'report.md').write_text(text, encoding='utf-8')
@@ -784,7 +801,7 @@ def main():
     t_start = time.time()
     # One type size for every figure element (labels and legends are added after the axes).
     matplotlib.rcParams.update(px._rc(px.ExportOptions(font_pt=8, lang='en')))
-    r_heater = args.r_heater or R_NOM
+    r_heater = args.r_heater or R_SCHEMATIC
     out = Path(args.out) if args.out else ROOT / 'data' / 'identified' / time.strftime('%Y%m%d_%H%M%S')
     out.mkdir(parents=True, exist_ok=True)
 
@@ -811,13 +828,14 @@ def main():
               f"rmse {np.mean([v['rmse_K'] for v in val]) if val else float('nan'):.3f} K  delay {f.delay:.2f} s  "
               + ' '.join(f'{k}={v:.4g}' for k, v in f.q.items()), flush=True)
 
-    p_self = 0.0
+    p_self, self_heat = 0.0, None
     if args.room is not None:
         m3 = fits['M3']
         a, b = ThermalPlant(plant_params(m3.q, r_heater))._matrices(1.0)
         per_w = float(-np.linalg.solve(a, b[:, 1])[1])      # die rise per W of board self-heating
         t_a = float(np.mean([offsets['M3'][n][0] for n in results['fit_names']]))
         p_self = max(0.0, (t_a - args.room) / per_w)
+        self_heat = (t_a, per_w)
 
     figs = [fig_overview(fits, fit_sets[0], offsets, out),
             fig_cycles(fits, [fit_sets[0]] + val_sets, offsets, out),
@@ -829,7 +847,7 @@ def main():
     mrows, d = write_tables(out, fits, results, r_heater, args.r_heater is not None)
     write_json(out, fits, r_heater, args.r_heater is not None, args.room, p_self, [ds.name for ds in datasets])
     report(out, args, fits, datasets, results, figs, mrows, d, r_heater, args.r_heater is not None, p_self,
-           time.time() - t_start)
+           self_heat, time.time() - t_start)
     print('wrote', out, flush=True)
     return out
 

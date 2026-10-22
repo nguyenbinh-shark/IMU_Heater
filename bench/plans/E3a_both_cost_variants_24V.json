@@ -1,0 +1,140 @@
+{
+  "name": "E3a_both_cost_variants_24V",
+  "description": "E3a voi ca hai bo tham so: goc (tuned_params.json) va bien the chi phi chi phat vot lo cam bien thay duoc (sim/results/os_deadband, tham so ghi thang vao day). Xem docs/09.",
+  "operator_check": "Nguon ban 24.0 V. Quat o vi tri danh dau.",
+  "expect_vbat": 24.0,
+  "repeats": 1,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60
+  },
+  "runs": [
+    {
+      "id": "Vendor",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "ctrl": "Vendor"
+    },
+    {
+      "id": "PI+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "PI+FF"
+    },
+    {
+      "id": "HAC+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "HAC+FF"
+    },
+    {
+      "id": "Fuzzy+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "tuned": "Fuzzy+FF"
+    },
+    {
+      "id": "HAC+FF_db",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "ctrl": "HAC",
+      "params": [
+        -0.7259667213463685,
+        0.07848209745726464,
+        -0.9558069421617073,
+        0.6294375371435491,
+        0.4789816163259263,
+        0.4903322712869895,
+        0.5677098206108973
+      ],
+      "ff": 1
+    },
+    {
+      "id": "Fuzzy+FF_db",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 1500,
+      "events": [
+        [
+          900,
+          "FAN 0.6"
+        ],
+        [
+          1200,
+          "FAN 0"
+        ]
+      ],
+      "ctrl": "Fuzzy",
+      "params": [
+        -0.7543696391497674,
+        0.011525360835826337,
+        -1.26483461616992,
+        1.3310613033173553,
+        0.6071283945415858,
+        0.48847326695121485,
+        0.5402870928831438
+      ],
+      "ff": 1
+    }
+  ]
+}

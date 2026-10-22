@@ -1,0 +1,26 @@
+{
+  "baseline_files": 5555,
+  "changes_during_concurrent_session": [
+    [
+      "sim/plant.py",
+      "changed"
+    ],
+    [
+      "sim/sim.py",
+      "changed"
+    ],
+    [
+      "sim/results/tune_log.txt",
+      "changed"
+    ],
+    [
+      "sim/__pycache__/plant.cpython-311.pyc",
+      "changed"
+    ],
+    [
+      "sim/__pycache__/sim.cpython-311.pyc",
+      "changed"
+    ]
+  ],
+  "task_writes": "paper/ only. An independent tuning/evaluation session was running at task start."
+}

@@ -1,0 +1,104 @@
+\subsection{Hedge-Algebra-Based Incremental Controller}
+\label{sec:hac}
+
+\subsubsection{Shared Error Signals and Incremental State}
+Let $y_k$ be the latest temperature reading and $T_r$ the fixed setpoint. Both HAC and the Mamdani comparator use the error $e_k=T_r-y_k$ and an estimate $\widehat{\dot e}_k$ obtained from the negative slope of recent temperatures. For a window of $n_r=\NumRateSamples$ readings with nominal times $\tau_j=jT_c$, the slope estimate is
+\begin{equation}
+ \widehat{\dot e}_k=-\sum_{j=\NumZero}^{n_r-\NumOne}w_jy_{k-n_r+\NumOne+j},
+ \qquad
+ w_j=\frac{\tau_j-\bar\tau}{\sum_{\ell=\NumZero}^{n_r-\NumOne}(\tau_\ell-\bar\tau)^{\NumTwo}},
+ \qquad T_c=\NumSensorPeriod~\mathrm{s}.
+ \label{eq:rate}
+\end{equation}
+Before the window is full, the rate estimate is set to zero. This least-squares slope averages information across several quantization steps. It does not recover temperature dynamics faster than the sensor update rate and is not an observer of the true die temperature. The present implementation assumes nominally spaced temperature updates; irregular hardware timing must be examined separately in the recorded update timestamps.
+
+Define $\operatorname{clip}(x,a,b)=\min\{b,\max(a,x)\}$. The normalized inputs and incremental state update are
+\begin{align}
+ x_k&=\operatorname{clip}(K_e e_k,-\NumTwo\theta_{\rm in},
+                    \NumTwo(\NumOne-\theta_{\rm in})),\nonumber\\
+ z_k&=\operatorname{clip}(K_d\widehat{\dot e}_k,-\NumTwo\theta_{\rm in},
+                    \NumTwo(\NumOne-\theta_{\rm in})),\nonumber\\
+ u_k&=\operatorname{clip}\{u_{k-\NumOne}+K_uF(x_k,z_k),\NumZero,\NumOne\}.
+ \label{eq:incremental}
+\end{align}
+The state clamp prevents the accumulated command from moving beyond the feasible range. Between temperature updates the command is held. Here $K_e$, $K_d$, and $K_u$ scale the physical error, its rate, and the inferred increment, respectively. The parameter $\theta_{\rm in}$ changes the relative spans allocated to negative and positive errors. This asymmetry is motivated by the difference between applying heater power and waiting for passive cooling; it is not an extra cooling actuator.
+
+\subsubsection{Ordered Terms and Semantic Quantification}
+Hedge algebras describe a linguistic domain through ordered generators and hedge operations that increase or decrease semantic strength~\cite{howechler1990,holanviet2008,anh2013}. The implementation uses the ordered term set
+\begin{equation}
+ \mathcal L=(Vc^{-},c^{-},Lc^{-},W,Lc^{+},c^{+},Vc^{+}),
+ \label{eq:terms}
+\end{equation}
+where $L$ and $V$ denote weakening and strengthening hedges, and $W$ is neutral. For a neutral value $\theta$ and hedge parameter $\alpha$, let $\beta=\NumOne-\alpha$. The quantified generator values are
+\begin{equation}
+ q(c^{-})=\beta\theta,\qquad q(W)=\theta,\qquad
+ q(c^{+})=\theta+\alpha(\NumOne-\theta).
+ \label{eq:generators}
+\end{equation}
+The remaining values used in the code are
+\begin{align}
+ q(Vc^{-})&=q(c^{-})-\alpha\beta\theta,&
+ q(Lc^{-})&=q(c^{-})+\alpha^{\NumTwo}\theta,\nonumber\\
+ q(Lc^{+})&=q(c^{+})-\alpha^{\NumTwo}(\NumOne-\theta),&
+ q(Vc^{+})&=q(c^{+})+\alpha\beta(\NumOne-\theta).
+ \label{eq:hedges}
+\end{align}
+The input and output grids use independent parameter pairs $(\alpha_{\rm in},\theta_{\rm in})$ and $(\alpha_{\rm out},\theta_{\rm out})$. Their values remain strictly inside the unit interval, so the ordered grid does not collapse. Changing $\alpha$ redistributes the inner term spacing. Changing $\theta$ allocates different semantic spans to the two sides of neutral. These roles are separate from the physical gains in Equation~\eqref{eq:incremental}.
+
+\subsubsection{Rule Surface and Interpolation}
+Index the terms in Equation~\eqref{eq:terms} by integers from $-\NumThree$ to $\NumThree$. Both nonlinear controllers use the same saturated-addition consequent index
+\begin{equation}
+ r_{ij}=\operatorname{clip}(i+j,-\NumThree,\NumThree).
+ \label{eq:rules}
+\end{equation}
+The rule table is given in Table~\ref{tab:rules}. For HAC, the surface ordinate at an input-grid node is the quantified output term $S_{ij}=q_{\rm out}(\mathcal L_{r_{ij}})$. The input coordinates are
+\begin{equation}
+ \xi=\operatorname{clip}\!\left(\theta_{\rm in}+x_k/\NumTwo,g_{\min},g_{\max}\right),\qquad
+ \zeta=\operatorname{clip}\!\left(\theta_{\rm in}+z_k/\NumTwo,g_{\min},g_{\max}\right),
+ \label{eq:semanticmap}
+\end{equation}
+where $g$ is the ordered input semantic grid. The clipping to its outermost terms is part of the implemented map. It must be retained when reproducing the surface; the generated outer terms need not coincide with the unit-interval endpoints.
+
+For the cell containing $(\xi,\zeta)$, define local coordinates $a=(\xi-g_i)/(g_{i+\NumOne}-g_i)$ and $b=(\zeta-g_j)/(g_{j+\NumOne}-g_j)$. Bilinear interpolation gives
+\begin{align}
+ s={}&(\NumOne-a)(\NumOne-b)S_{ij}
+       +a(\NumOne-b)S_{i+\NumOne,j}\nonumber\\
+    &+(\NumOne-a)bS_{i,j+\NumOne}+abS_{i+\NumOne,j+\NumOne},\nonumber\\
+ F_{\rm H}(x_k,z_k)&=\NumTwo(s-\theta_{\rm out}).
+ \label{eq:hacinference}
+\end{align}
+Both zero inputs lie exactly on $W$, so their consequent is $W$ and $F_{\rm H}(\NumZero,\NumZero)=\NumZero$, including when the semantic grids are asymmetric. Thus asymmetry does not introduce a constant increment at the neutral operating point. A nonzero rate input can still produce an increment when the instantaneous temperature error is zero.
+
+The tuned HAC vector is
+\begin{equation}
+ p_{\rm H}=(\log K_e,\log K_d,\log K_u,
+             \alpha_{\rm in},\alpha_{\rm out},\theta_{\rm in},\theta_{\rm out}),
+ \label{eq:hacparams}
+\end{equation}
+where the logarithms used by the implementation are base \NumTen. This is a fixed-parameter nonlinear controller; no online adaptation is performed. Equations~\eqref{eq:rate}--\eqref{eq:hacparams} specify the implemented inference and state update. They do not constitute a closed-loop stability proof under quantization, saturation, timing variation, or switching from startup.
+
+\begin{table}[t]
+ \centering
+ \caption{Shared rule consequents for HAC and Mamdani control. Rows denote error and columns denote error rate. The linguistic ordering, rather than a different expert rule base, is held common.}
+ \label{tab:rules}
+ \begin{tabular}{lccccccc}
+ \toprule
+ & $Vc^{-}$ & $c^{-}$ & $Lc^{-}$ & $W$ & $Lc^{+}$ & $c^{+}$ & $Vc^{+}$\\
+ \midrule
+ $Vc^{-}$ & $Vc^{-}$ & $Vc^{-}$ & $Vc^{-}$ & $Vc^{-}$ & $c^{-}$ & $Lc^{-}$ & $W$\\
+ $c^{-}$  & $Vc^{-}$ & $Vc^{-}$ & $Vc^{-}$ & $c^{-}$ & $Lc^{-}$ & $W$ & $Lc^{+}$\\
+ $Lc^{-}$ & $Vc^{-}$ & $Vc^{-}$ & $c^{-}$ & $Lc^{-}$ & $W$ & $Lc^{+}$ & $c^{+}$\\
+ $W$      & $Vc^{-}$ & $c^{-}$ & $Lc^{-}$ & $W$ & $Lc^{+}$ & $c^{+}$ & $Vc^{+}$\\
+ $Lc^{+}$ & $c^{-}$ & $Lc^{-}$ & $W$ & $Lc^{+}$ & $c^{+}$ & $Vc^{+}$ & $Vc^{+}$\\
+ $c^{+}$  & $Lc^{-}$ & $W$ & $Lc^{+}$ & $c^{+}$ & $Vc^{+}$ & $Vc^{+}$ & $Vc^{+}$\\
+ $Vc^{+}$ & $W$ & $Lc^{+}$ & $c^{+}$ & $Vc^{+}$ & $Vc^{+}$ & $Vc^{+}$ & $Vc^{+}$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth,height=\dimexpr\textheight*3/5\relax,keepaspectratio]{fig_ctrl_surfaces.pdf}
+ \caption{Controller membership/semantic grids and inference surfaces from the current tuned-parameter file. These maps document the preliminary parameter snapshot; they are not experimental temperature trajectories. Both nonlinear controllers retain the shared rule table and incremental command path.}
+ \label{fig:surfaces}
+\end{figure}
