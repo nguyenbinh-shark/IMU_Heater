@@ -3,8 +3,10 @@ scripts without hardware. Uses the sim plant and controllers; runs `speed`
 times faster than real time. Not a substitute for real data.
 
 Differences from the firmware, all deliberate: one 20 ms step per telemetry
-line (the vendor loop runs at 50 Hz, not 1 kHz), and the link watchdog uses
-host time so a 1 s host heartbeat still counts at any speed.
+line (the vendor loop runs at 50 Hz, not 1 kHz), the link watchdog uses
+host time so a 1 s host heartbeat still counts at any speed, and there is no
+STALE_TEMP or MCU_OVERTEMP check (the simulated register never freezes, the
+simulated MCU stays cool) and no BOOST fast start (it replies I,ERR).
 """
 import os
 import queue

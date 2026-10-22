@@ -40,6 +40,10 @@ class Controller:
     def reset(self, setpoint: float):
         self.sp = setpoint
 
+    def preload(self, u0: float):
+        """Bumpless start at output u0 (firmware fast start). No-op for
+        controllers whose output carries no state, like the vendor P loop."""
+
 
 class VendorBaseline(Controller):
     """CtrBoard-H7_IMU_TempCtrl/App/imu_temp_ctrl.c, verbatim structure:
@@ -77,6 +81,9 @@ class PIController(Controller):
         self.i = 0.0
         self.u = 0.0
 
+    def preload(self, u0):
+        self.u = self.i = min(max(u0, 0.0), 1.0)
+
     def update(self, y, new_sample):
         if not new_sample:
             return self.u
@@ -101,6 +108,9 @@ class _IncrementalRuleController(Controller):
         super().reset(setpoint)
         self.rate.reset()
         self.u = 0.0
+
+    def preload(self, u0):
+        self.u = min(max(u0, 0.0), 1.0)
 
     def update(self, y, new_sample):
         if not new_sample:

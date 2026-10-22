@@ -1,0 +1,27 @@
+{
+  "row": {
+    "host_time": 1792649791.5731025,
+    "phase": "cooldown",
+    "phase_s": 188.518,
+    "tick_ms": 4858714,
+    "temp_c": 34.0,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.075925827026367,
+    "mcu_c": 34.048583984375,
+    "seq": 3813,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0,
+    "fan_count": 0
+  },
+  "window": {
+    "span_s": 60.364,
+    "mean_c": 33.96847826086957,
+    "min_c": 33.75,
+    "max_c": 34.0,
+    "range_c": 0.25,
+    "start_tick_ms": 4798350,
+    "samples": 115
+  }
+}

@@ -35,6 +35,7 @@ def build_lib():
     lib.ctrl_sizeof.restype = ctypes.c_size_t
     lib.ctrl_configure.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.POINTER(ctypes.c_float), ctypes.c_int]
     lib.ctrl_reset.argtypes = [ctypes.c_void_p, ctypes.c_float]
+    lib.ctrl_preload.argtypes = [ctypes.c_void_p, ctypes.c_float]
     lib.ctrl_update.argtypes = [ctypes.c_void_p, ctypes.c_float, ctypes.c_int]
     lib.ctrl_update.restype = ctypes.c_float
     return lib
@@ -61,7 +62,10 @@ def run_pair(lib, name, params, y, new, sp=40.0):
     ref = PY[name](params)
     ref.reset(sp)
     worst = 0.0
-    for yi, ni in zip(y, new):
+    for k, (yi, ni) in enumerate(zip(y, new)):
+        if k == 1500:   # firmware fast start hands over mid-run
+            lib.ctrl_preload(buf, 0.37)
+            ref.preload(0.37)
         uc = lib.ctrl_update(buf, float(yi), int(ni))
         up = ref.update(float(yi), bool(ni))
         worst = max(worst, abs(uc - up))

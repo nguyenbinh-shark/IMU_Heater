@@ -74,10 +74,17 @@ Quạt 5 V nhỏ (30–40 mm, ≤ 200 mA). Chân MCU không kéo trực tiếp �
 | Cơ chế | Ngưỡng | Hành động |
 |---|---|---|
 | Quá nhiệt | IMU ≥ 60 °C | Tắt sấy, bật quạt 100 %, khóa lỗi (`E,OVERTEMP`). Mở khóa bằng `CLR` khi < 50 °C |
+| Quá nhiệt MCU, dự phòng (từ 0.2.0) | Cảm biến nội MCU ≥ 75 °C trong 3 lần đọc liên tiếp (300 ms) | Tắt sấy, bật quạt 100 %, khóa lỗi (`E,MCU_OVERTEMP`). `CLR` cần IMU < 50 °C và MCU < 65 °C. MCU xa điện trở sấy (+1 K khi IMU +8 K ngày 22/10), nên đây chỉ bắt trường hợp cả board nóng, không thay ngắt 60 °C |
+| Nhiệt độ đứng (từ 0.2.0) | Sấy ≥ 50 % công suất trần liên tục 30 s mà thanh ghi nhiệt BMI088 không đổi lần nào | Tắt sấy, khóa lỗi (`E,STALE_TEMP`) tới khi reset. Bảo vệ khi thanh ghi bị treo nhưng SPI vẫn trả lời: khi đó ngắt 60 °C cũng không hoạt động. Chạy hở vòng ≥ 2,5 % lâu tới xác lập có thể ngắt nhầm nếu số đo đứng yên 30 s |
 | Mất liên lạc PC | 5 s không có lệnh nào | Về IDLE, tắt sấy (`E,LINK_TIMEOUT`). `run_plan.py` gửi `HB` mỗi 1 s |
 | Giới hạn duty | 5 % ở 24 V (theo code hãng), giữ cố định công suất khi áp thấp hơn, trần cứng 7 % | Áp dụng ở mọi chế độ |
 | IMU không phản hồi | Sai chip ID lúc khởi động | Khóa sấy tới khi reset |
 | Treo firmware | IWDG ~1 s | Reset MCU, chân sấy về mức thấp |
+| Lỗi phần cứng CPU (HardFault, NMI từ 0.2.0, …) | Ngay lập tức | Kéo chân sấy PB1 xuống thấp, chờ IWDG reset |
+
+**Lưu ý khi debug:** IWDG bị đóng băng khi debugger dừng CPU, còn TIM3 vẫn xuất PWM. Đặt
+breakpoint lúc đang sấy thì heater giữ nguyên duty cho tới khi chạy tiếp. Chỉ dừng CPU khi
+ở IDLE.
 
 ## Build và nạp firmware
 

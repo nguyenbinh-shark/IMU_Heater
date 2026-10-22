@@ -1,0 +1,87 @@
+{
+  "cycle": 1,
+  "status": "completed",
+  "baseline_c": 34.01826923076923,
+  "preheat_idle_window": {
+    "span_s": 60.119,
+    "mean_c": 34.01826923076923,
+    "min_c": 33.875,
+    "max_c": 34.125,
+    "range_c": 0.25,
+    "start_tick_ms": 5935555,
+    "samples": 260
+  },
+  "heat_plan": {
+    "boost_s": 2.1179715012520393,
+    "boost_duty": 0.05,
+    "hold_duty": 0.006606124263412847
+  },
+  "heat": {
+    "start_tick_ms": 5995761,
+    "hold_start_tick_ms": 5999872,
+    "reach_hold_s": 4.111,
+    "continuous_hold_s": 5.135,
+    "hold_min_c": 40.125,
+    "hold_max_c": 40.375,
+    "max_temp_c": 40.375,
+    "temperature_before_off_c": 40.125
+  },
+  "off_event": {
+    "tick_before_ms": 6005007,
+    "verified": {
+      "tick_ms": 6005101,
+      "temp_c": 40.125,
+      "have_temp": 1,
+      "temp_fail": 0,
+      "vbat_v": 24.08035659790039,
+      "mcu_c": 34.048583984375,
+      "seq": 4713,
+      "mode": 0,
+      "faults": 0,
+      "duty_count": 0
+    },
+    "bracket_s": 0.094
+  },
+  "first_baseline_entry_s": 43.239,
+  "first_stable_window": {
+    "confirm_s": 118.654,
+    "span_s": 60.102,
+    "mean_c": 34.043436293436294,
+    "min_c": 33.875,
+    "max_c": 34.125,
+    "range_c": 0.25,
+    "start_tick_ms": 6063653,
+    "samples": 259
+  },
+  "cooldown": {
+    "confirm_s": 118.654,
+    "stable_start_s": 58.552,
+    "baseline_difference_c": 0.02516706266706592,
+    "span_s": 60.102,
+    "mean_c": 34.043436293436294,
+    "min_c": 33.875,
+    "max_c": 34.125,
+    "range_c": 0.25,
+    "start_tick_ms": 6063653,
+    "samples": 259
+  },
+  "last_sample": {
+    "host_unix_s": 1792651056.6341267,
+    "cycle": 1,
+    "phase": "cooldown",
+    "session_s": 188.43,
+    "phase_s": 118.654,
+    "new_seq": 0,
+    "tick_ms": 6123755,
+    "temp_c": 34.125,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.07869529724121,
+    "mcu_c": 34.048583984375,
+    "seq": 4806,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0,
+    "fan_count": 0
+  }
+}

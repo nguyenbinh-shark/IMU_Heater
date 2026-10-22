@@ -17,8 +17,9 @@ số nguyên đã nhân hệ số, để firmware không phải in số thực.
 | `FF 0\|1` | Bù áp pin | `I,OK,FF,<v>` |
 | `SP <°C>` | Điểm đặt, 20–55 °C | `I,OK,SP,<v>` |
 | `FAN <f>` | Quạt 0–1 | `I,OK,FAN,<v>` |
-| `RST` | Xóa trạng thái bộ điều khiển (u = 0, tích phân = 0) | `I,OK,RST` |
-| `CLR` | Mở khóa lỗi quá nhiệt / SPI khi IMU < 50 °C | `I,OK,CLR` |
+| `RST` | Xóa trạng thái bộ điều khiển (u = 0, tích phân = 0), hủy khởi động nhanh đang chạy | `I,OK,RST` |
+| `BOOST <K> <τ> <margin> <settle>` | Bật khởi động nhanh cho `MODE CTRL` (từ 0.2.0). `K`: mức tăng xác lập ở u = 1 (K), `τ` (s), `margin` (K, 0–2), `settle` (s, 0–30). `BOOST 0` tắt | `I,OK,BOOST,<K>` |
+| `CLR` | Mở khóa lỗi quá nhiệt / SPI / MCU_OVERTEMP khi IMU < 50 °C và MCU < 65 °C. Không mở được IMU và STALE_TEMP (cần reset) | `I,OK,CLR` |
 | `VCAL <k>` | Hệ số hiệu chỉnh VCC_IN, 0.8–1.2 | `I,OK,VCAL,<k>` |
 
 Lệnh sai hoặc bị từ chối: `I,ERR,<lệnh>,<lý do>`.
@@ -27,6 +28,33 @@ Tham số bộ điều khiển:
 - PI: `[log10 Kp, log10 Ti]`
 - Fuzzy: `[log10 Ke, log10 Kd, log10 Ku, γ_in, γ_out]`
 - HAC: `[log10 Ke, log10 Kd, log10 Ku, α_in, α_out]`
+
+### Khởi động nhanh (`BOOST`)
+
+Khi đã bật, mỗi lần vào `MODE CTRL` firmware lấy số đo nhiệt mới nhất y0 làm nền và chạy
+theo mô hình bậc nhất (`firmware/App/boost.c`):
+
+1. **Toàn công suất** (u = 1) trong `−τ·ln(1 − (SP − margin − y0)/K)` giây, tối đa 10 s, hẹn
+   giờ theo tick 1 ms của MCU.
+2. **Giữ** u_hold = (SP − y0)/K trong `settle` giây, không phản hồi, chờ cảm biến trễ báo kịp.
+3. **Giao cho bộ điều khiển** đã chọn bằng `CTRL`, nạp sẵn u_hold (PI: tích phân = u_hold).
+
+Nếu y0 ≥ SP − margin thì bỏ qua bước 1–2, vào thẳng bước 3. Đổi `SP` giữa chừng không tính
+lại; `RST`, `CTRL`, `MODE` khác hoặc lỗi đều hủy. Trong bước 1–2, dòng `C` báo u đang áp.
+
+Giá trị theo lần đo 22/10 (`data/stlink_20261022_115648/first_order_fit.json`), ở 24 V với
+`FF 0`: `K` = 9,05 K/% × 5 % ≈ 45,27, `τ` ≈ 14,95 s. Ví dụ:
+
+```
+FF 0
+SP 40
+CTRL 1 -2 1.30103        # PI giữ nhiệt: Kp 0.01 /K, Ti 20 s
+BOOST 45.27 14.95 0.3 5
+MODE CTRL
+```
+
+Mô hình chỉ có một hằng số thời gian, không có trễ bậc cao. Lần đo 22/10 vọt khoảng +0,4 K so
+với đích khi boost đúng giờ, nên `margin` mặc định 0,3 K. Cần chỉnh lại trên board.
 
 ## Dòng từ board
 
@@ -45,7 +73,7 @@ Tham số bộ điều khiển:
 | `duty_cnt` | compare hiện tại trên 10000 |
 | `fan_pm` | quạt, phần nghìn |
 | `mode` | 0 IDLE, 1 OPEN, 2 EXT, 3 CTRL |
-| `faults` | bit: 1 IMU, 2 OVERTEMP, 4 SPI |
+| `faults` | bit: 1 IMU, 2 OVERTEMP, 4 SPI, 8 STALE_TEMP, 16 MCU_OVERTEMP |
 
 ### `C`: mỗi lần cảm biến nhiệt cập nhật (~1.28 s)
 
@@ -63,7 +91,7 @@ giống code hãng. Ở chế độ EXT, PC trả `U` sau mỗi dòng `C`.
 ### Các dòng khác
 
 - `I,BOOT,<version>,<acc_id>,<gyro_id>,<imu_err>`: lúc khởi động (accel 30 = 0x1E, gyro 15 = 0x0F).
-- `E,<OVERTEMP|SPI|IMU|LINK_TIMEOUT>`: sự kiện lỗi.
+- `E,<OVERTEMP|SPI|IMU|STALE_TEMP|MCU_OVERTEMP|LINK_TIMEOUT>`: sự kiện lỗi.
 - `S,mode,ctrl,ff,sp_mK,fan_pm,faults,tx_dropped,vcal_ppm,n,p0_ppm,…`: trả lời `?`.
 
 ## Ánh xạ u sang duty

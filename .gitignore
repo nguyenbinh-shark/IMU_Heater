@@ -8,3 +8,5 @@ tests/build/
 !/data/stlink_20261022_115648/
 !/data/fast_settle_20261022_120153/
 !/data/schematic_reference/
+!/data/cooldown_20261022_131137/
+!/data/heat/

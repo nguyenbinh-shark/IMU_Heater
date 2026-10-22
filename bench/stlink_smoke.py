@@ -18,6 +18,22 @@ ROOT = Path(__file__).resolve().parents[1]
 OCD = Path.home() / '.platformio/packages/tool-openocd'
 
 
+def members(typ, prefix='', base=0):
+    """Offsets of struct members; nested structs as 'outer.inner' (e.g. 'boost.gain')."""
+    while typ.tag in ('DW_TAG_typedef', 'DW_TAG_volatile_type', 'DW_TAG_const_type'):
+        typ = typ.get_DIE_from_attribute('DW_AT_type')
+    out = {}
+    if typ.tag != 'DW_TAG_structure_type':
+        return out
+    for c in typ.iter_children():
+        if c.tag == 'DW_TAG_member' and 'DW_AT_name' in c.attributes:
+            name = prefix + c.attributes['DW_AT_name'].value.decode()
+            offset = base + c.attributes['DW_AT_data_member_location'].value
+            out[name] = offset
+            out.update(members(c.get_DIE_from_attribute('DW_AT_type'), name + '.', offset))
+    return out
+
+
 def layout(elf_path):
     with open(elf_path, 'rb') as f:
         elf = ELFFile(f)
@@ -25,9 +41,7 @@ def layout(elf_path):
         for cu in elf.get_dwarf_info().iter_CUs():
             for die in cu.iter_DIEs():
                 if die.tag == 'DW_TAG_variable' and die.attributes.get('DW_AT_name') and die.attributes['DW_AT_name'].value == b'R':
-                    typ = die.get_DIE_from_attribute('DW_AT_type')
-                    fields = {c.attributes['DW_AT_name'].value.decode(): c.attributes['DW_AT_data_member_location'].value for c in typ.iter_children() if c.tag == 'DW_TAG_member'}
-                    return symbols, fields
+                    return symbols, members(die.get_DIE_from_attribute('DW_AT_type'))
     raise RuntimeError('R debug layout not found')
 
 

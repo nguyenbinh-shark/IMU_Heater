@@ -1,6 +1,6 @@
 {
   "name": "E1_step_identification",
-  "description": "Thu buoc ho vong de nhan dang mo hinh. 3 buoc dung de fit, bac thang dung de kiem chung.",
+  "description": "Thu buoc ho vong de nhan dang mo hinh. 3 buoc dung de fit, bac thang dung de kiem chung. Duty theo lan do 22/10 (~9 K moi 1 %, tau ~15 s): toi da 1.5 % de xa nguong ngat 60 C.",
   "operator_check": "Nguon ban 24 V. Quat KHONG thoi vao board. Ghi nhiet do phong.",
   "expect_vbat": 24.0,
   "precondition": {
@@ -13,58 +13,58 @@
   },
   "runs": [
     {
-      "id": "step_2pct",
+      "id": "step_0p5pct",
       "mode": "OPEN",
-      "duration_s": 3000,
+      "duration_s": 1800,
       "events": [
         [
           60,
-          "DUTY 0.02"
+          "DUTY 0.005"
         ]
       ]
     },
     {
-      "id": "step_3p5pct",
+      "id": "step_1pct",
       "mode": "OPEN",
-      "duration_s": 3000,
+      "duration_s": 1800,
       "events": [
         [
           60,
-          "DUTY 0.035"
+          "DUTY 0.01"
         ]
       ]
     },
     {
-      "id": "step_5pct",
+      "id": "step_1p5pct",
       "mode": "OPEN",
-      "duration_s": 3000,
+      "duration_s": 1800,
       "events": [
         [
           60,
-          "DUTY 0.05"
+          "DUTY 0.015"
         ]
       ]
     },
     {
       "id": "staircase_val",
       "mode": "OPEN",
-      "duration_s": 3660,
+      "duration_s": 2460,
       "events": [
         [
           60,
-          "DUTY 0.01"
+          "DUTY 0.005"
         ],
         [
-          960,
-          "DUTY 0.04"
+          660,
+          "DUTY 0.015"
+        ],
+        [
+          1260,
+          "DUTY 0.0075"
         ],
         [
           1860,
-          "DUTY 0.02"
-        ],
-        [
-          2760,
-          "DUTY 0.05"
+          "DUTY 0.0125"
         ]
       ]
     }

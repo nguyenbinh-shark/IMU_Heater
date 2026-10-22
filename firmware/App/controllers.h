@@ -41,6 +41,9 @@ typedef struct
 /* Returns 0 on success, -1 on a bad kind or parameter count. */
 int ctrl_configure(ctrl_t *c, ctrl_kind_t kind, const float *params, int n);
 void ctrl_reset(ctrl_t *c, float setpoint);
+/* Bumpless start at output u0 (clamped to [0, 1]): PI integral and the
+ * incremental controllers' u. No effect on Vendor, which keeps no state in u. */
+void ctrl_preload(ctrl_t *c, float u0);
 /* y: measured temperature (degC). new_sample: 1 when the BMI088 register
  * refreshed. Returns u in [0, 1] = fraction of the heater power cap. */
 float ctrl_update(ctrl_t *c, float y, int new_sample);

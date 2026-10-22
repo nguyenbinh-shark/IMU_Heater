@@ -1,0 +1,32 @@
+{
+  "status": "interrupted",
+  "started_utc": "2026-10-22T06:26:31.782063+00:00",
+  "requested_cycles": 20,
+  "completed_cycles": 0,
+  "output": "P:\\Prj_STM32\\IMU_Heater\\data\\heat\\20261022_132631",
+  "cycles": [],
+  "initial": {
+    "tick_ms": 5468646,
+    "temp_c": 33.625,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.079248428344727,
+    "mcu_c": 34.048583984375,
+    "seq": 4292,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0
+  },
+  "initial_baseline": {
+    "span_s": 60.159,
+    "mean_c": 33.844106463878326,
+    "min_c": 33.75,
+    "max_c": 34.0,
+    "range_c": 0.25,
+    "start_tick_ms": 5477352,
+    "samples": 263
+  },
+  "active_cycle": 1,
+  "error": "InterruptedError: STOP file requested shutdown",
+  "finished_utc": "2026-10-22T06:33:50.156378+00:00"
+}

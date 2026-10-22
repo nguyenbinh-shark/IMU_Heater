@@ -1,0 +1,107 @@
+{
+  "status": "completed",
+  "config": {
+    "setpoint_c": 40,
+    "heat_band_c": 0.5,
+    "hold_in_band_s": 30,
+    "stable_window_s": 60,
+    "stable_range_c": 0.25,
+    "baseline_match_c": 0.25,
+    "fan": 0,
+    "baseline_timeout_s": 900,
+    "heat_timeout_s": 180,
+    "cooldown_timeout_s": 1800,
+    "abort_temperature_c": 42
+  },
+  "initial": {
+    "tick_ms": 4574559,
+    "temp_c": 33.75,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.081464767456055,
+    "mcu_c": 34.048583984375,
+    "seq": 3590,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0
+  },
+  "baseline": {
+    "span_s": 60.48,
+    "mean_c": 33.78695652173913,
+    "min_c": 33.625,
+    "max_c": 33.875,
+    "range_c": 0.25,
+    "start_tick_ms": 4575086,
+    "samples": 115
+  },
+  "heat_plan": {
+    "boost_duty": 0.05,
+    "boost_s": 2.2062202005267184,
+    "hold_duty": 0.006861582183287767
+  },
+  "heat_hold": {
+    "span_s": 30.127,
+    "mean_c": 40.06590909090909,
+    "min_c": 39.75,
+    "max_c": 40.5,
+    "range_c": 0.75,
+    "start_tick_ms": 4639982,
+    "samples": 220
+  },
+  "temperature_before_off_c": 40.0,
+  "off_event": {
+    "tick_before_ms": 4670109,
+    "verified": {
+      "tick_ms": 4670196,
+      "temp_c": 40.0,
+      "have_temp": 1,
+      "temp_fail": 0,
+      "vbat_v": 24.08367919921875,
+      "mcu_c": 34.048583984375,
+      "seq": 3665,
+      "mode": 0,
+      "faults": 0,
+      "duty_count": 0
+    },
+    "timing_bracket_s": 0.087
+  },
+  "first_baseline_band_entry_s": 60.353,
+  "first_stable_window": {
+    "confirmed_after_off_s": 123.382,
+    "span_s": 60.377,
+    "mean_c": 34.02717391304348,
+    "min_c": 33.875,
+    "max_c": 34.125,
+    "range_c": 0.25,
+    "start_tick_ms": 4733201,
+    "samples": 115
+  },
+  "cooldown": {
+    "confirmed_after_off_s": 188.518,
+    "stable_window_start_after_off_s": 128.154,
+    "baseline_mean_difference_c": 0.18152173913043868,
+    "span_s": 60.364,
+    "mean_c": 33.96847826086957,
+    "min_c": 33.75,
+    "max_c": 34.0,
+    "range_c": 0.25,
+    "start_tick_ms": 4798350,
+    "samples": 115
+  },
+  "last_sample": {
+    "host_time": 1792649791.5731025,
+    "phase": "cooldown",
+    "phase_s": 188.518,
+    "tick_ms": 4858714,
+    "temp_c": 34.0,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.075925827026367,
+    "mcu_c": 34.048583984375,
+    "seq": 3813,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0,
+    "fan_count": 0
+  }
+}

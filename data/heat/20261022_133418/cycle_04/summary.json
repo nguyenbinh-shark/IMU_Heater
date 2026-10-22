@@ -1,0 +1,87 @@
+{
+  "cycle": 4,
+  "status": "completed",
+  "baseline_c": 34.29855769230769,
+  "preheat_idle_window": {
+    "span_s": 60.184,
+    "mean_c": 34.29855769230769,
+    "min_c": 34.125,
+    "max_c": 34.375,
+    "range_c": 0.25,
+    "start_tick_ms": 6310934,
+    "samples": 260
+  },
+  "heat_plan": {
+    "boost_s": 2.0117314820840217,
+    "boost_duty": 0.05,
+    "hold_duty": 0.006296578334657849
+  },
+  "heat": {
+    "start_tick_ms": 6371217,
+    "hold_start_tick_ms": 6374659,
+    "reach_hold_s": 3.442,
+    "continuous_hold_s": 5.136,
+    "hold_min_c": 39.875,
+    "hold_max_c": 40.375,
+    "max_temp_c": 40.375,
+    "temperature_before_off_c": 40.125
+  },
+  "off_event": {
+    "tick_before_ms": 6379795,
+    "verified": {
+      "tick_ms": 6379890,
+      "temp_c": 40.125,
+      "have_temp": 1,
+      "temp_fail": 0,
+      "vbat_v": 24.081464767456055,
+      "mcu_c": 34.858299255371094,
+      "seq": 5007,
+      "mode": 0,
+      "faults": 0,
+      "duty_count": 0
+    },
+    "bracket_s": 0.095
+  },
+  "first_baseline_entry_s": 45.733,
+  "first_stable_window": {
+    "confirm_s": 135.203,
+    "span_s": 60.158,
+    "mean_c": 34.27163461538461,
+    "min_c": 34.125,
+    "max_c": 34.375,
+    "range_c": 0.25,
+    "start_tick_ms": 6454935,
+    "samples": 260
+  },
+  "cooldown": {
+    "confirm_s": 135.203,
+    "stable_start_s": 75.045,
+    "baseline_difference_c": -0.02692307692307594,
+    "span_s": 60.158,
+    "mean_c": 34.27163461538461,
+    "min_c": 34.125,
+    "max_c": 34.375,
+    "range_c": 0.25,
+    "start_tick_ms": 6454935,
+    "samples": 260
+  },
+  "last_sample": {
+    "host_unix_s": 1792651447.9798062,
+    "cycle": 4,
+    "phase": "cooldown",
+    "session_s": 579.768,
+    "phase_s": 135.203,
+    "new_seq": 1,
+    "tick_ms": 6515093,
+    "temp_c": 34.25,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.076478958129883,
+    "mcu_c": 34.45344161987305,
+    "seq": 5113,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0,
+    "fan_count": 0
+  }
+}

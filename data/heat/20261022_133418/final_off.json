@@ -1,0 +1,13 @@
+{
+  "tick_ms": 7587830,
+  "temp_c": 34.375,
+  "have_temp": 1,
+  "temp_fail": 0,
+  "vbat_v": 24.07149314880371,
+  "mcu_c": 34.858299255371094,
+  "seq": 5955,
+  "mode": 0,
+  "faults": 0,
+  "duty_count": 0,
+  "fan_count": 0
+}

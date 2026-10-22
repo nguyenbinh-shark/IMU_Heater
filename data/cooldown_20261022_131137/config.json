@@ -1,0 +1,13 @@
+{
+  "setpoint_c": 40,
+  "heat_band_c": 0.5,
+  "hold_in_band_s": 30,
+  "stable_window_s": 60,
+  "stable_range_c": 0.25,
+  "baseline_match_c": 0.25,
+  "fan": 0,
+  "baseline_timeout_s": 900,
+  "heat_timeout_s": 180,
+  "cooldown_timeout_s": 1800,
+  "abort_temperature_c": 42
+}

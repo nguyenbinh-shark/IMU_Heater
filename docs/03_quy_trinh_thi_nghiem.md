@@ -17,10 +17,19 @@ lại `tune.py --plant` với mô hình đã nhận dạng **trước** E3. Sau 
 cho tới khi xong E3: mọi lần chạy phải dùng cùng một bộ tham số. Mỗi lần chạy cũng chép lại
 tham số đã dùng vào `meta.json` của nó.
 
+`run_plan.py` kiểm tra hai điều trước khi chạy trên board thật (bỏ qua với `--fake`):
+- **Duty hở vòng**: với mỗi lần chạy OPEN, ước tính nhiệt xác lập = 35 °C + 9,05 K × duty(%)
+  theo lần thử bước 1 % ngày 22/10. Trên 55 °C thì từ chối, vì firmware ngắt ở 60 °C và lần
+  fit đó chưa thấy mode nhiệt chậm của board.
+- **Tham số `tuned`**: nếu `tuned_params.json` vẫn tối ưu trên mô hình giả định (không có
+  `meta.plant_source`) thì từ chối. Mô hình giả định cho 1 % duty chỉ +5,3 K và chậm hàng phút,
+  board thật +9 K với τ ≈ 15 s. Mô phỏng nhanh các bộ đã tune trên mô hình đo được cho dao
+  động 1–4 K, đỉnh 41,6–45 °C. Chỉ dùng `--allow-assumed-tuning` cho thử nghiệm có chủ ý.
+
 | TN | Thời gian máy (ước tính) | Có cần người trông |
 |---|---|---|
 | E0 | 15 phút | có |
-| E1 | 4–5 h | không (sau khi khởi động) |
+| E1 | 3–4 h | không (sau khi khởi động) |
 | E2 | 2 h | không |
 | Nhận dạng + chỉnh lại bộ điều khiển | 30 phút | có |
 | E3a | ~8 h | không, chạy qua đêm |
@@ -99,8 +108,12 @@ kế hoạch.
 
 ### E1. Thử bước hở vòng: nhận dạng (`E1_step_identification.json`)
 
-- **Làm gì**: 3 bước duty 2 / 3.5 / 5 %, mỗi bước 50 phút, cộng một bậc thang 1→4→2→5 %
-  để kiểm chứng. Quạt tắt.
+- **Làm gì**: 3 bước duty 0,5 / 1 / 1,5 %, mỗi bước 30 phút, cộng một bậc thang
+  0,5→1,5→0,75→1,25 % (mỗi bậc 10 phút) để kiểm chứng. Quạt tắt.
+- **Vì sao các mức này**: lần thử ngày 22/10 cho khoảng 9 K mỗi 1 % duty, τ ≈ 15 s. Kế hoạch cũ
+  2 / 3,5 / 5 % sẽ xác lập khoảng 53 / 67 / 80 °C, vượt ngưỡng ngắt 60 °C. 1,5 % cho khoảng
+  +14 K, còn dư cho mode chậm của board. 30 phút đủ thấy mode nhanh (vài τ trong 1 phút) và
+  phần lớn mode chậm, mà nền board trôi khoảng 0,7 K trong 30 phút của phiên heat.
 - **Phân tích**:
   ```bash
   python identify.py --fit <phiên>/00_* <phiên>/01_* <phiên>/02_* --val <phiên>/03_* \
@@ -116,8 +129,8 @@ kế hoạch.
 
 ### E2. Đặc tính quạt (`E2_fan.json`)
 
-- **Làm gì**: duty cố định 3.5 %. Sau khi xác lập, quạt 0.3 / 0.6 / 1.0, mỗi mức 10 phút, nghỉ
-  10 phút giữa các mức.
+- **Làm gì**: duty cố định 1,5 % (trước là 3,5 %, sẽ xác lập khoảng 67 °C, quá ngưỡng ngắt).
+  Sau khi xác lập, quạt 0.3 / 0.6 / 1.0, mỗi mức 10 phút, nghỉ 10 phút giữa các mức.
 - **Phân tích**: đưa E2 vào cùng lần fit với E1 để có `k_fan`:
   ```bash
   python identify.py --fit <E1>/00_* <E1>/01_* <E1>/02_* <E2> --val <E1>/03_* --r-heater <Ω> --out ../data/identified

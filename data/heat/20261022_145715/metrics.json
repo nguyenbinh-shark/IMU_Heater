@@ -1,0 +1,39 @@
+{
+  "validated": true,
+  "completed_cycles": 3,
+  "csv_samples": 2237,
+  "recorded_duration_s": 504.134,
+  "reach_hold_s": {
+    "min": 4.72,
+    "median": 4.783,
+    "mean": 5.187333333333333,
+    "max": 6.059
+  },
+  "continuous_hold_s": {
+    "min": 5.103,
+    "median": 5.138,
+    "mean": 5.128333333333333,
+    "max": 5.144
+  },
+  "cooldown_confirmation_s": {
+    "min": 117.33,
+    "median": 120.024,
+    "mean": 123.81766666666667,
+    "max": 134.099
+  },
+  "first_stable_confirmation_s": {
+    "min": 117.33,
+    "median": 120.024,
+    "mean": 123.81766666666667,
+    "max": 134.099
+  },
+  "initial_baseline_c": 33.4853515625,
+  "final_baseline_c": 33.78550583657587,
+  "hold_min_c": 39.875,
+  "hold_max_c": 40.25,
+  "overall_peak_c": 40.25,
+  "vbat_min_v": 24.063739776611328,
+  "vbat_max_v": 24.094757080078125,
+  "max_sampling_gap_s": 0.412,
+  "heater_and_fan_final_off": true
+}

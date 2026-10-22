@@ -9,7 +9,7 @@ và không có bù áp pin (FF).
 | Thư mục | Nội dung |
 |---|---|
 | `firmware/` | Firmware thí nghiệm cho STM32H723: sấy, quạt, đo VCC_IN, BMI088, link USART1, 4 bộ điều khiển bằng C. Makefile, không dùng RTOS |
-| `bench/` | Phía PC: link UART (`rig.py`), chạy kế hoạch thí nghiệm (`run_plan.py`), rig giả để chạy thử (`fake_rig.py`), phân tích (`identify.py`, `analyze_runs.py`, `replay.py`, `analyze_gyro.py`) |
+| `bench/` | Phía PC: link UART (`rig.py`), chạy kế hoạch thí nghiệm (`run_plan.py`), rig giả để chạy thử (`fake_rig.py`), phân tích (`identify.py`, `analyze_runs.py`, `replay.py`, `analyze_gyro.py`), xem log realtime (`monitor.py`) |
 | `bench/plans/` | Kế hoạch E0–E4 dạng JSON |
 | `sim/` | Mô hình nhiệt, bộ điều khiển Python (bản tham chiếu), tối ưu tham số, Monte Carlo |
 | `tests/` | Bản C so với Python; chạy toàn bộ script trên rig giả |
@@ -29,7 +29,13 @@ pip install -r requirements.txt
 
 # 1. Kiểm tra toàn bộ bằng phần mềm (không cần board)
 python tests/test_controllers_c.py      # bản C == bản Python (cần gcc trên PATH)
+python tests/test_boost_c.py            # khởi động nhanh firmware trên mô hình đo được (cần gcc)
 python tests/test_bench_fake.py         # chạy kế hoạch + phân tích trên rig giả
+python tests/test_heat_cycles.py        # tiêu chí giữ/nguội, ghi JSON
+python tests/test_heat_cycles_offline.py  # heat_cycles.py chạy trọn trên board giả (cần gcc)
+python tests/test_heat_safety.py        # ngưỡng an toàn và đường tắt sấy
+python tests/test_plan_checks.py        # run_plan chặn duty hở vòng quá nóng / tham số tune giả định
+python tests/test_monitor.py            # đọc log realtime, chỉ tiêu, cửa sổ monitor
 
 # 2. Build firmware (WSL)
 cd firmware && make -j8                 # build/imu_heater_rig.hex
@@ -39,16 +45,36 @@ cd bench
 python run_plan.py plans/E0_check.json --port COM7
 ```
 
+## Xem log realtime và đánh giá bộ điều khiển
+
+```bash
+python bench/monitor.py                              # phiên mới nhất trong data/, tự chuyển khi có phiên mới
+python bench/monitor.py data/heat/20261022_145715    # mở một phiên cụ thể
+```
+
+Trên Windows có thể mở [run_monitor.cmd](run_monitor.cmd). App chỉ đọc file CSV/JSON mà các script ghi, không kết nối board, nên để mở trong lúc đang đo cũng được. Đọc được mọi loại log: phiên `data/heat/*` (`heat_cycles.py`), các phiên ST-Link (`stlink_*`, `fast_settle_*`, `cooldown_*`) và các lần chạy `run_plan.py` (`G.csv`/`C.csv`).
+
+- **Thẻ trạng thái**: nhiệt IMU, sai số so với điểm đặt, duty, VCC_IN, MCU, chế độ/pha/chu kỳ, lỗi firmware (đã giải mã), và LIVE/đã dừng ghi theo thời điểm file được ghi lần cuối.
+- **Đồ thị**: IMU + MCU + điểm đặt ±0,5 °C, duty, VCC_IN. Vùng tô màu là các đoạn đang sấy. Cửa sổ thời gian chọn 1 phút–1 giờ hoặc toàn bộ; dùng toolbar để zoom thì tự cuộn tạm dừng.
+- **Chỉ tiêu**: mỗi đoạn sấy (chế độ ≠ IDLE) một dòng: thời điểm vào dải, xác lập, vọt lố, đỉnh, sai số xác lập (TB/RMS), nhiễu max, thời gian trong dải, IAE, duty trung bình, năng lượng (nhập R sấy). Xác lập/vọt lố/nhiễu dùng chung định nghĩa với `analyze_runs.py`.
+- **So sánh**: chọn dòng từ các phiên khác nhau, ví dụ PC boost với FW boost, để vẽ chồng tính từ lúc bắt đầu sấy, kèm bảng chỉ tiêu và xuất CSV.
+
 ## Trạng thái
 
 | Phần | Trạng thái |
 |---|---|
-| Mô phỏng + tối ưu + Monte Carlo | Chạy được. Tham số nhiệt **giả định**, chờ nhận dạng |
+| Mô phỏng + tối ưu + Monte Carlo | Chạy được. Tham số nhiệt **giả định**, lệch xa board thật (1 % duty: giả định +5,3 K xác lập, đo được ~+9 K với τ ≈ 15 s). Tham số đã tune chưa dùng được trên board; `run_plan.py` từ chối kế hoạch dùng `tuned` cho tới khi chạy `tune.py --plant` với mô hình nhận dạng từ E1/E2 |
 | Bộ điều khiển C | Trùng bản Python, sai lệch ≤ 1.5e-6 (`tests/test_controllers_c.py`) |
-| Firmware | Đã nạp, verify và thử trên STM32H723 ngày 22/10/2026. Ở VCC_IN ≈24,06 V, PWM 1% làm BMI088 tăng từ 31,9 lên 39,9 °C trong ≈33 s; tắt sấy thì nguội. Không báo lỗi cảm biến. Chưa kiểm chứng giữ nhiệt vòng kín/E1–E4. Xem [biên bản kiểm tra](docs/04_kiem_tra_board.md) |
+| Firmware | Đã nạp, verify và thử trên STM32H723 ngày 22/10/2026. Ở VCC_IN ≈24,06 V, PWM 1% làm BMI088 tăng từ 31,9 lên 39,9 °C trong ≈33 s; tắt sấy thì nguội. Không báo lỗi cảm biến. Chưa kiểm chứng giữ nhiệt vòng kín/E1–E4. Xem [biên bản kiểm tra](docs/04_kiem_tra_board.md). Bản 0.2.0 trong repo (khởi động nhanh `BOOST`, ngắt khi nhiệt độ đứng, ngắt dự phòng theo MCU, NMI tắt sấy) **mới build và test offline, chưa nạp** |
 | Script thí nghiệm + phân tích | Đã chạy trọn trên rig giả. Trên dữ liệu giả, nhận dạng tìm lại tham số đúng trong ~1–2 % |
 
-Thử nhanh bổ sung trên board thực: từ 33 °C, đạt dải **40 °C ±0,5 °C sau 3,78 s** và ở trong dải đến hết cửa sổ điều khiển 90 s. Thuật toán khởi động nhanh hiện chạy trên PC qua ST-Link, chưa tích hợp vào firmware độc lập. Xem [kết quả và giới hạn phép thử](docs/05_on_dinh_nhanh_40C.md).
+Thử nhanh bổ sung trên board thực: từ 33 °C, đạt dải **40 °C ±0,5 °C sau 3,78 s** và ở trong dải đến hết cửa sổ điều khiển 90 s. Thuật toán của lần thử đó chạy trên PC qua ST-Link; bản hẹn giờ trên MCU có trong firmware 0.2.0 nhưng chưa thử trên board. Xem [kết quả, giới hạn và bản firmware](docs/05_on_dinh_nhanh_40C.md).
+
+Thử nguội tự nhiên từ 40 °C: **123 s** để xác nhận dao động ≤0,25 °C trong 60 s; **189 s** để cả cửa sổ ổn định nằm trong ±0,25 °C quanh nền trước sấy (33,79 °C). Board vẫn cấp điện, quạt tắt. Xem [quy trình và dữ liệu](docs/06_thoi_gian_nguoi_tu_40C.md).
+
+Đo lặp 20 chu kỳ **40 ±0,5 °C → giữ đủ 5 s → nguội tự nhiên ổn định 60 s**: xem [data/heat](data/heat/README.md). Mỗi phiên lưu CSV tổng, CSV từng chu kỳ, sự kiện, tiêu chí và kết quả; dùng `bench/heat_cycles.py` để chạy và `bench/analyze_heat_cycles.py` để kiểm tra dữ liệu, xuất đồ thị sau khi hoàn tất.
+
+Trên Windows có thể mở [run_heat_test.cmd](run_heat_test.cmd). Script tự tắt sấy và dừng khi quá nhiệt, điện áp ngoài 23–25 V, mất liên lạc hoặc lỗi cảm biến; xem các ngưỡng và giới hạn bảo vệ trong [hướng dẫn test tự động](data/heat/README.md#điều-kiện-tự-dừng).
 
 Firmware thí nghiệm thay thế firmware robot và luôn tắt nguồn motor (PC13/PC14). Xong thí
 nghiệm phải nạp lại firmware robot.

@@ -1,0 +1,53 @@
+{
+  "requested_cycles": 3,
+  "setpoint_c": 40,
+  "hold_tolerance_c": 0.5,
+  "heat_mode": 3,
+  "firmware_boost": {
+    "gain_c": 45.27413147796662,
+    "tau_s": 14.946375846609028,
+    "margin_c": 0.3,
+    "settle_s": 5.0,
+    "pi_params": [
+      -2.0,
+      1.3010299956639813
+    ],
+    "ff": 0
+  },
+  "hold_start_min_c": 39.875,
+  "continuous_hold_s": 5,
+  "room_definition": "Powered idle BMI088 temperature; no independent air thermometer",
+  "stable_window_s": 60,
+  "stable_range_c": 0.25,
+  "baseline_band_c": 0.25,
+  "cooldown_acceptance": "stable_window_only",
+  "baseline_reference": "Previous completed idle window, recorded for every cycle",
+  "fan_duty": 0,
+  "baseline_timeout_s": 900,
+  "heat_timeout_s": 180,
+  "cooldown_timeout_s": 1800,
+  "abort_temperature_c": 42,
+  "abort_mcu_temperature_c": 75,
+  "current_measurement_available": false,
+  "supply_min_v": 23,
+  "supply_max_v": 25,
+  "boost_max_duty": 0.05,
+  "hold_max_duty": 0.015,
+  "poll_heat_s": 0.1,
+  "poll_idle_s": 0.2,
+  "model": {
+    "baseline_c": 31.95069319392543,
+    "rise_at_one_percent_steady_c": 9.054826295593324,
+    "tau_s": 14.946375846609028,
+    "effective_delay_s": 1.2685793873642273,
+    "rmse_c": 0.12099828454125151,
+    "source": "One 1% step only; extrapolation above 1% is not validated",
+    "predicted_time_to_40C_at_1_percent_s": 34.11762849056727,
+    "predicted_time_to_40C_at_2_percent_s": 10.054710055971215,
+    "predicted_time_to_40C_at_3_percent_s": 6.52115177358924,
+    "predicted_time_to_40C_at_5_percent_s": 4.19448120154185,
+    "predicted_hold_duty_percent": 0.8889520950823642
+  },
+  "firmware_elf_sha256": "f5d86b81304fa1c10cbf4dbc966460b06a2d06185d23111e36e151e9cf9adfc0",
+  "script_sha256": "78edfb75774a0c2fdf3619536e9a9e1c82482c50d8ea9f821f5db0a5508bbb1b"
+}

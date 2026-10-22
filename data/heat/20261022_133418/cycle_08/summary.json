@@ -1,0 +1,87 @@
+{
+  "cycle": 8,
+  "status": "completed",
+  "baseline_c": 34.349137931034484,
+  "preheat_idle_window": {
+    "span_s": 60.127,
+    "mean_c": 34.349137931034484,
+    "min_c": 34.25,
+    "max_c": 34.5,
+    "range_c": 0.25,
+    "start_tick_ms": 6896219,
+    "samples": 261
+  },
+  "heat_plan": {
+    "boost_s": 1.9926398169340829,
+    "boost_duty": 0.05,
+    "hold_duty": 0.0062407183578061555
+  },
+  "heat": {
+    "start_tick_ms": 6956444,
+    "hold_start_tick_ms": 6963787,
+    "reach_hold_s": 7.343,
+    "continuous_hold_s": 5.026,
+    "hold_min_c": 40.125,
+    "hold_max_c": 40.5,
+    "max_temp_c": 40.625,
+    "temperature_before_off_c": 40.125
+  },
+  "off_event": {
+    "tick_before_ms": 6968813,
+    "verified": {
+      "tick_ms": 6968906,
+      "temp_c": 40.125,
+      "have_temp": 1,
+      "temp_fail": 0,
+      "vbat_v": 24.06817054748535,
+      "mcu_c": 34.858299255371094,
+      "seq": 5469,
+      "mode": 0,
+      "faults": 0,
+      "duty_count": 0
+    },
+    "bracket_s": 0.093
+  },
+  "first_baseline_entry_s": 38.23,
+  "first_stable_window": {
+    "confirm_s": 105.971,
+    "span_s": 60.036,
+    "mean_c": 34.25673076923077,
+    "min_c": 34.125,
+    "max_c": 34.375,
+    "range_c": 0.25,
+    "start_tick_ms": 7014841,
+    "samples": 260
+  },
+  "cooldown": {
+    "confirm_s": 105.971,
+    "stable_start_s": 45.935,
+    "baseline_difference_c": -0.09240716180371322,
+    "span_s": 60.036,
+    "mean_c": 34.25673076923077,
+    "min_c": 34.125,
+    "max_c": 34.375,
+    "range_c": 0.25,
+    "start_tick_ms": 7014841,
+    "samples": 260
+  },
+  "last_sample": {
+    "host_unix_s": 1792652007.7716877,
+    "cycle": 8,
+    "phase": "cooldown",
+    "session_s": 1139.552,
+    "phase_s": 105.971,
+    "new_seq": 0,
+    "tick_ms": 7074877,
+    "temp_c": 34.375,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.07204818725586,
+    "mcu_c": 34.858299255371094,
+    "seq": 5552,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0,
+    "fan_count": 0
+  }
+}

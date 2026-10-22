@@ -1,0 +1,7 @@
+{"event": "heat_start", "cycle": 8, "tick_ms": 6956346, "baseline_c": 34.349137931034484, "boost_s": 1.9926398169340829, "boost_duty": 0.05, "hold_duty": 0.0062407183578061555}
+{"event": "boost_end", "cycle": 8, "tick_ms": 6958551, "elapsed_host_s": 2.1089999999967404}
+{"event": "hold_start", "cycle": 8, "tick_ms": 6959850, "temperature_c": 40.125}
+{"event": "hold_reset", "cycle": 8, "tick_ms": 6962447, "temperature_c": 40.625}
+{"event": "hold_start", "cycle": 8, "tick_ms": 6963787, "temperature_c": 40.5}
+{"event": "heater_off", "cycle": 8, "tick_ms": 6968813, "temperature_c": 40.125, "off_tick_ms": 6968906}
+{"event": "cycle_completed", "cycle": 8, "tick_ms": 7074877, "completed_cycles": 8, "cooldown_confirm_s": 105.971, "idle_mean_c": 34.25673076923077}

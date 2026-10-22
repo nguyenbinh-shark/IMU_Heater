@@ -1,0 +1,20 @@
+{
+  "first_below_threshold_s": {
+    "39": 4.24,
+    "38": 6.884,
+    "37": 10.594,
+    "36": 16.938,
+    "35": 27.525,
+    "34.5": 38.645,
+    "34": 60.353
+  },
+  "first_stable_confirmation_s": 123.382,
+  "first_stable_window_start_s": 63.005,
+  "near_baseline_stable_confirmation_s": 188.518,
+  "csv_samples": 723,
+  "cooldown_samples": 356,
+  "cooldown_mcu_min_c": 33.23886489868164,
+  "cooldown_mcu_max_c": 34.858299255371094,
+  "vbat_min_v": 24.064292907714844,
+  "vbat_max_v": 24.0903263092041
+}

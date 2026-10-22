@@ -1,0 +1,33 @@
+{
+  "status": "running",
+  "completed_cycles": 3,
+  "requested_cycles": 3,
+  "row": {
+    "host_unix_s": 1792656349.988147,
+    "cycle": 3,
+    "phase": "cooldown",
+    "session_s": 504.134,
+    "phase_s": 120.024,
+    "new_seq": 1,
+    "tick_ms": 553556,
+    "temp_c": 33.75,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.079248428344727,
+    "mcu_c": 34.048583984375,
+    "seq": 435,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0,
+    "fan_count": 0
+  },
+  "window": {
+    "span_s": 60.025,
+    "mean_c": 33.78550583657587,
+    "min_c": 33.625,
+    "max_c": 33.875,
+    "range_c": 0.25,
+    "start_tick_ms": 493531,
+    "samples": 257
+  }
+}

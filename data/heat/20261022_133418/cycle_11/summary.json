@@ -1,0 +1,87 @@
+{
+  "cycle": 11,
+  "status": "completed",
+  "baseline_c": 34.5,
+  "preheat_idle_window": {
+    "span_s": 60.027,
+    "mean_c": 34.5,
+    "min_c": 34.375,
+    "max_c": 34.625,
+    "range_c": 0.25,
+    "start_tick_ms": 7309413,
+    "samples": 259
+  },
+  "heat_plan": {
+    "boost_s": 1.9358408821541089,
+    "boost_duty": 0.05,
+    "hold_duty": 0.006074108790664116
+  },
+  "heat": {
+    "start_tick_ms": 7369537,
+    "hold_start_tick_ms": 7373029,
+    "reach_hold_s": 3.492,
+    "continuous_hold_s": 5.047,
+    "hold_min_c": 40.0,
+    "hold_max_c": 40.5,
+    "max_temp_c": 40.5,
+    "temperature_before_off_c": 40.5
+  },
+  "off_event": {
+    "tick_before_ms": 7378076,
+    "verified": {
+      "tick_ms": 7378169,
+      "temp_c": 40.375,
+      "have_temp": 1,
+      "temp_fail": 0,
+      "vbat_v": 24.073156356811523,
+      "mcu_c": 34.45344161987305,
+      "seq": 5791,
+      "mode": 0,
+      "faults": 0,
+      "duty_count": 0
+    },
+    "bracket_s": 0.093
+  },
+  "first_baseline_entry_s": 44.728,
+  "first_stable_window": {
+    "confirm_s": 103.425,
+    "span_s": 60.125,
+    "mean_c": 34.7198275862069,
+    "min_c": 34.625,
+    "max_c": 34.875,
+    "range_c": 0.25,
+    "start_tick_ms": 7421469,
+    "samples": 261
+  },
+  "cooldown": {
+    "confirm_s": 103.425,
+    "stable_start_s": 43.3,
+    "baseline_difference_c": 0.2198275862068968,
+    "span_s": 60.125,
+    "mean_c": 34.7198275862069,
+    "min_c": 34.625,
+    "max_c": 34.875,
+    "range_c": 0.25,
+    "start_tick_ms": 7421469,
+    "samples": 261
+  },
+  "last_sample": {
+    "host_unix_s": 1792652414.493387,
+    "cycle": 11,
+    "phase": "cooldown",
+    "session_s": 1546.269,
+    "phase_s": 103.425,
+    "new_seq": 1,
+    "tick_ms": 7481594,
+    "temp_c": 34.625,
+    "have_temp": 1,
+    "temp_fail": 0,
+    "vbat_v": 24.079248428344727,
+    "mcu_c": 34.45344161987305,
+    "seq": 5872,
+    "mode": 0,
+    "faults": 0,
+    "duty_count": 0,
+    "fan_count": 0
+  }
+}

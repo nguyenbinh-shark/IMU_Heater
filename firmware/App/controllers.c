@@ -206,6 +206,13 @@ void ctrl_reset(ctrl_t *c, float setpoint)
     c->rate_n = 0;
 }
 
+void ctrl_preload(ctrl_t *c, float u0)
+{
+    u0 = clampf(u0, 0.0f, 1.0f);
+    c->u = u0;
+    c->integ = u0;   /* PI: output u0 at zero error */
+}
+
 float ctrl_update(ctrl_t *c, float y, int new_sample)
 {
     switch (c->kind)

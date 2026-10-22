@@ -174,3 +174,9 @@ class Rig:
                 self.send("HB")
             except Exception:
                 pass
+            # Flushed here, not per row: bench/monitor.py sees rows within a heartbeat
+            # and the reader thread keeps its pace (a per-line flush slowed EXT mode).
+            with self._lock:
+                if self._files:
+                    for f in self._files["fh"].values():
+                        f.flush()

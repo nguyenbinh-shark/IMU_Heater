@@ -4,6 +4,7 @@
 
 #include "bmi088.h"
 #include "board.h"
+#include "boost.h"
 #include "controllers.h"
 #include "heater_map.h"
 #include "hw.h"
@@ -17,6 +18,8 @@ enum
     FAULT_IMU = 1,       /* chip IDs wrong at boot: heater locked off until reset */
     FAULT_OVERTEMP = 2,  /* latched, cleared by CLR below T_TRIP_CLEAR_C */
     FAULT_SPI = 4,       /* temperature reads keep failing */
+    FAULT_STALE = 8,     /* temperature frozen while heating hard: heater locked off until reset */
+    FAULT_MCU_OVERTEMP = 16, /* latched, cleared by CLR below T_MCU_CLEAR_C */
 };
 
 static struct
@@ -24,6 +27,7 @@ static struct
     rig_mode_t mode;
     uint32_t faults;
     ctrl_t ctrl;
+    boost_t boost;
     float params[CTRL_MAX_PARAMS];
     int n_params;
     int ff;
@@ -37,13 +41,16 @@ static struct
     int16_t temp_raw;
     uint8_t have_temp;
     uint32_t temp_update_ms;
+    uint32_t temp_change_ms;   /* last real change of the register (fallback samples excluded) */
     uint32_t temp_fail;
     float vbat, mcu_temp;
+    uint8_t mcu_hot;           /* consecutive MCU readings at or above T_MCU_TRIP_C */
     int32_t gsum[3];
     uint32_t gn;
     /* control bookkeeping */
     uint32_t seq;
     uint32_t cycles;
+    uint32_t heat_low_ms;      /* last time the heater was below half its power cap */
     uint32_t last_ms, next_poll, next_tlm, next_sense;
 } R;
 
@@ -98,6 +105,17 @@ static void reply(const char *kind, const char *a, const char *b)
 
 /* ---------- heater ------------------------------------------------------------ */
 
+static int boosting(void)
+{
+    return R.mode == MODE_CTRL && R.boost.phase != BOOST_OFF;
+}
+
+/* Controller output, or the fast-start override while it runs. */
+static float ctrl_output(void)
+{
+    return boosting() ? boost_u(&R.boost) : R.ctrl.u;
+}
+
 static void apply_heater(void)
 {
     float duty = 0.0f;
@@ -107,7 +125,7 @@ static void apply_heater(void)
         {
         case MODE_OPEN: duty = heater_clamp_duty(R.duty_open, R.vbat); break;
         case MODE_EXT:  duty = heater_duty_from_u(R.u_ext, R.vbat, R.ff); break;
-        case MODE_CTRL: duty = heater_duty_from_u(R.ctrl.u, R.vbat, R.ff); break;
+        case MODE_CTRL: duty = heater_duty_from_u(ctrl_output(), R.vbat, R.ff); break;
         default: break;
         }
     }
@@ -121,7 +139,7 @@ static void set_fault(uint32_t f, const char *name)
     R.faults |= f;
     R.mode = MODE_IDLE;
     hw_heater_force_off();
-    if (f == FAULT_OVERTEMP)
+    if (f == FAULT_OVERTEMP || f == FAULT_MCU_OVERTEMP)
     {
         R.fan = 1.0f;
         hw_fan_set(R.fan);
@@ -193,6 +211,17 @@ static int heater_mode_allowed(void)
     return R.faults == 0U;
 }
 
+/* Controller reset, plus the fast start when enabled: planned from the latest
+ * reading, or straight to the preloaded controller when no full-power phase
+ * is needed. */
+static void start_ctrl(void)
+{
+    ctrl_reset(&R.ctrl, R.sp);
+    if (R.boost.enabled && R.have_temp
+        && boost_start(&R.boost, R.sp, bmi088_temp_c(R.temp_raw), HAL_GetTick()) == BOOST_OFF)
+        ctrl_preload(&R.ctrl, R.boost.u_hold);
+}
+
 static void command(char *s)
 {
     char *t[8];
@@ -217,8 +246,9 @@ static void command(char *s)
         else if (!strcmp(t[1], "CTRL")) m = MODE_CTRL;
         else { reply("I,ERR", c, "bad mode"); return; }
         if (m != MODE_IDLE && !heater_mode_allowed()) { reply("I,ERR", c, "fault"); return; }
+        R.boost.phase = BOOST_OFF;
         if (m == MODE_CTRL)
-            ctrl_reset(&R.ctrl, R.sp);
+            start_ctrl();
         if (m == MODE_EXT)
             R.u_ext = 0.0f;
         if (m == MODE_OPEN)
@@ -257,6 +287,7 @@ static void command(char *s)
         memcpy(R.params, p, sizeof(float) * (uint32_t)np);
         R.n_params = np;
         ctrl_reset(&R.ctrl, R.sp);
+        R.boost.phase = BOOST_OFF;
         apply_heater();
         reply("I,OK", c, t[1]);
         return;
@@ -285,16 +316,38 @@ static void command(char *s)
     if (!strcmp(c, "RST"))
     {
         ctrl_reset(&R.ctrl, R.sp);
+        R.boost.phase = BOOST_OFF;
         apply_heater();
         reply("I,OK", c, NULL);
+        return;
+    }
+    if (!strcmp(c, "BOOST") && (n == 2 || n == 5))
+    {
+        float p[4] = {0};
+        for (int i = 0; i < n - 1; i++)
+            if (parse_float(t[1 + i], &p[i]) != 0) { reply("I,ERR", c, "number"); return; }
+        if (n == 2 && p[0] == 0.0f)
+            boost_disable(&R.boost);
+        else if (n == 2 || boost_configure(&R.boost, p[0], p[1], p[2], p[3]) != 0)
+        {
+            reply("I,ERR", c, "params");
+            return;
+        }
+        apply_heater();
+        reply("I,OK", c, t[1]);
         return;
     }
     if (!strcmp(c, "CLR"))
     {
         float tc = bmi088_temp_c(R.temp_raw);
-        if ((R.faults & FAULT_IMU) || tc >= T_TRIP_CLEAR_C) { reply("I,ERR", c, "not clearable"); return; }
+        if ((R.faults & (FAULT_IMU | FAULT_STALE)) || tc >= T_TRIP_CLEAR_C || R.mcu_temp >= T_MCU_CLEAR_C)
+        {
+            reply("I,ERR", c, "not clearable");
+            return;
+        }
         R.faults = 0U;
         R.temp_fail = 0U;
+        R.mcu_hot = 0U;
         reply("I,OK", c, NULL);
         return;
     }
@@ -312,7 +365,7 @@ static void command(char *s)
 static void control_sample(uint32_t now, int fallback)
 {
     R.seq++;
-    if (R.mode == MODE_CTRL && R.ctrl.kind != CTRL_VENDOR)
+    if (R.mode == MODE_CTRL && R.ctrl.kind != CTRL_VENDOR && !boosting())
     {
         uint32_t c0 = hw_cycles();
         ctrl_update(&R.ctrl, bmi088_temp_c(R.temp_raw), 1);
@@ -329,7 +382,7 @@ static void control_sample(uint32_t now, int fallback)
     add_u(&l, R.ctrl.kind);
     add_u(&l, (uint32_t)R.ff);
     add_f(&l, R.sp, 1000.0f);
-    add_f(&l, R.mode == MODE_EXT ? R.u_ext : R.ctrl.u, 1e6f);
+    add_f(&l, R.mode == MODE_EXT ? R.u_ext : ctrl_output(), 1e6f);
     add_u(&l, hw_heater_counts());
     add_f(&l, R.vbat, 1000.0f);
     add_u(&l, R.cycles);
@@ -357,6 +410,7 @@ static void poll_temperature(uint32_t now)
         R.temp_raw = raw;
         R.have_temp = 1U;
         R.temp_update_ms = now;
+        R.temp_change_ms = now;
         control_sample(now, 0);
     }
     else if (now - R.temp_update_ms >= BMI_TEMP_PERIOD_MS + BMI_TEMP_GRACE_MS)
@@ -364,6 +418,34 @@ static void poll_temperature(uint32_t now)
         R.temp_update_ms += BMI_TEMP_PERIOD_MS;
         control_sample(now, 1);
     }
+}
+
+/* A register that stops changing while SPI still answers would let a
+ * controller below its setpoint hold the heater at the cap, and the overtemp
+ * trip reads the same register. At half the power cap or more the die keeps
+ * moving (22/10 data: never unchanged over 1.3 s at >= 2.5 % duty), so no
+ * change for TEMP_STALE_MS at that power means the reading is not trusted. */
+static void check_stale_temperature(uint32_t now)
+{
+    float duty = (float)hw_heater_counts() / (float)HEATER_ARR;
+    if (duty < 0.5f * heater_duty_cap(R.vbat))
+        R.heat_low_ms = now;
+    else if (now - R.heat_low_ms >= TEMP_STALE_MS && now - R.temp_change_ms >= TEMP_STALE_MS)
+        set_fault(FAULT_STALE, "STALE_TEMP");
+}
+
+/* Backup trip on the MCU's own sensor. It sits away from the heater (+1 K
+ * while the IMU rose 8 K on 22/10), so it catches a board running hot as a
+ * whole, not a fast heater fault. Three readings in a row (300 ms) so one bad
+ * ADC sample cannot trip it; a failed read (-273) or NaN never counts. */
+static void check_mcu_temperature(void)
+{
+    if (!(R.mcu_temp >= T_MCU_TRIP_C))
+        R.mcu_hot = 0U;
+    else if (R.mcu_hot < 3U)
+        R.mcu_hot++;
+    if (R.mcu_hot >= 3U)
+        set_fault(FAULT_MCU_OVERTEMP, "MCU_OVERTEMP");
 }
 
 static void telemetry(uint32_t now)
@@ -395,8 +477,15 @@ static void tick_1ms(uint32_t now)
         R.gsum[0] += g[0]; R.gsum[1] += g[1]; R.gsum[2] += g[2];
         R.gn++;
     }
+    /* Fast start: phase changes land on the exact ms. */
+    if (boosting())
+    {
+        if (boost_update(&R.boost, now) == BOOST_OFF)
+            ctrl_preload(&R.ctrl, R.boost.u_hold);
+        apply_heater();
+    }
     /* Vendor loop runs on every IMU sample with the held temperature. */
-    if (R.mode == MODE_CTRL && R.ctrl.kind == CTRL_VENDOR && R.have_temp)
+    if (R.mode == MODE_CTRL && R.ctrl.kind == CTRL_VENDOR && R.have_temp && !boosting())
     {
         uint32_t c0 = hw_cycles();
         ctrl_update(&R.ctrl, bmi088_temp_c(R.temp_raw), 0);
@@ -414,12 +503,14 @@ static void tick_1ms(uint32_t now)
         float v = hw_read_vbat();
         R.vbat = v > 0.0f ? v * R.vcal : 0.0f;
         R.mcu_temp = hw_read_mcu_temp();
+        check_mcu_temperature();
         if (R.mode != MODE_IDLE && now - R.last_cmd_ms > LINK_TIMEOUT_MS)
         {
             R.mode = MODE_IDLE;
             reply("E", "LINK_TIMEOUT", NULL);
         }
         apply_heater();
+        check_stale_temperature(now);
     }
     if ((int32_t)(now - R.next_tlm) >= 0)
     {
@@ -454,6 +545,7 @@ void rig_init(void)
 
     uint32_t now = HAL_GetTick();
     R.last_ms = now;
+    R.temp_change_ms = R.heat_low_ms = now;
     R.next_poll = R.next_tlm = R.next_sense = now + 1U;
     hw_iwdg_start();
 }

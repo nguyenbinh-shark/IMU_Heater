@@ -3,7 +3,7 @@
 #ifndef BOARD_H
 #define BOARD_H
 
-#define FW_VERSION "imu-heater-rig 0.1.0"
+#define FW_VERSION "imu-heater-rig 0.2.0"
 
 /* USART1 on the 3-pin GH header "USART1" (T R G): PA9 TX, PA10 RX, AF7. */
 #define LINK_BAUD            460800U
@@ -38,7 +38,10 @@
 /* Safety. */
 #define T_TRIP_C             60.0f   /* heater off + fan on, latched */
 #define T_TRIP_CLEAR_C       50.0f   /* CLR accepted only below this */
+#define T_MCU_TRIP_C         75.0f   /* MCU internal sensor, backup: heater off + fan on, latched */
+#define T_MCU_CLEAR_C        65.0f   /* CLR also needs the MCU below this */
 #define LINK_TIMEOUT_MS      5000U   /* heater-active modes need a command at least this often */
+#define TEMP_STALE_MS        30000U  /* heater >= half its power cap this long with no temperature change: latched */
 
 /* Scheduling (ms). */
 #define TEMP_POLL_MS         20U

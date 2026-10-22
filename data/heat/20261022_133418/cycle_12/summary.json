@@ -1,0 +1,47 @@
+{
+  "cycle": 12,
+  "status": "error",
+  "baseline_c": 34.7198275862069,
+  "preheat_idle_window": {
+    "span_s": 60.125,
+    "mean_c": 34.7198275862069,
+    "min_c": 34.625,
+    "max_c": 34.875,
+    "range_c": 0.25,
+    "start_tick_ms": 7421469,
+    "samples": 261
+  },
+  "heat_plan": {
+    "boost_s": 1.8534612233130798,
+    "boost_duty": 0.05,
+    "hold_duty": 0.005831334849971427
+  },
+  "heat": {
+    "start_tick_ms": 7481686,
+    "hold_start_tick_ms": 7485310,
+    "reach_hold_s": 3.624,
+    "continuous_hold_s": 5.08,
+    "hold_min_c": 40.0,
+    "hold_max_c": 40.375,
+    "max_temp_c": 40.375,
+    "temperature_before_off_c": 40.375
+  },
+  "off_event": {
+    "tick_before_ms": 7490390,
+    "verified": {
+      "tick_ms": 7490478,
+      "temp_c": 40.375,
+      "have_temp": 1,
+      "temp_fail": 0,
+      "vbat_v": 24.075925827026367,
+      "mcu_c": 35.26315689086914,
+      "seq": 5879,
+      "mode": 0,
+      "faults": 0,
+      "duty_count": 0
+    },
+    "bracket_s": 0.088
+  },
+  "first_baseline_entry_s": 34.28,
+  "error": "PermissionError: [WinError 5] Access is denied: 'P:\\\\Prj_STM32\\\\IMU_Heater\\\\data\\\\heat\\\\20261022_133418\\\\progress.json.tmp' -> 'P:\\\\Prj_STM32\\\\IMU_Heater\\\\data\\\\heat\\\\20261022_133418\\\\progress.json'"
+}

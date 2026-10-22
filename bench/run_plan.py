@@ -24,6 +24,37 @@ from protocol import CTRL_IDS, MODES  # noqa: E402
 from rig import Rig, SerialTransport  # noqa: E402
 
 TUNED = os.path.join(ROOT, "sim", "results", "tuned_params.json")
+STEP_FIT = os.path.join(ROOT, "data", "stlink_20261022_115648", "first_order_fit.json")
+IDLE_GUESS_C = 35.0        # powered idle BMI088 on 22/10: 31.9-34.7 degC
+OPEN_LOOP_LIMIT_C = 55.0   # firmware trips at 60 degC; the 1 % fit has no slow board mode
+
+
+# ---- preflight (real board only) ------------------------------------------------
+
+def check_open_loop(plan):
+    """Refuse OPEN runs whose duty would settle near the 60 degC trip by the 1 % step fit."""
+    with open(STEP_FIT, encoding="utf-8") as f:
+        k = json.load(f)["rise_at_one_percent_steady_c"] / 0.01
+    bad = []
+    for run in plan["runs"]:
+        duties = [float(c.split()[1]) for _, c in run.get("events", []) if c.split()[0] == "DUTY"]
+        if run.get("mode") == "OPEN" and duties and IDLE_GUESS_C + k * max(duties) > OPEN_LOOP_LIMIT_C:
+            bad.append(f"{run['id']}: DUTY {max(duties)} -> ~{IDLE_GUESS_C + k * max(duties):.0f} degC")
+    if bad:
+        raise SystemExit(f"Open-loop duty would settle above {OPEN_LOOP_LIMIT_C:.0f} degC "
+                         f"({k / 100:.1f} K per 1 % measured on 22/10):\n  " + "\n  ".join(bad))
+
+
+def check_tuning(plan, allow_assumed):
+    """Refuse 'tuned' runs while tuned_params.json still comes from the assumed plant."""
+    if allow_assumed or not any("tuned" in run for run in plan["runs"]):
+        return
+    with open(TUNED, encoding="utf-8") as f:
+        source = json.load(f).get("meta", {}).get("plant_source", "assumed defaults")
+    if source == "assumed defaults":
+        raise SystemExit("sim/results/tuned_params.json was tuned on the ASSUMED plant, which is far "
+                         "from the board (docs/03). Run E1/E2, identify.py and tune.py --plant first, "
+                         "or pass --allow-assumed-tuning for a deliberate pilot.")
 
 
 # ---- plan helpers ------------------------------------------------------------
@@ -134,7 +165,10 @@ def execute(rig, run, run_dir, plan, ref):
             ext.reset(run.get("sp", 40.0))
             rig.on_sample = lambda c: rig.send(f"U {ext.update(c['temp_c'], True):.6f}")
         rig.cmd(f"MODE {mode}")
-        t0 = rig.now_s()   # after the ack: the mode is active from here
+        # The ack overtakes the next G line, so rig.state still shows the old mode;
+        # without this wait the IDLE check below ends the run at once.
+        rig.wait_for(lambda s: s.get("mode") == MODES[mode], timeout_s=2.0)
+        t0 = rig.now_s()   # the mode is active from here
         meta["device_t0_s"] = t0
         events = sorted(run.get("events", []), key=lambda e: e[0])
         status = "ok"
@@ -178,12 +212,17 @@ def main():
     ap.add_argument("--seed", type=int, default=0, help="run-order shuffle seed")
     ap.add_argument("--repeats", type=int, help="override the plan's repeats (pilot runs)")
     ap.add_argument("--vcal", type=float, help="VCC_IN scale: multimeter volts / board volts (E0)")
+    ap.add_argument("--allow-assumed-tuning", action="store_true",
+                    help="run 'tuned' controllers although tune.py used the assumed plant")
     args = ap.parse_args()
 
     with open(args.plan, encoding="utf-8") as f:
         plan = json.load(f)
     if args.repeats:
         plan["repeats"] = args.repeats
+    if not args.fake:
+        check_open_loop(plan)
+        check_tuning(plan, args.allow_assumed_tuning)
     if args.fake:
         from fake_rig import FakeRig
         transport = FakeRig(v_in=plan.get("expect_vbat", 24.0), speed=args.speed)

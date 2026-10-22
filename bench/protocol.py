@@ -7,7 +7,7 @@ C_FIELDS = ["t_ms", "seq", "traw", "trig", "mode", "ctrl", "ff", "sp_mK",
 
 MODES = {"IDLE": 0, "OPEN": 1, "EXT": 2, "CTRL": 3}
 CTRL_IDS = {"Vendor": 0, "PI": 1, "Fuzzy": 2, "HAC": 3}
-FAULTS = {1: "IMU", 2: "OVERTEMP", 4: "SPI"}
+FAULTS = {1: "IMU", 2: "OVERTEMP", 4: "SPI", 8: "STALE_TEMP", 16: "MCU_OVERTEMP"}
 
 HEATER_ARR = 10000
 GYRO_SCALE = 1e-4      # G line gyro unit: 1e-4 deg/s

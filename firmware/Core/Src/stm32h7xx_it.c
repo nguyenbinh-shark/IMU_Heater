@@ -2,7 +2,7 @@
 
 #include "link.h"
 
-void NMI_Handler(void) { for (;;) {} }
+void NMI_Handler(void) { Error_Handler(); }   /* heater gate low first, then IWDG reset */
 void HardFault_Handler(void) { Error_Handler(); }
 void MemManage_Handler(void) { Error_Handler(); }
 void BusFault_Handler(void) { Error_Handler(); }

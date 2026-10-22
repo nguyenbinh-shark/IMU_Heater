@@ -1,0 +1,4 @@
+{"event": "heat_start", "cycle": 1, "tick_ms": 5537511, "baseline_c": 33.844106463878326, "boost_s": 2.184368268275082, "boost_duty": 0.05, "hold_duty": 0.006798466734936194}
+{"event": "boost_end", "cycle": 1, "tick_ms": 5539800, "elapsed_host_s": 2.202999999979511}
+{"event": "hold_start", "cycle": 1, "tick_ms": 5542260, "temperature_c": 40.25}
+{"event": "heater_off", "cycle": 1, "tick_ms": 5547352, "temperature_c": 40.25, "off_tick_ms": 5547443}

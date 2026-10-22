@@ -1,0 +1,57 @@
+{
+  "cycle": 1,
+  "status": "interrupted",
+  "baseline_c": 33.844106463878326,
+  "preheat_idle_window": {
+    "span_s": 60.159,
+    "mean_c": 33.844106463878326,
+    "min_c": 33.75,
+    "max_c": 34.0,
+    "range_c": 0.25,
+    "start_tick_ms": 5477352,
+    "samples": 263
+  },
+  "heat_plan": {
+    "boost_s": 2.184368268275082,
+    "boost_duty": 0.05,
+    "hold_duty": 0.006798466734936194
+  },
+  "heat": {
+    "start_tick_ms": 5537599,
+    "hold_start_tick_ms": 5542260,
+    "reach_hold_s": 4.661,
+    "continuous_hold_s": 5.092,
+    "hold_min_c": 40.25,
+    "hold_max_c": 40.375,
+    "max_temp_c": 40.375,
+    "temperature_before_off_c": 40.25
+  },
+  "off_event": {
+    "tick_before_ms": 5547352,
+    "verified": {
+      "tick_ms": 5547443,
+      "temp_c": 40.25,
+      "have_temp": 1,
+      "temp_fail": 0,
+      "vbat_v": 24.0842342376709,
+      "mcu_c": 34.048583984375,
+      "seq": 4354,
+      "mode": 0,
+      "faults": 0,
+      "duty_count": 0
+    },
+    "bracket_s": 0.091
+  },
+  "first_baseline_entry_s": 70.221,
+  "first_stable_window": {
+    "confirm_s": 118.914,
+    "span_s": 60.18,
+    "mean_c": 34.038167938931295,
+    "min_c": 33.875,
+    "max_c": 34.125,
+    "range_c": 0.25,
+    "start_tick_ms": 5606177,
+    "samples": 262
+  },
+  "error": "InterruptedError: STOP file requested shutdown"
+}

@@ -1,6 +1,6 @@
 {
   "name": "E2_fan",
-  "description": "Dac tinh quat: say co dinh 3.5 %, quat 0.3 / 0.6 / 1.0, moi muc 600 s, nghi 600 s.",
+  "description": "Dac tinh quat: say co dinh 1.5 % (~+14 K theo lan do 22/10), quat 0.3 / 0.6 / 1.0, moi muc 600 s, nghi 600 s.",
   "operator_check": "Nguon ban 24 V. Quat dat co dinh o vi tri danh dau.",
   "expect_vbat": 24.0,
   "precondition": {
@@ -19,7 +19,7 @@
       "events": [
         [
           60,
-          "DUTY 0.035"
+          "DUTY 0.015"
         ],
         [
           1860,

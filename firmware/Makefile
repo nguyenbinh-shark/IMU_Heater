@@ -23,6 +23,7 @@ App/rig.c \
 App/hw.c \
 App/link.c \
 App/bmi088.c \
+App/boost.c \
 App/controllers.c \
 $(HAL)/stm32h7xx_hal.c \
 $(HAL)/stm32h7xx_hal_cortex.c \
