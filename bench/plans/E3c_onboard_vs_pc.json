@@ -1,5 +1,7 @@
 {
   "name": "E3c_onboard_vs_pc",
+  "superseded_by": "E3c_HACdu_onboard_vs_pc.json",
+  "superseded_note": "Ho bo dieu khien cu (Vendor/Fuzzy/HAC, tham so sim/results/tuned_params.json); bai dung 4 ho moi, khong boost (23/10).",
   "description": "Cung HAC+FF chay tren MCU (CTRL) va tren PC (EXT): kiem tra ban C tren phan cung.",
   "operator_check": "Nguon ban 24.0 V.",
   "expect_vbat": 24.0,

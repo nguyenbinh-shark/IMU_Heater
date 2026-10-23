@@ -1,21 +1,15 @@
-\begin{table}[tb]
-\centering\small
-\caption{Preliminary tuned controller parameters from the saved seven-parameter snapshot. PI uses $K_p$ and $T_i$; rule controllers use $K_e$, $K_d$, $K_u$, input/output shape parameters, and input/output asymmetry. All optimized configurations receive the same evaluation budget.}
-\label{tab:tuned}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-Controller & $K_p$ & $T_i$ & & & & & \\
-PI & \TunedPIKp & \TunedPITi &  &  &  &  &  \\
-PI+FF & \TunedPIFFKp & \TunedPIFFTi &  &  &  &  &  \\
-\midrule
-Controller & $K_e$ & $K_d$ & $K_u$ & $\gamma_{in}$ & $\gamma_{out}$ & $\theta_{in}$ & $\theta_{out}$ \\
-Fuzzy & \TunedFuzzyKe & \TunedFuzzyKd & \TunedFuzzyKu & \TunedFuzzyShapeIn & \TunedFuzzyShapeOut & \TunedFuzzyThetaIn & \TunedFuzzyThetaOut \\
-Fuzzy+FF & \TunedFuzzyFFKe & \TunedFuzzyFFKd & \TunedFuzzyFFKu & \TunedFuzzyFFShapeIn & \TunedFuzzyFFShapeOut & \TunedFuzzyFFThetaIn & \TunedFuzzyFFThetaOut \\
-\midrule
-Controller & $K_e$ & $K_d$ & $K_u$ & $\alpha_{in}$ & $\alpha_{out}$ & $\theta_{in}$ & $\theta_{out}$ \\
-HAC & \TunedHACKe & \TunedHACKd & \TunedHACKu & \TunedHACShapeIn & \TunedHACShapeOut & \TunedHACThetaIn & \TunedHACThetaOut \\
-HAC+FF & \TunedHACFFKe & \TunedHACFFKd & \TunedHACFFKu & \TunedHACFFShapeIn & \TunedHACFFShapeOut & \TunedHACFFThetaIn & \TunedHACFFThetaOut \\
-\bottomrule
-\end{tabular}
-\par\smallskip\footnotesize $K_p$ and $K_e$: K$^{-1}$; $T_i$: s; $K_d$: s/K; all other parameters dimensionless. FF denotes voltage compensation during feedback. Rounded values are for reporting; implementation uses full precision from the saved JSON.
+\begin{table}[htbp]\centering\small
+\caption{Frozen tuning parameters. PI lists $(K_p,T_i)$; HAC-$u$ lists $(\theta_e,\alpha_e,\theta_d,\alpha_d,\theta_u,\alpha_u)$. Incremental HAC and FC list $(a,\rho_n,\rho_p)$ on successive lines for $e$, $\dot e$, and $\Delta u$.}
+\label{tab:tuned}\begin{tabular}{@{}lcl r@{}}\toprule
+Controller & Dimension & Parameter values & Training cost (K)\\\midrule
+PI & 2 & \shortstack[l]{0.08317, 16.42} & 0.3126 \\
+PI+FF & 2 & \shortstack[l]{0.09268, 15.58} & 0.2397 \\
+HAC-$u$ & 6 & \shortstack[l]{0.5303, 0.08987, 0.658\\0.6702, 0.5184, 0.8468} & 0.4916 \\
+HAC-$u$+FF & 6 & \shortstack[l]{0.5195, 0.05088, 0.8563\\0.6881, 0.5579, 0.6519} & 0.53 \\
+HAC-$\Delta u$ & 9 & \shortstack[l]{0.7443, 0.2709, 0.772\\0.1719, 0.2243, 0.3623\\0.03318, 0.09147, 0.9339} & 0.2176 \\
+HAC-$\Delta u$+FF & 9 & \shortstack[l]{0.4075, 0.4242, 0.7102\\0.3837, 0.6627, 0.8168\\0.0881, 0.2102, 0.9544} & 0.1723 \\
+FC-$\Delta u$ & 9 & \shortstack[l]{0.6907, 0.3265, 0.334\\0.2108, 0.4419, 0.1251\\0.03051, 0.5218, 0.911} & 0.3284 \\
+FC-$\Delta u$+FF & 9 & \shortstack[l]{0.9407, 0.7414, 0.1398\\0.2806, 0.2496, 0.2929\\0.02018, 0.5491, 0.8631} & 0.2138 \\
+\bottomrule\end{tabular}
+\par\smallskip\footnotesize Rounded values are for reporting. The archived JSON retains full precision; each configuration received \NumTuneEvals{} cost evaluations.
 \end{table}

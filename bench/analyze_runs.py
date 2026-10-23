@@ -9,6 +9,7 @@ after the gate (as the robot firmware's INS_CALIBRATION_MS), then integrated.
 """
 import argparse
 import os
+import re
 import sys
 
 import numpy as np
@@ -69,13 +70,52 @@ def run_metrics(run, r_heater=None):
         us = ctrl_rows["cycles"].to_numpy() / CPU_HZ * 1e6
         m["ctrl_us_median"] = float(np.median(us))
         m["ctrl_us_max"] = float(us.max())
+        m["ctrl_n"] = int(len(us))
     else:
         m["ctrl_us_median"] = m["ctrl_us_max"] = np.nan
+        m["ctrl_n"] = 0
     m["vbat_mean"] = float(g["vbat"].mean())
+    # One C line per 1.28 s sensor update: a longer gap means lines lost on the link.
+    m["c_max_gap_s"] = float(np.diff(t).max()) if len(t) > 1 else np.nan
     return m
 
 
 TEST_COLS = ["ready_s", "ss_rms_K", "off_sp_frac", "u_tv_per_min", "dist_max_K"]
+PAIRED_COLS = ["ss_rms_K", "u_tv_per_min", "ready_s", "settle_s", "overshoot_K", "ss_mean_K",
+               "off_sp_frac", "energy_Wh"]
+
+
+def block_of(run_dir_name):
+    """Repeat index from run_plan's NN_<id>_r<rep>[_a<attempt>] folder name."""
+    m = re.search(r"_r(\d+)(?:_a\d+)?$", run_dir_name)
+    return int(m.group(1)) if m else None
+
+
+def paired(ok, ref, cols=PAIRED_COLS, level=0.95):
+    """Within-block differences (configuration minus ref): mean, t interval and the
+    individual differences. Only blocks where both runs are ok enter a pair."""
+    from scipy.stats import t as student
+    if ref not in set(ok["id"]):
+        return ""
+    ok = ok.assign(block=[block_of(d) for d in ok["dir"]])
+    base = ok[ok["id"] == ref].set_index("block")
+    lines = [f"Paired within-block differences, configuration minus {ref}: mean [{level:.0%} t interval] "
+             "(number of pairs); individual differences in block order below the table.", "",
+             "| config | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
+    detail = []
+    for cfg, grp in ok[ok["id"] != ref].groupby("id"):
+        grp = grp.set_index("block")
+        cells = []
+        for k in cols:
+            d = (grp[k] - base[k].reindex(grp.index)).dropna().sort_index()
+            if len(d) < 2:
+                cells.append(f"— ({len(d)})")
+                continue
+            half = student.ppf(0.5 + level / 2, len(d) - 1) * d.std(ddof=1) / np.sqrt(len(d))
+            cells.append(f"{d.mean():.3g} [{d.mean() - half:.3g}, {d.mean() + half:.3g}] ({len(d)})")
+            detail.append(f"- {cfg} {k}: " + ", ".join(f"r{b} {v:.3g}" for b, v in d.items()))
+        lines.append(f"| {cfg} | " + " | ".join(cells) + " |")
+    return "\n".join(lines + [""] + detail)
 
 
 def compare(ok, ref):
@@ -110,6 +150,7 @@ def main():
     ap.add_argument("--r-heater", type=float, help="measured heater resistance, ohm")
     ap.add_argument("--out", help="output folder (default: first session)")
     ap.add_argument("--ref", default="PI+FF", help="configuration the others are tested against")
+    ap.add_argument("--paired", help="also report within-block differences against this configuration")
     args = ap.parse_args()
 
     rows = [run_metrics(load_run(d), args.r_heater) for d in run_dirs(args.paths)]
@@ -122,7 +163,7 @@ def main():
 
     cols = ["settle_s", "overshoot_K", "ss_mean_K", "ss_rms_K", "dist_max_K", "dist_rms_K",
             "energy_Wh", "ready_s", "yaw_drift_deg", "off_sp_frac", "u_tv_per_min",
-            "ctrl_us_median", "ctrl_us_max"]
+            "ctrl_us_median", "ctrl_us_max", "ctrl_n"]
     ok = df[df["status"] == "ok"]
     agg = ok.groupby("id")[cols].agg(["mean", "std", "count"])
     agg.to_csv(os.path.join(out, "config_summary.csv"))
@@ -141,6 +182,11 @@ def main():
         with open(os.path.join(out, "config_tests.md"), "w", encoding="utf-8") as f:
             f.write(tests + "\n")
         print("\n" + tests)
+    if args.paired:
+        text = paired(ok, args.paired)
+        with open(os.path.join(out, "config_paired.md"), "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+        print("\n" + text)
     bad = df[df["status"] != "ok"]
     if len(bad):
         print(f"\n{len(bad)} run(s) not ok and excluded:", bad[["dir", "status"]].to_string(index=False))

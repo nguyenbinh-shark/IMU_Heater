@@ -1,0 +1,45 @@
+\subsection{Frozen Four-Family Simulation}
+\label{sec:simulationresults}
+The comparison uses the completed \texttt{pure\_pi4h\_fc} output set with the fitted sensing delay, no fast startup, and the half-register-step overshoot deadband. All eight selected configurations received \NumTuneEvals{} cost evaluations. PI has two parameters, basic HAC-$u$ has six, and the new HAC-$\Delta u$ and FC-$\Delta u$ each have nine. Some configurations were inherited from the preceding compatible tuning run; the new FC configurations were optimized separately with the same recorded settings. To check that the merged file is coherent, all \NumNominalCases{} selected nominal trajectories and all eight training costs were replayed against the frozen parameters and plant; every saved metric and cost matched. Monte Carlo summaries below are recomputed directly from the saved run-level CSV, rather than copied from its rounded summary.
+
+\input{generated/tab_tuned}
+
+\subsubsection{Nominal Transients and the Direct-Command Baseline}
+\input{generated/tab_nominal}
+Without FF, PI reaches the readiness gate in \SimNomPIReady~s, compared with \SimNomHACDUReady~s for new HAC and \SimNomFCDUReady~s for new FC. HAC-$\Delta u$ has lower steady-state RMS and command activity than PI, but takes longer to settle and become ready. The direct-command HAC has RMS \SimNomHACURms~K and readiness \SimNomHACUReady~s. Its early readiness followed by a later final settling time is possible because the gate checks a finite window of measured temperatures, whereas settling uses the remaining true-temperature trajectory. Passing the gate is not a guarantee that all later temperatures remain settled.
+
+With FF, new HAC attains nominal settling and readiness times of \SimNomHACDUFFSettle{} and \SimNomHACDUFFReady~s, compared with \SimNomPIFFSettle{} and \SimNomPIFFReady~s for PI. Its command activity is \SimNomHACDUFFUtv, versus \SimNomPIFFUtv{} for PI and \SimNomFCDUFFUtv{} for FC. These favorable nominal HAC results must be read alongside the perturbed-plant failure rates below.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{fig_responses.pdf}
+ \caption{Selected non-FF nominal-plant trajectories: training cold start, unseen colder start, and airflow disturbance. Upper row: true simulated die temperature; lower row: normalized command. The airflow panel zooms the temperature axis around the setpoint; shaded time marks the assumed conductance change. All four controllers act from the first reading without a shared startup pulse.}
+ \label{fig:responses}
+\end{figure}
+
+The direct-command HAC exhibits larger offsets in the colder and disturbed scenarios. This is consistent with the equilibrium argument for retaining a command state: a fixed absolute-command surface must produce the changed holding power from its error inputs. The present baseline also has fewer terms and different domains, so the curves compare the specified designs and do not isolate the accumulator as the sole cause.
+
+\subsubsection{Monte Carlo Performance and Generalization}
+\input{generated/tab_mc_pooled}
+The pooled table contains \NumMcCases{} plant--scenario cases per configuration. Without FF, PI, new HAC, and new FC all settle and pass the gate in every saved case. Their mean RMS errors are respectively \SimPooledPIRms, \SimPooledHACDURms, and \SimPooledFCDURms~K, with mean command activities \SimPooledPIUtv, \SimPooledHACDUUtv, and \SimPooledFCDUUtv. New HAC therefore has the lowest pooled mean RMS and command activity among these three non-FF configurations, while its median readiness of \SimPooledHACDUReadyTime~s is slower than PI's \SimPooledPIReadyTime~s and FC's \SimPooledFCDUReadyTime~s. Since neither readiness nor activity was optimized directly, this is a measured numerical tradeoff, not a demonstrated optimal frontier.
+
+Basic HAC-$u$ settles in \SimPooledHACUSettled{} and becomes ready in \SimPooledHACUReady{} of the pooled non-FF cases. Its mean RMS is \SimPooledHACURms~K. The incremental HAC handles a wider portion of this tested distribution, consistent with its ability to retain and adjust holding power; no general robustness margin follows from these finite cases.
+
+The FF variant requires a different conclusion. HAC-$\Delta u$+FF settles in \SimPooledHACDUFFSettled{} and becomes ready in \SimPooledHACDUFFReady{} of all pooled cases. Its mean RMS rises to \SimPooledHACDUFFRms~K and mean activity to \SimPooledHACDUFFUtv, exceeding PI+FF and FC-$\Delta u$+FF on these pooled measures. A conditional readiness median of \SimPooledHACDUFFReadyTime~s omits the failed cases from the time calculation; the table keeps those failures in the success-rate denominator. Nominal FF results alone would conceal this sensitivity.
+
+\input{generated/tab_mc_train}
+\input{generated/tab_mc_test}
+Tables~\ref{tab:mctrain} and~\ref{tab:mctest} separate the \NumMcTrainCases{} perturbed training-scenario cases from the \NumMcTestCases{} unseen-scenario cases per configuration. Non-FF HAC retains full readiness on the test scenarios, with mean RMS \SimTestHACDURms~K and mean activity \SimTestHACDUUtv. The FF HAC test readiness is \SimTestHACDUFFReady{}, with mean RMS \SimTestHACDUFFRms~K. Thus the holdout assessment does not support presenting FF as a uniform improvement. The same perturbed plants appear across scenarios, so these case counts are not independent samples for statistical inference.
+
+For post-disturbance error, the pooled 95th percentile is \SimPooledPIDistPninetyfive~K for PI, \SimPooledHACDUDistPninetyfive~K for non-FF HAC, and \SimPooledFCDUDistPninetyfive~K for non-FF FC. Lower steady-window RMS and activity therefore do not imply the smallest disturbed-run peak error. The disturbance percentile uses only scenarios with a defined disturbance, while the steady-state summaries retain every case.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{fig_responses_ff.pdf}
+ \caption{Corresponding nominal-plant trajectories with voltage feedforward, using independently optimized FF parameters. These traces illustrate the saved nominal cases; they do not replace the Monte Carlo failure rates or the unseen-scenario summaries.}
+ \label{fig:responsesff}
+\end{figure}
+
+These RMS values use the true simulated die temperature and can fall below one register step. They are not measured hardware accuracies. Likewise, command activity measures normalized-command movement, not PWM carrier switching frequency or demonstrated energy savings. Voltage FF addresses voltage-dependent heater power; it does not estimate convective load, and its parameterization is independently retuned. Neither the FF/non-FF comparison nor the basic/new HAC comparison is a single-factor ablation.
+
+No heading ranking is reported. The saved global summary has no common available heading-proxy case across all its controller variants; restricting the manuscript to four families does not create a measured gyroscope outcome. The temperature-only proxy remains an experimental planning tool, and a separately defined matched subset would be needed even for a restricted numerical proxy comparison.

@@ -13,7 +13,7 @@ số nguyên đã nhân hệ số, để firmware không phải in số thực.
 | `MODE IDLE\|OPEN\|EXT\|CTRL` | Chế độ: tắt / duty cố định / u từ PC / bộ điều khiển trên MCU | `I,OK,MODE,<m>` |
 | `DUTY <f>` | Duty cho chế độ OPEN (0.03 = 3 %), bị chặn theo giới hạn công suất | `I,OK,DUTY` |
 | `U <u>` | u ∈ [0, 1] cho chế độ EXT, gửi sau mỗi dòng `C` | không (để giảm tải) |
-| `CTRL <id> [p0 … p6]` | Chọn bộ điều khiển: 0 Vendor, 1 PI, 2 Fuzzy, 3 HAC. Tham số giống `sim/results/tuned_params.json` | `I,OK,CTRL,<id>` |
+| `CTRL <id> [p0 … p8]` | Chọn bộ điều khiển: 0 Vendor, 1 PI, 2 Fuzzy, 3 HAC, 4 Fuzzy thuần, 5 HAC thuần (từ 0.2.2), 6 Fuzzy thuần gia số, 7 HAC thuần gia số (từ 0.2.3), 8 và 9: như 6 và 7 nhưng 15 nhãn (từ 0.2.4), 10 HAC-Δu bốn gia tử, 11 FC-Δu cùng 11 nhãn (9 tham số). Id hai chữ số và đủ 9 tham số chỉ đọc đúng từ **0.2.7**: bản trước đọc `CTRL 10` thành PI và cắt dòng lệnh sau 8 từ. Tham số giống file tham số của plan (`tuned_file`) | `I,OK,CTRL,<id>` |
 | `FF 0\|1` | Bù áp pin | `I,OK,FF,<v>` |
 | `SP <°C>` | Điểm đặt, 20–55 °C | `I,OK,SP,<v>` |
 | `FAN <f>` | Quạt 0–1 | `I,OK,FAN,<v>` |
@@ -30,6 +30,17 @@ Tham số bộ điều khiển:
 - HAC: `[log10 Ke, log10 Kd, log10 Ku, α_in, α_out, θ_in, θ_out]`
 - Fuzzy và HAC nhận cả dạng 5 tham số cũ (θ_in = θ_out = 0,5, đối xứng). θ bất đối xứng có từ
   firmware 0.2.1.
+- Fuzzy thuần: `[θ_e, γ_e, θ_d, γ_d, θ_u, γ_u]`; HAC thuần: `[θ_e, α_e, θ_d, α_d, θ_u, α_u]`.
+  Dạng vị trí, không có hệ số khuếch đại: e ∈ [−15, 15] K và de/dt ∈ [−3, 3] K/s đổi tuyến tính
+  sang [0, 1], đầu ra trên [0, 1] chính là u. Không có tích phân. Từ firmware 0.2.2.
+- Fuzzy thuần gia số: `[γ_e, γ_d, γ_u]`; HAC thuần gia số: `[α_e, α_d, α_u]`. u += Δu, miền
+  cố định e ∈ [−5, 15] K, de/dt ∈ [−3, 1] K/s, Δu ∈ [−1, 1] mỗi lần cập nhật; θ suy từ miền
+  (0,25; 0,75; 0,5) để sai số 0 nằm đúng nhãn W. Từ firmware 0.2.3. Bản 15 nhãn (CTRL 8, 9, từ
+  0.2.4) cùng tham số: HAC thêm một tầng gia tử (VVc, LVc, VLc, LLc), FC 15 hàm liên thuộc.
+- HAC-Δu bốn gia tử (CTRL 10) và FC-Δu (CTRL 11): `[a, ρ_n, ρ_p]` lần lượt cho e, de/dt và Δu
+  (9 tham số), cùng miền với bản thuần gia số. 11 nhãn mỗi biến (gia tử L, P | M, V, một tầng); FC
+  dùng đúng 11 tâm nhãn đó, chỉ khác cách suy luận (min/max/trọng tâm so với nội suy trên mặt
+  ngữ nghĩa). Đây là hai họ chính của bài, cùng PI và HAC thuần (CTRL 5).
 
 ### Khởi động nhanh (`BOOST`)
 

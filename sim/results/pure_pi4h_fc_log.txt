@@ -1,0 +1,6 @@
+FuzzypurePI4H cost=0.3284 evals=3050 t=276.1s x=[0.691, 0.327, 0.334, 0.211, 0.442, 0.125, 0.031, 0.522, 0.911]
+FuzzypurePI4H+FF cost=0.2138 evals=3050 t=260.0s x=[0.941, 0.741, 0.14, 0.281, 0.25, 0.293, 0.02, 0.549, 0.863]
+wrote results/pure_pi4h_fc\tuned_params.json
+P:\Prj_STM32\IMU_Heater\sim\evaluate.py:190: RuntimeWarning: All-NaN slice encountered
+  f"{fmt(np.nanmedian(a['ready_s']))} | {fmt(np.nanmean(a['ss_rms_K']))} | "
+wrote results/pure_pi4h_fc\summary.md

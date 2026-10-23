@@ -1,8 +1,8 @@
 {
   "status": "pass",
   "issues": [],
-  "pdf_pages": 20,
-  "abstract_source_words": 182,
+  "pdf_pages": 22,
+  "abstract_source_words": 164,
   "cited_keys": [
     "anh2013",
     "bmi088",
@@ -21,11 +21,8 @@
     "xia2009"
   ],
   "bibliography_entries": 15,
-  "pdf_sha256": "d4b88ceae53e95b7262afaf41b2209c8b6b5f042f7106965bc7650342bd9c680",
+  "pdf_sha256": "313cd636b3e88e573302533b18cb4b73405e6f701d0c66403df1529ab3b7fbdf",
   "source_provenance": "generated/provenance.json",
-  "live_context_changes_since_snapshot": [
-    "sim/sim.py",
-    "sim/plant.py"
-  ],
+  "live_context_changes_since_snapshot": [],
   "scope": "Draft validation only; does not validate hardware results or complete outstanding author decisions."
 }

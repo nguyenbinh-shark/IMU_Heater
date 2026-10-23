@@ -1,49 +1,49 @@
-\subsection{Comparator Controllers}
+\subsection{Three Comparator Designs}
 \label{sec:comparators}
+The comparison is restricted to four families: conventional PI, new HAC-$\Delta u$, new FC-$\Delta u$, and basic HAC-$u$. The saved implementation identifiers are respectively \texttt{PI}, \texttt{HACpurePI4H}, \texttt{FuzzypurePI4H}, and \texttt{HACpure}. The manufacturer's controller and intermediate controller variants are excluded from the manuscript comparison. Each selected family is assessed with and without voltage feedforward; this gives eight configurations, not eight controller families.
 
-\subsubsection{Centroid Mamdani Incremental Controller}
-The fuzzy comparator uses the state update in Equation~\eqref{eq:incremental} and the rate estimate in Equation~\eqref{eq:rate}. Its inference uses triangular input partitions with shoulder sets at the ends. Let
-\begin{equation}
- c_i=\operatorname{sgn}(i)|i/\NumThree|^{\gamma_{\rm in}},\qquad
- \widetilde c_i=\begin{cases}
- \NumTwo\theta_{\rm in}c_i,&c_i<\NumZero,\\
- \NumTwo(\NumOne-\theta_{\rm in})c_i,&c_i\geq\NumZero,
- \end{cases}
- \label{eq:fuzzycenters}
-\end{equation}
-for the same ordered label indices as the HAC. Neighboring centers define the input triangles. Within an interior interval, only the two adjacent sets have nonzero membership and their grades sum to unity. The output centers use an independent exponent $\gamma_{\rm out}$ on a symmetric universe. This symmetry keeps the neutral output set centered at zero; applying input-style asymmetric triangles directly to the output would in general move their centroids away from their peaks.
+\subsubsection{New Centroid Mamdani FC-$\Delta u$}
+The FC uses Equation~\eqref{eq:rate}, the same physical domains, the same clamped accumulator in Equation~\eqref{eq:incremental}, eleven terms per variable, and the rule indices in Equation~\eqref{eq:rules}. Its triangular membership centers are produced by the same four-hedge construction as HAC. However, its nine parameters are optimized independently: the two controllers share a parameterization and rule topology, not identical optimized knot coordinates.
 
-Each rule uses minimum conjunction and minimum implication. Rules with the same output label are combined by maximum, and the output sets are aggregated by maximum. The centroid is evaluated on \NumCentroidPoints{} uniformly spaced output samples $v_m$:
+Input membership functions have shoulders at the extreme centers. Each rule uses minimum conjunction and minimum implication; maximum aggregation combines the rules and output sets. With $v_m$ uniformly spaced over $[0,1]$, the implemented centroid is
 \begin{equation}
- \bar v=\frac{\sum_m v_m\mu_{\rm agg}(v_m)}{\sum_m\mu_{\rm agg}(v_m)},\qquad
- F_{\rm M}(x_k,z_k)=\begin{cases}
- \NumTwo\theta_{\rm out}\bar v,&\bar v<\NumZero,\\
- \NumTwo(\NumOne-\theta_{\rm out})\bar v,&\bar v\geq\NumZero.
- \end{cases}
+ F_{\rm M}(x,z)=\frac{\sum_{m=1}^{\NumCentroidPoints}v_m\mu_{\rm agg}(v_m)}
+                          {\sum_{m=1}^{\NumCentroidPoints}\mu_{\rm agg}(v_m)},\qquad
+ \Delta u=2F_{\rm M}-1.
  \label{eq:mamdani}
 \end{equation}
-A zero denominator returns zero. The output-side asymmetry is a sign-dependent gain after defuzzification, preserving $F_{\rm M}(\NumZero,\NumZero)=\NumZero$. The Mamdani vector contains the same three logarithmic gains as HAC, followed by $\gamma_{\rm in},\gamma_{\rm out},\theta_{\rm in},\theta_{\rm out}$. Equal vector dimension gives the nonlinear controllers comparable freedom, although the families of representable surfaces remain different.
+The code returns a zero semantic ordinate if the denominator is zero; the overlapping partitions in the selected configurations provide a positive aggregate. Symmetric output knots around $\theta_{\Delta u}$ and the center rule give zero increment at the neutral pair, up to numerical arithmetic. Both HAC-$\Delta u$ and FC-$\Delta u$ have nine tuned shape parameters and no additional optimized scaling gains. Their comparison tests these two inference implementations after equal-budget independent tuning.
 
-The selected comparator is specifically a sampled-centroid Mamdani implementation. It does not represent all fuzzy inference systems. In particular, a zero-order Sugeno controller with the same semantic knots, triangular partitions of unity, product conjunction, singleton consequents $S_{ij}$, and normalized product-weighted averaging reproduces the bilinear interpolation in Equation~\eqref{eq:hacinference} when the input clipping and output affine scaling are also retained. An efficiency difference against the present Mamdani code would therefore be an implementation-specific comparison, not evidence that linguistic fuzzy control intrinsically requires more computation than HAC.
+A zero-order Sugeno system with the same knots, triangular partitions of unity, product conjunction, and singleton consequents $S_{ij}$ can reproduce Equation~\eqref{eq:hacinference} with matching clipping. Therefore any measured computation advantage over the selected sampled-centroid Mamdani FC would be implementation specific. It would not establish an inherent advantage over every fuzzy controller.
 
-\subsubsection{PI with Back-Calculation Anti-Windup}
-The conventional baseline is a positional PI controller, updated only on temperature events. With internal integral state $I_k$, the implemented order is
+\subsubsection{Conventional PI with Back-Calculation}
+With integral state $I_k$, the baseline updates only on temperature events:
 \begin{align}
- v_k&=K_pe_k+I_k,\qquad u_k=\operatorname{clip}(v_k,\NumZero,\NumOne),\nonumber\\
- I_{k+\NumOne}&=I_k+\frac{K_pT_c}{T_i}e_k+
+ v_k&=K_pe_k+I_k,\qquad u_k=\operatorname{clip}(v_k,0,1),\nonumber\\
+ I_{k+1}&=I_k+\frac{K_pT_c}{T_i}e_k+
                          \frac{T_c}{T_i}(u_k-v_k).
  \label{eq:pi}
 \end{align}
-The tracking time constant for back calculation equals $T_i$. The startup preload sets the output and integral state to $u_h$; the subsequent proportional term is evaluated in the normal update. PI optimizes $\log K_p$ and $\log T_i$. Its smaller parameter vector is not given a smaller evaluation budget. PI is a substantive comparator because the available plant evidence indicates a dominant thermal mode and a long steady operating interval.
+The anti-windup tracking time is $T_i$. The integral state and initial held command start at zero. The first temperature event may immediately generate a nonzero proportional command. PI optimizes $\log_{10}K_p$ and $\log_{10}T_i$ and receives the same evaluation budget as the larger nonlinear designs. It is a substantive baseline because the identified plant contains a dominant thermal mode.
 
-\subsubsection{Unchanged Manufacturer Reference}
-The manufacturer reference retains its shipped computational structure:
+\subsubsection{Basic HAC with Direct Absolute Command}
+\label{sec:basicHAC}
+The basic HAC retains a memoryless command $u=G(e,\widehat{\dot e})$. Its fixed domains are $e\in[-\NumColdLow,\NumColdLow]$~K and $\widehat{\dot e}\in[-\NumThree,\NumThree]$~K/s, mapped linearly into $[0,1]$. Unlike the new HAC, it has two hedges $L,V$, seven terms $(Vc^-,c^-,Lc^-,W,Lc^+,c^+,Vc^+)$, and a $7\times7$ saturated-addition rule table. It uses the same bilinear reasoning method, but the inferred semantic value is directly the absolute command:
 \begin{equation}
- v_k=K_Pe_k+K_I(e_k+e_{k-\NumOne}+e_{k-\NumTwo})+
- K_D(e_k-e_{k-\NumOne}),\qquad
- u_k=\operatorname{clip}(v_k,\NumZero,M)/M.
- \label{eq:vendor}
+ u_k=\operatorname{clip}\{G(x_k^{\rm U},z_k^{\rm U}),0,1\},\quad
+ x_k^{\rm U}=\operatorname{clip}\!\left(\frac{e_k+\NumColdLow}{2\times\NumColdLow},0,1\right),\quad
+ z_k^{\rm U}=\operatorname{clip}\!\left(\frac{\widehat{\dot e}_k+\NumThree}{2\times\NumThree},0,1\right).
+ \label{eq:basicHAC}
 \end{equation}
-Its source gains are $K_P=\NumVendorKp$, $K_I=\NumVendorKi$, $K_D=\NumVendorKd$, with saturation scale $M=\NumVendorMax$; they are retained rather than optimized. The quantity multiplied by $K_I$ is a finite sum of recent errors, not an unbounded integral state. Consequently, the algorithm should not be interpreted as a conventional PID with integral rejection of a constant thermal load. The firmware executes this reference more frequently than the temperature refreshes, using held temperature readings; the simulator evaluates it at every simulation step. Timing effects in this comparison must therefore be checked by the hardware experiment.
+For each variable, $(\theta,\alpha)$ sets the neutral location and the two-hedge spacing. Let $\beta=1-\alpha$. The seven ordered ordinates are
+\begin{equation}
+ q=\bigl(\beta\theta-\alpha\beta\theta,\;\beta\theta,\;
+ \beta\theta+\alpha^2\theta,\;\theta,\;
+ \theta+\alpha(1-\theta)-\alpha^2(1-\theta),\;
+ \theta+\alpha(1-\theta),\;
+ \theta+\alpha(1-\theta)+\alpha\beta(1-\theta)\bigr).
+ \label{eq:basicgrid}
+\end{equation}
+The six tuned parameters are $(\theta_e,\alpha_e,\theta_d,\alpha_d,\theta_u,\alpha_u)$. Neutral values are free in this basic design; zero physical input need not coincide with its semantic $W$. There is no accumulated state to adjust the equilibrium command after a constant load change.
 
-The primary feedback-law comparison is among separately tuned PI, Mamdani, and HAC configurations using the shared startup path. The manufacturer trace answers a different question: how the configured experimental stack differs from the shipped reference. It is useful operational context but cannot isolate the benefit of semantic interpolation.
+This baseline answers whether the selected incremental design is preferable to the existing basic direct-command HAC under the stated conditions. The two also differ in domains, hedge count, term count, and parameter dimension. Their observed difference therefore cannot be attributed quantitatively to the accumulator alone. The equilibrium argument in Section~\ref{sec:whydu} motivates $\Delta u$ independently; an otherwise matched positional/incremental ablation would be needed to isolate its numerical effect.

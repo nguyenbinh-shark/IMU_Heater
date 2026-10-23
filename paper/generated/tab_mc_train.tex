@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Train Monte Carlo results: 90 plant--scenario cases per configuration. Failures remain in the denominator.}
+\label{tab:mctrain}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Controller & Settled & Ready & Ready (s) & Mean RMS (K) & Mean $A_u$ \\
+\midrule
+PI & \SimTrainPISettled & \SimTrainPIReady & \SimTrainPIReadyTime & \SimTrainPIRms & \SimTrainPIUtv \\
+PI+FF & \SimTrainPIFFSettled & \SimTrainPIFFReady & \SimTrainPIFFReadyTime & \SimTrainPIFFRms & \SimTrainPIFFUtv \\
+HAC-$u$ & \SimTrainHACUSettled & \SimTrainHACUReady & \SimTrainHACUReadyTime & \SimTrainHACURms & \SimTrainHACUUtv \\
+HAC-$u$+FF & \SimTrainHACUFFSettled & \SimTrainHACUFFReady & \SimTrainHACUFFReadyTime & \SimTrainHACUFFRms & \SimTrainHACUFFUtv \\
+HAC-$\Delta u$ & \SimTrainHACDUSettled & \SimTrainHACDUReady & \SimTrainHACDUReadyTime & \SimTrainHACDURms & \SimTrainHACDUUtv \\
+HAC-$\Delta u$+FF & \SimTrainHACDUFFSettled & \SimTrainHACDUFFReady & \SimTrainHACDUFFReadyTime & \SimTrainHACDUFFRms & \SimTrainHACDUFFUtv \\
+FC-$\Delta u$ & \SimTrainFCDUSettled & \SimTrainFCDUReady & \SimTrainFCDUReadyTime & \SimTrainFCDURms & \SimTrainFCDUUtv \\
+FC-$\Delta u$+FF & \SimTrainFCDUFFSettled & \SimTrainFCDUFFReady & \SimTrainFCDUFFReadyTime & \SimTrainFCDUFFRms & \SimTrainFCDUFFUtv \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Readiness time is the median among successful cases. RMS uses true simulated die temperature. All perturbed cases contribute to RMS and command activity.}
+\end{table}

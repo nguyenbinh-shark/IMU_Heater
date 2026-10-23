@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Test Monte Carlo results: 120 plant--scenario cases per configuration. Failures remain in the denominator.}
+\label{tab:mctest}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Controller & Settled & Ready & Ready (s) & Mean RMS (K) & Mean $A_u$ \\
+\midrule
+PI & \SimTestPISettled & \SimTestPIReady & \SimTestPIReadyTime & \SimTestPIRms & \SimTestPIUtv \\
+PI+FF & \SimTestPIFFSettled & \SimTestPIFFReady & \SimTestPIFFReadyTime & \SimTestPIFFRms & \SimTestPIFFUtv \\
+HAC-$u$ & \SimTestHACUSettled & \SimTestHACUReady & \SimTestHACUReadyTime & \SimTestHACURms & \SimTestHACUUtv \\
+HAC-$u$+FF & \SimTestHACUFFSettled & \SimTestHACUFFReady & \SimTestHACUFFReadyTime & \SimTestHACUFFRms & \SimTestHACUFFUtv \\
+HAC-$\Delta u$ & \SimTestHACDUSettled & \SimTestHACDUReady & \SimTestHACDUReadyTime & \SimTestHACDURms & \SimTestHACDUUtv \\
+HAC-$\Delta u$+FF & \SimTestHACDUFFSettled & \SimTestHACDUFFReady & \SimTestHACDUFFReadyTime & \SimTestHACDUFFRms & \SimTestHACDUFFUtv \\
+FC-$\Delta u$ & \SimTestFCDUSettled & \SimTestFCDUReady & \SimTestFCDUReadyTime & \SimTestFCDURms & \SimTestFCDUUtv \\
+FC-$\Delta u$+FF & \SimTestFCDUFFSettled & \SimTestFCDUFFReady & \SimTestFCDUFFReadyTime & \SimTestFCDUFFRms & \SimTestFCDUFFUtv \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Readiness time is the median among successful cases. RMS uses true simulated die temperature. All perturbed cases contribute to RMS and command activity.}
+\end{table}

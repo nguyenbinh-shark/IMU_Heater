@@ -21,7 +21,7 @@ if not shutil.which("perl"):
 if not shutil.which("latexmk", path=env.get("PATH")):
     sys.exit("latexmk was not found. Install a TeX distribution and make its tools available on PATH.")
 if "--refresh" in sys.argv:
-    subprocess.run([sys.executable, "-X", "utf8", str(HERE / "generated/refresh_macros.py")],
+    subprocess.run([sys.executable, "-X", "utf8", str(HERE / "generated/refresh_comparison.py")],
                    cwd=HERE, check=True)
 else:
     print("Building the frozen draft snapshot; use --refresh only after reviewing completed new outputs.")

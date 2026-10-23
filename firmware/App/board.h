@@ -3,7 +3,7 @@
 #ifndef BOARD_H
 #define BOARD_H
 
-#define FW_VERSION "imu-heater-rig 0.2.1"
+#define FW_VERSION "imu-heater-rig 0.2.7"
 
 /* USART1 on the 3-pin GH header "USART1" (T R G): PA9 TX, PA10 RX, AF7. */
 #define LINK_BAUD            460800U

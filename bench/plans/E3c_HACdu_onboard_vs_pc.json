@@ -1,0 +1,38 @@
+{
+  "name": "E3c_HACdu_onboard_vs_pc",
+  "description": "E3c sua lai (23/10): cung HAC-du (HACpurePI4H, khong FF) chay tren MCU (CTRL) va tren PC (EXT, Python sim/controllers.py). Qua ST-Link, u tu PC tre them toi ~0.1-0.2 s so voi tren MCU.",
+  "operator_check": "Nguon ban 24 V. Khong co quat. Board dung yen.",
+  "expect_vbat": 24.0,
+  "r_heater_ohm": 47.1,
+  "tuned_file": "sim/results/pure_pi4h_fc/tuned_params.json",
+  "setup": [
+    "BOOST 0"
+  ],
+  "repeats": 2,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60,
+    "ref_window_s": 600
+  },
+  "runs": [
+    {
+      "id": "HACpurePI4H_onboard",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpurePI4H"
+    },
+    {
+      "id": "HACpurePI4H_pc",
+      "mode": "EXT",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpurePI4H"
+    }
+  ]
+}

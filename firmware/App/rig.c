@@ -226,8 +226,10 @@ static void start_ctrl(void)
 
 static void command(char *s)
 {
-    char *t[8];
-    int n = split(s, t, 8);
+    /* CTRL <id> plus up to CTRL_MAX_PARAMS values, and one more token so an
+     * over-long parameter list is rejected instead of silently cut. */
+    char *t[3 + CTRL_MAX_PARAMS];
+    int n = split(s, t, 3 + CTRL_MAX_PARAMS);
     if (n == 0)
         return;
     R.last_cmd_ms = HAL_GetTick();
@@ -276,7 +278,9 @@ static void command(char *s)
     if (!strcmp(c, "CTRL") && n >= 2)
     {
         float p[CTRL_MAX_PARAMS];
-        int kind = (int)(t[1][0] - '0');
+        int kind = 0;
+        for (const char *d = t[1]; *d; d++)   /* ids have two digits (CTRL_HAC_PURE_PI4H = 10) */
+            kind = (*d >= '0' && *d <= '9' && kind < 100) ? kind * 10 + (*d - '0') : -1;
         int np = n - 2;
         if (np > CTRL_MAX_PARAMS) { reply("I,ERR", c, "params"); return; }
         for (int i = 0; i < np; i++)

@@ -45,7 +45,11 @@ def main():
     ap.add_argument("--os-deadband", type=float, default=0.0,
                     help="K above setpoint not counted as overshoot (sim.cost); 0.0625 = half a sensor step")
     ap.add_argument("--results", default=os.path.join(HERE, "results"), help="output directory")
+    ap.add_argument("--only", nargs="+", choices=list(TUNABLE), help="tune these; take the others from --base")
+    ap.add_argument("--base", help="tuned_params.json from a run with the same settings, for --only")
     args = ap.parse_args()
+    if args.only and not args.base:
+        ap.error("--only needs --base")
     out = os.path.join(args.results, "tuned_params.json")
     maxiter = 4 if args.quick else args.maxiter
     params, k_fan = load_plant(args.plant)
@@ -58,8 +62,21 @@ def main():
     train, _, _ = scenario_sets(k_fan)
 
     os.makedirs(args.results, exist_ok=True)
-    results = {}
+    results, copied = {}, []
+    if args.only:
+        with open(args.base, encoding="utf-8") as f:
+            base = json.load(f)
+        bm = base["meta"]
+        same = (bm["maxiter"], bm["population"], bm["seed"], bm.get("os_deadband", 0.0), bm.get("boost"))
+        if same != (maxiter, args.pop, args.seed, args.os_deadband, boost.__dict__ if boost else None):
+            raise SystemExit(f"--base was tuned with other settings: {same}")
+        for key, v in base["controllers"].items():
+            if key.replace("+FF", "") not in args.only:
+                results[key] = v
+                copied.append(key)
     for name, cls in TUNABLE.items():
+        if args.only and name not in args.only:
+            continue
         for ff in (False, True):
             key = name + ("+FF" if ff else "")
             t0 = time.perf_counter()
@@ -81,8 +98,11 @@ def main():
     meta = {"optimiser": "scipy differential_evolution", "maxiter": maxiter,
             "population": args.pop, "evals_each": (maxiter + 1) * args.pop, "seed": args.seed,
             "boost": boost.__dict__ if boost else None, "os_deadband": args.os_deadband,
+            "bounds": {name: cls.bounds for name, cls in TUNABLE.items()},
             "train": [s.name for s in train], "plant": params.__dict__,
             "plant_source": args.plant or "assumed defaults", "k_fan": k_fan}
+    if copied:
+        meta["copied_from"] = {"file": args.base, "configs": copied}
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "controllers": results}, f, indent=2)
     print("wrote", out)

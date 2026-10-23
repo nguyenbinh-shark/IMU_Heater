@@ -102,5 +102,41 @@ class RigOverSwdTest(unittest.TestCase):
             rig.close()
 
 
+class RecoveryTest(unittest.TestCase):
+    def test_failed_polls_restart_the_link_and_lines_resume(self):
+        ring = Ring()
+        broken = {"left": 4}
+
+        def read_head():
+            if broken["left"] > 0:
+                broken["left"] -= 1
+                raise ValueError("invalid literal for int() with base 0: 'read_memory:'")
+            return ring.read_head()
+
+        class Restarting(SwdTransport):
+            restarts = 0
+
+            def recover(self):
+                type(self).restarts += 1
+                self.ring = RingReader(ring.read_head, ring.read_bytes)
+
+        tr = Restarting(RingReader(ring.read_head, ring.read_bytes), lambda line: None, poll_s=0.01)
+        tr.ring.read_head = read_head   # the link breaks after the reader has started
+        try:
+            deadline = time.time() + 10
+            while tr.recoveries == 0 and time.time() < deadline:
+                time.sleep(0.05)
+            self.assertEqual(Restarting.restarts, 1)
+            ring.put(b"junk\nG,1\nG,2\n")    # first fragment after a restart is dropped
+            got = []
+            while len(got) < 2 and time.time() < deadline:
+                ln = tr.readline()
+                if ln and not ln.startswith("E,HOST_SWD"):
+                    got.append(ln)
+            self.assertEqual(got, ["G,1\n", "G,2\n"])
+        finally:
+            tr.close()
+
+
 if __name__ == "__main__":
     unittest.main()

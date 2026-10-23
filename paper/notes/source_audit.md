@@ -2,7 +2,27 @@
 
 Inspected 23 October 2026 (Asia/Saigon). Only `paper/` is written by this task.
 
-## Current numerical snapshot
+## Current revision: four-family comparison
+
+This revision supersedes the historical snapshot described below. The source
+is `sim/results/pure_pi4h_fc/`: PI, `HACpurePI4H`, `FuzzypurePI4H`, and
+`HACpure`, each with and without FF. The new HAC and FC have nine parameters,
+eleven terms, and fixed physical domains. All configurations start without
+boost; the fitted 0.292896-s sensing delay and 0.0625-K cost deadband are included.
+All 56 nominal trajectories and eight training costs match replay. Training,
+test, and pooled Monte Carlo tables are recomputed from saved CSVs, retaining
+failure rates. FF HAC has incomplete readiness; its nominal behavior must not
+be generalized to all perturbed plants. Basic/new HAC are not an otherwise
+matched accumulator ablation. New figures live only in `paper/generated/`.
+
+`generated/refresh_comparison.py` owns this snapshot; `refresh_macros.py` is a
+compatibility wrapper. The current hashes and replay record are in
+`generated/provenance.json`. The earlier no-delay/seven-parameter snapshot
+below is retained only as historical audit context and no longer supplies the
+manuscript tables or figures. The older workspace scope report also belongs
+to that earlier task.
+
+## Historical numerical snapshot (superseded)
 
 The other session completed its existing seven-parameter tuning job while this
 draft was being prepared. `sim/results/tuned_params.json` now records 60

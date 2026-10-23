@@ -15,12 +15,16 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "sim"))
-from controllers import FuzzyMamdaniPI, HACPI, PIController, VendorBaseline  # noqa: E402
+from controllers import (FuzzyMamdaniPI, FuzzyPure, FuzzyPurePI, FuzzyPurePI15, HACPI, HACPure,  # noqa: E402
+                         HACPurePI, HACPurePI15, HACPurePI4H, FuzzyPurePI4H, PIController, VendorBaseline)
 
 BUILD = os.path.join(ROOT, "tests", "build")
 LIB = os.path.join(BUILD, "ctrl.dll" if os.name == "nt" else "libctrl.so")
-KINDS = {"Vendor": 0, "PI": 1, "Fuzzy": 2, "HAC": 3}
-PY = {"Vendor": lambda p: VendorBaseline(), "PI": PIController, "Fuzzy": FuzzyMamdaniPI, "HAC": HACPI}
+KINDS = {"Vendor": 0, "PI": 1, "Fuzzy": 2, "HAC": 3, "Fuzzypure": 4, "HACpure": 5, "FuzzypurePI": 6, "HACpurePI": 7,
+         "FuzzypurePI15": 8, "HACpurePI15": 9, "HACpurePI4H": 10, "FuzzypurePI4H": 11}
+PY = {"Vendor": lambda p: VendorBaseline(), "PI": PIController, "Fuzzy": FuzzyMamdaniPI, "HAC": HACPI,
+      "Fuzzypure": FuzzyPure, "HACpure": HACPure, "FuzzypurePI": FuzzyPurePI, "HACpurePI": HACPurePI,
+      "FuzzypurePI15": FuzzyPurePI15, "HACpurePI15": HACPurePI15, "HACpurePI4H": HACPurePI4H, "FuzzypurePI4H": FuzzyPurePI4H}
 TOL = 2e-4  # float32 firmware vs float64 reference
 
 
@@ -78,7 +82,15 @@ def cases():
            ("HAC", [0.3, 1.5, -1.5, 0.5, 0.5]), ("Fuzzy", [-0.7, 0.3, -0.6, 1.8, 0.5]),
            ("HAC", [-0.8, 0.2, -0.5, 0.25, 0.75]),
            ("Fuzzy", [-0.5, 0.3, -1.0, 1.4, 0.7, 0.3, 0.65]), ("HAC", [-0.5, 0.3, -1.0, 0.1, 0.8, 0.3, 0.65]),
-           ("HAC", [-0.4, 0.2, -1.2, 0.9, 0.2, 0.8, 0.2])]
+           ("HAC", [-0.4, 0.2, -1.2, 0.9, 0.2, 0.8, 0.2]),
+           ("Fuzzypure", [0.5, 1.0, 0.5, 1.0, 0.35, 1.0]), ("Fuzzypure", [0.3, 2.2, 0.7, 0.5, 0.2, 1.6]),
+           ("HACpure", [0.5, 0.5, 0.5, 0.5, 0.35, 0.5]), ("HACpure", [0.3, 0.1, 0.7, 0.9, 0.2, 0.6]),
+           ("FuzzypurePI", [1.0, 1.0, 1.0]), ("FuzzypurePI", [2.5, 0.6, 1.8]),
+           ("HACpurePI", [0.5, 0.5, 0.5]), ("HACpurePI", [0.2, 0.7, 0.95]),
+           ("FuzzypurePI15", [1.0, 1.0, 1.0]), ("FuzzypurePI15", [2.5, 0.6, 2.8]),
+           ("HACpurePI15", [0.5, 0.5, 0.5]), ("HACpurePI15", [0.2, 0.7, 0.95]),
+           ("HACpurePI4H", [0.5] * 9), ("HACpurePI4H", [0.4, 0.3, 0.6, 0.6, 0.2, 0.8, 0.3, 0.07, 0.5]),
+           ("FuzzypurePI4H", [0.5] * 9), ("FuzzypurePI4H", [0.4, 0.3, 0.6, 0.6, 0.2, 0.8, 0.3, 0.07, 0.5])]
     if os.path.exists(tuned):
         with open(tuned, encoding="utf-8") as f:
             for key, v in json.load(f)["controllers"].items():

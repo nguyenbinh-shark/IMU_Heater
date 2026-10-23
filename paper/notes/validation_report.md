@@ -1,10 +1,10 @@
 # Draft validation report
 
-Validated on 23 October 2026 (Asia/Saigon).
+Validated on 23 October 2026 (Asia/Saigon), after the four-family simulation revision.
 
-- **Artifact:** `paper/main.pdf`, **20 pages**. English manuscript with abstract,
+- **Artifact:** `paper/main.pdf`, **22 pages**. English manuscript with abstract,
   keywords, Introduction, Materials and Methods, Results, Discussion,
-  Conclusions, author declarations and references. Ten section source files
+  Conclusions, author declarations and references. Eleven section source files
   separate the main sections and method subsections.
 - **Build:** MiKTeX pdfLaTeX and BibTeX through latexmk 4.88. Existing Git Perl
   is added only to the build process PATH. `python -X utf8 build.py` retains
@@ -12,25 +12,24 @@ Validated on 23 October 2026 (Asia/Saigon).
 - **Compiler checks:** no LaTeX errors, undefined citations/references, overfull
   boxes, or remaining BibTeX warnings in the final logs. Undated software
   references use `n.d.` rather than an invented publication date.
-- **Abstract:** 182 source words, within the 200-word limit. Measurement
+- **Abstract:** 164 source words, within the 200-word limit. Measurement
   quantities are macros. No decimal measurement literals remain in sections.
 - **References:** all 15 cited keys exist in `refs.bib` and have source/access
   records in `related_work.md`.
-- **Numerical provenance:** the current 3050-evaluation, seven-parameter
-  asymmetric-controller results are preliminary. Saved source hashes, raw
-  summary/parameter snapshots and macro-based tables are included. Future
-  builds reject a controller-dimension or evaluation-budget metadata mismatch.
-- **Scope:** this task wrote only within `paper/` and did not run tuning/evaluation,
-  change firmware or mutate git. The independent session subsequently changed
-  the plant/simulator to add a fitted sensor delay and started another tuning
-  job; its source, tune-log and cache changes are recorded in the 5555-file
-  scope audit. The draft's frozen numerical results omit the additional delay.
-  Source-context drift is disclosed separately from numerical artifact integrity.
-- **Visual review:** checked the title/abstract, result tables, controller
-  surfaces, airflow figure, visible red placeholders and bibliography. Figures
-  remain direct references to repository artifacts. The surface figure has
-  crowded panel (b) annotations; this inherited source-figure issue is recorded
-  in `TODO.md` for the submission version.
+- **Numerical provenance:** `pure_pi4h_fc` supplies exactly four families and
+  their FF/non-FF pairs. The new HAC and FC each have nine parameters and
+  eleven terms. Delay and overshoot deadband are included; fast startup is
+  disabled. All 56 selected nominal replays and all eight training costs match.
+  The 1680 selected Monte Carlo rows supply separate training, test, and pooled
+  tables; failure rates remain visible. Raw snapshots and hashes are archived.
+- **Scope:** manuscript edits remain in `paper/`. Saved nominal trajectories
+  are replayed and CSV summaries recalculated; no optimizer, hardware experiment,
+  firmware changes, or git commit is performed. Pre-existing workspace changes
+  are preserved. Older scope-audit files describe the previous drafting task.
+- **Visual review:** checked rendered controller grids/surfaces, direct-command
+  equations, parameter and nominal tables, Monte Carlo tables, and response
+  figures. New figures use only selected designs and are stored in `generated/`.
+  The identification figure remains an existing measured-data artifact.
 
 Machine-readable results and the final PDF SHA-256 are in
 `validation_report.json`. Build output is retained in `../build_console.log`;

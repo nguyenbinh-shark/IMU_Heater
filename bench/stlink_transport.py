@@ -23,6 +23,7 @@ from stlink_smoke import OCD, ROOT, Link, layout
 ELF = ROOT / 'firmware/build/imu_heater_rig.elf'
 TX_SIZE = 4096          # firmware/App/link.c
 POLL_S = 0.1
+RECOVER_AFTER = 3       # failed polls in a row before the transport restarts its debug link
 
 
 def start_openocd(log_path, port=16666):
@@ -108,16 +109,31 @@ class SwdTransport:
         self._lines = queue.Queue()
         self._poll_s = poll_s
         self.max_poll_gap_s = 0.0
+        self.recoveries = 0
         threading.Thread(target=self._poller, daemon=True).start()
 
+    def recover(self):
+        """Re-establish the debug link after repeated failed polls. Nothing to do here."""
+
     def _poller(self):
-        last = time.monotonic()
+        last, fails = time.monotonic(), 0
         while not self._stop.is_set():
             try:
                 with self._lock:
                     lines = self.ring.poll()
+                fails = 0
             except Exception as exc:
+                fails += 1
                 self._lines.put(f'E,HOST_SWD,{exc!r}\n')
+                if fails >= RECOVER_AFTER:
+                    try:
+                        with self._lock:
+                            self.recover()
+                        self.recoveries += 1
+                        self._lines.put(f'E,HOST_SWD,link restarted ({self.recoveries})\n')
+                        fails = 0
+                    except Exception as rexc:
+                        self._lines.put(f'E,HOST_SWD,restart failed {rexc!r}\n')
                 time.sleep(1.0)
                 continue
             now = time.monotonic()
@@ -156,20 +172,37 @@ class StlinkTransport(SwdTransport):
     """SwdTransport on the board through OpenOCD and the ST-Link."""
 
     def __init__(self, log_path, elf_path=ELF, poll_s=POLL_S):
-        symbols, fields = layout(elf_path)
+        self.symbols, self.fields = layout(elf_path)
+        self.log_path = log_path
         self.proc, self.sock = start_openocd(log_path)
-        self.link = Link(self.sock, symbols, fields)
+        self.link = Link(self.sock, self.symbols, self.fields)
         try:
             verify_flash(self.link, elf_path)
         except Exception:
             self._shutdown()
             raise
-        s = symbols
-        ring = RingReader(
+        self._dropped0 = self.link.read(self.symbols['tx_dropped'], 1, 32)[0]
+        super().__init__(self._ring(), lambda line: self.link.command(line), poll_s)
+
+    def _ring(self):
+        s = self.symbols
+        return RingReader(
             lambda: self.link.read(s['tx_head'], 1, 32)[0],
             lambda pos, n: bytes(self.link.read(s['tx_buf'] + pos, n)))
-        self._dropped0 = self.link.read(s['tx_dropped'], 1, 32)[0]
-        super().__init__(ring, self.link.command, poll_s)
+
+    def recover(self):
+        """New OpenOCD and ring reader. On 23/10 the adapter lost the target mid-run
+        ("jtag status contains invalid mode value") and OpenOCD never reconnected
+        by itself. The firmware keeps running, so the ring restarts at its current
+        head; lines queued meanwhile are lost (the board will have dropped to IDLE
+        on the link timeout if this took over 5 s)."""
+        try:
+            self._shutdown()
+        except Exception:
+            pass
+        self.proc, self.sock = start_openocd(f'{self.log_path}.restart{self.recoveries + 1}')
+        self.link = Link(self.sock, self.symbols, self.fields)
+        self.ring = self._ring()
 
     def tx_dropped(self):
         """Bytes the firmware dropped because its TX ring was full (should stay 0)."""

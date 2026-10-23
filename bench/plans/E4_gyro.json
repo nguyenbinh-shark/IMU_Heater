@@ -1,5 +1,7 @@
 {
   "name": "E4_gyro",
+  "superseded_by": "E4_gyro_HACdu.json",
+  "superseded_note": "Ho bo dieu khien cu (Vendor/Fuzzy/HAC, tham so sim/results/tuned_params.json); bai dung 4 ho moi, khong boost (23/10).",
   "description": "Gyro theo nhiet: bac thang SP 35/40/45/50 (TCO), 2 h co say va 2 h khong say (Allan, troi yaw).",
   "operator_check": "Board dat tren be mat CUNG, KHONG RUNG, khong cham vao trong suot phep do. Nhiet do phong < 30 C.",
   "expect_vbat": 24.0,

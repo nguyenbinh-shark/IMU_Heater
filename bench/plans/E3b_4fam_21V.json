@@ -1,0 +1,80 @@
+{
+  "name": "E3b_4fam_21V",
+  "description": "E3b sua lai (23/10): 4 ho nhu E3a, moi ho ban FF va khong FF (tham so tune rieng), nguon CO DINH 21 V. Day la thu dien ap thap, khong phai pin sut ap theo thoi gian. Chua chay: can nguon chinh duoc.",
+  "operator_check": "Nguon ban 21.0 V co dinh. Khong co quat. Board dung yen.",
+  "expect_vbat": 21.0,
+  "r_heater_ohm": 47.1,
+  "tuned_file": "sim/results/pure_pi4h_fc/tuned_params.json",
+  "setup": [
+    "BOOST 0"
+  ],
+  "repeats": 5,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60,
+    "ref_window_s": 600
+  },
+  "runs": [
+    {
+      "id": "PI",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "PI"
+    },
+    {
+      "id": "PI+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "PI+FF"
+    },
+    {
+      "id": "HACpurePI4H",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpurePI4H"
+    },
+    {
+      "id": "HACpurePI4H+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpurePI4H+FF"
+    },
+    {
+      "id": "FuzzypurePI4H",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "FuzzypurePI4H"
+    },
+    {
+      "id": "FuzzypurePI4H+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "FuzzypurePI4H+FF"
+    },
+    {
+      "id": "HACpure",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpure"
+    },
+    {
+      "id": "HACpure+FF",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpure+FF"
+    }
+  ]
+}

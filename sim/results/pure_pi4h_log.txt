@@ -1,0 +1,6 @@
+HACpurePI4H cost=0.2176 evals=3050 t=200.3s x=[0.744, 0.271, 0.772, 0.172, 0.224, 0.362, 0.033, 0.091, 0.934]
+HACpurePI4H+FF cost=0.1723 evals=3050 t=190.7s x=[0.408, 0.424, 0.71, 0.384, 0.663, 0.817, 0.088, 0.21, 0.954]
+wrote results/pure_pi4h\tuned_params.json
+P:\Prj_STM32\IMU_Heater\sim\evaluate.py:190: RuntimeWarning: All-NaN slice encountered
+  f"{fmt(np.nanmedian(a['ready_s']))} | {fmt(np.nanmean(a['ss_rms_K']))} | "
+wrote results/pure_pi4h\summary.md

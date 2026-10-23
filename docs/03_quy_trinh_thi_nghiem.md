@@ -67,27 +67,51 @@ lần đọc; nếu vượt khoảng 1 s thì có thể đã mất dòng (xem `t
 board phải trùng `firmware/build/imu_heater_rig.elf`, nếu không script từ chối chạy.
 
 ```bash
-python run_plan.py plans/E3a_compare_24V.json --stlink --room 26 --yes
+python run_plan.py plans/E3a_4fam_noFF_24V.json --stlink --room 26 --yes --seed 20261023
 ```
 
 Mọi kế hoạch đều chạy thử được trên rig giả trước, không cần phần cứng:
 
 ```bash
-python run_plan.py plans/E3a_compare_24V.json --fake --speed 1000 --yes --repeats 1
+python run_plan.py plans/E3a_4fam_noFF_24V.json --fake --speed 1000 --yes --repeats 1
 ```
+
+Qua ST-Link, nếu đọc vòng đệm lỗi 3 lần liên tiếp thì transport tự khởi động lại OpenOCD
+(`E,HOST_SWD,link restarted` trong log). Lần chạy đang dở khi mất link được ghi trạng thái
+`host link: …` hoặc `host error: …` rồi chạy tiếp lần sau; hỏng hai lần liền thì dừng. Chạy tiếp một
+phiên đã dừng, đúng seed và thứ tự, lấy lại mốc nghỉ:
+
+```bash
+python run_plan.py plans/E3a_4fam_noFF_24V.json --stlink --room 26 --yes \
+    --resume ../data/<phiên> --start <chỉ số lần chạy, từ 0> --resume-reason "<lý do>"
+```
+
+Lần chạy lặp lại được lưu thành `<NN>_<id>_r<lần>_a2`, không ghi đè lần hỏng.
+
+Trên Windows, `run_plan.py` giữ máy không tự ngủ trong lúc chạy board thật. Laptop chạy pin vẫn
+phải cắm sạc: một phiên E3a dài khoảng 10 h.
 
 Dữ liệu nằm ở `data/<thời_điểm>_<tên_kế_hoạch>/<NN>_<id>_r<lần>/`, mỗi lần chạy gồm:
 `G.csv` (50 Hz), `C.csv` (mỗi lần cảm biến nhiệt cập nhật), `events.csv` (lệnh và phản hồi),
-`meta.json` (cấu hình, tham số, trạng thái). Thư mục phiên có thêm `session.json`.
+`meta.json` (cấu hình, tham số, trạng thái, `precondition_met`). Thư mục phiên có thêm
+`session.json` (kèm `provenance`: sha256 của plan, file tham số và ELF, commit git và cờ có sửa
+chưa commit) và `idle_reference.csv` (nhiệt IMU/MCU trong lúc lấy mốc nghỉ).
+
+Các khóa tùy chọn của file kế hoạch: `tuned_file` (file tham số, tương đối với thư mục repo; mặc
+định `sim/results/tuned_params.json`), `setup` (lệnh gửi trước `MODE`, ví dụ `"BOOST 0"`),
+`r_heater_ohm` (ghi chú, dùng khi phân tích), `superseded_by` (plan cũ đã thay).
 
 ### Điều kiện bắt đầu mỗi lần chạy
 
 Lần chạy kế tiếp bắt đầu khi đạt điều kiện trạng thái, không theo đồng hồ:
 
-1. **Mốc nghỉ** (một lần mỗi phiên): máy sấy và quạt tắt, chờ nhiệt IMU phẳng (độ dốc
-   < 0.05 K/phút trong 120 s). Lưu nhiệt IMU và nhiệt MCU lúc đó làm mốc.
-2. **Trước mỗi lần chạy**: quạt 100 % cho tới khi cả IMU và MCU về dưới mốc + 0.3 K. Tắt
-   quạt, chờ 60 s cho gió lặng, rồi chờ IMU phẳng và nằm trong ±0.3 K quanh mốc.
+1. **Mốc nghỉ** (một lần mỗi phiên): máy sấy và quạt tắt, chờ cả IMU và MCU phẳng (độ dốc
+   < 0.05 K/phút) trong `ref_window_s` (600 s ở các plan mới). Mốc là **trung bình** IMU và MCU
+   trong cửa sổ đó. Bản cũ lấy một lần đọc sau 120 s phẳng: ngày 23/10, board vừa reset vẫn ấm
+   dần nên mốc thấp hơn nền thật, và bước nguội trước lần chạy đầu không bao giờ đạt.
+2. **Trước mỗi lần chạy**: quạt 100 % cho tới khi IMU về dưới mốc + 0.3 K và trung bình 60 s của
+   MCU về dưới mốc + 0.3 K (cảm biến MCU nhảy theo bước ADC khoảng 0,4 K, nên không so từng lần
+   đọc). Tắt quạt, chờ 60 s cho gió lặng, rồi chờ IMU phẳng và nằm trong ±0.3 K quanh mốc.
 
 Nhiệt MCU dùng làm đại diện cho phần board: đảo IMU nguội nhanh hơn phần còn lại, nên chỉ
 nhìn IMU sẽ bắt đầu khi board còn ấm. Tất cả ngưỡng nằm trong mục `precondition` của file
@@ -169,7 +193,31 @@ python evaluate.py --plant ../data/identified/identified_params.json    # bảng
 Kịch bản gió trong mô phỏng tự dùng 1 + k_fan·0.6, giống nhiễu của E3. Lưu lại
 `results/tuned_params.json` cùng commit/ngày.
 
-### E3a. So sánh bộ điều khiển ở 24 V (`E3a_compare_24V.json`)
+### Plan sửa lại ngày 23/10 (bốn họ của bài, không boost)
+
+Bài so sánh bốn họ: PI, HAC-Δu (`HACpurePI4H`, CTRL 10), FC-Δu (`FuzzypurePI4H`, CTRL 11) và
+HAC-u cơ bản (`HACpure`, CTRL 5), tham số đóng băng ở `sim/results/pure_pi4h_fc/tuned_params.json`.
+Cần firmware **0.2.7** trở lên (bản trước đọc sai `CTRL 10/11`). Các plan cũ bên dưới (Vendor,
+Fuzzy, HAC cũ) có khóa `superseded_by` và chỉ giữ để tham khảo.
+
+| Plan | Nội dung | Trạng thái |
+|---|---|---|
+| `E3a_4fam_noFF_24V.json` | 4 họ, bản không FF, 24 V, 900 s, `BOOST 0`, 5 khối. Không quạt nên không có nhiễu gió | đang chạy từ 23/10 |
+| `E3b_4fam_21V.json` | 4 họ × có/không FF ở 21 V cố định, 5 khối | cần nguồn chỉnh được |
+| `E3c_HACdu_onboard_vs_pc.json` | HAC-Δu trên MCU (CTRL) và trên PC (EXT), 2 khối | sau E3a |
+| `E4_gyro_HACdu.json` | như E4 bên dưới, dùng HAC-Δu | sau E3a, cần bàn không rung |
+
+Kế hoạch phân tích E3a viết trước khi có số: [docs/10](10_E3a_phan_tich_dinh_truoc.md). Lệnh:
+
+```bash
+python analyze_runs.py <phiên E3a> --r-heater 47.1 --ref PI --paired HACpurePI4H
+```
+
+`--paired` ghi `config_paired.md`: hiệu trong khối (cấu hình trừ HAC-Δu), trung bình, khoảng tin
+cậy 95 % theo t và từng hiệu. `runs_metrics.csv` có thêm `ctrl_n` (số mẫu DWT) và `c_max_gap_s`
+(khoảng trống lớn nhất giữa hai dòng `C`, > 2 s là mất dòng).
+
+### E3a. So sánh bộ điều khiển ở 24 V (`E3a_compare_24V.json`, plan cũ)
 
 - **Cấu hình**: Vendor, PI+FF, Fuzzy+FF, HAC+FF. Ở 24 V thì (24/V)² ≈ 1, FF gần như không có
   tác dụng nên không cần chạy bản không FF.
@@ -193,7 +241,7 @@ Kịch bản gió trong mô phỏng tự dùng 1 + k_fan·0.6, giống nhiễu c
   - Hình nhiệt độ theo thời gian.
   - Bảng mô phỏng so với thực tế từ `replay.py`.
 
-### E3b. Ảnh hưởng của bù áp pin ở 21 V (`E3b_compare_21V.json`)
+### E3b. Ảnh hưởng của bù áp pin ở 21 V (`E3b_compare_21V.json`, plan cũ)
 
 - **Cấu hình**: Vendor, PI, PI+FF, Fuzzy, Fuzzy+FF, HAC, HAC+FF. Kịch bản như E3a.
 - **Mục đích**: chứng minh FF giữ được chất lượng khi pin yếu. Nên so từng cặp có/không FF.
@@ -201,14 +249,14 @@ Kịch bản gió trong mô phỏng tự dùng 1 + k_fan·0.6, giống nhiễu c
   *thay đổi*. Áp thay đổi (sụt áp khi tải) chỉ có trong mô phỏng, trừ khi có nguồn lập
   trình được.
 
-### E3c. Bộ điều khiển trên MCU so với trên PC (`E3c_onboard_vs_pc.json`)
+### E3c. Bộ điều khiển trên MCU so với trên PC (`E3c_onboard_vs_pc.json`, plan cũ)
 
 - HAC+FF chạy bằng C trên MCU (CTRL) và bằng Python trên PC (EXT), mỗi chế độ 2 lần.
 - Bản C đã được chứng minh trùng Python tới ~1e-6 (`tests/test_controllers_c.py`). E3c xác nhận
   điều đó trên phần cứng và cho phép dùng chế độ PC khi muốn thử bộ điều khiển mới mà không
   cần nạp lại firmware.
 
-### E4. Gyro theo nhiệt độ (`E4_gyro.json`)
+### E4. Gyro theo nhiệt độ (`E4_gyro.json`, bản mới `E4_gyro_HACdu.json`)
 
 - **Bàn phải cứng, không rung. Không ai chạm vào bàn trong ~6 h.**
 - **Làm gì**:

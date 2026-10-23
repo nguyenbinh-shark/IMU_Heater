@@ -1,31 +1,92 @@
 {
-  "refreshed_utc": "2026-10-22T18:00:09.538377+00:00",
+  "refreshed_utc": "2026-10-23T04:01:15.764120+00:00",
   "sources": {
-    "sim/results/summary.md": "a6da22b2a029daeececb64f42799307977f00128c1336dcd8ef91e24d3ad038b",
-    "sim/results/tuned_params.json": "d04fcee6f0c825adf895eef8f27a0c481125a1dce69f4ce9bc51bf8f9d0b0743",
-    "sim/results/paper/fig_ctrl_surfaces.pdf": "46ce074a5934c4171675fea3129dcfcdbeed378ef6225eaabc9711bf92a6fe48",
-    "data/identified/20261022_231653/fig3_validation.pdf": "04db3bda1b8bb6bdca7754b8d6a9d6b61019f05d70f841360c7f239484e46a86",
-    "sim/results/figures/airflow.png": "28a0b5df5c7a953d12d7ecc2ff7aa0c6403833117bb613331dbd88d8972f33f6"
+    "sim/results/pure_pi4h_fc/metrics_montecarlo.csv": "6e35a085de06213108378d393594f3bbf5c9acd80d967baeb696cd1863f5dccd",
+    "sim/results/pure_pi4h_fc/metrics_nominal.csv": "c6378af9d6eeb5e8be1270371a6657f8cb57a84dc96d91a23166360965819235",
+    "sim/results/pure_pi4h_fc/tuned_params.json": "0f6137751bf552bbf13da8e353e1ee3c7843b218d3f2ff73e163bab23b06eb9a",
+    "sim/results/pure_pi4h_fc/summary.md": "6dcba546628c735a00ebcd9fa2813d3155b90a6b067988d1b80a2823fde3f868",
+    "paper/notes/snapshot/metrics_montecarlo.csv": "6e35a085de06213108378d393594f3bbf5c9acd80d967baeb696cd1863f5dccd",
+    "paper/notes/snapshot/metrics_nominal.csv": "c6378af9d6eeb5e8be1270371a6657f8cb57a84dc96d91a23166360965819235",
+    "paper/notes/snapshot/summary.md": "6dcba546628c735a00ebcd9fa2813d3155b90a6b067988d1b80a2823fde3f868",
+    "paper/notes/snapshot/tuned_params.json": "0f6137751bf552bbf13da8e353e1ee3c7843b218d3f2ff73e163bab23b06eb9a",
+    "paper/generated/fig_responses.pdf": "ac5cebdef2f0411d4b52dc478f9ce473b149f85d2223e7799bcdf6581eebffcc",
+    "paper/generated/fig_responses_ff.pdf": "781c31f1646f4d8b279abc1dd1df898c3a17e6e4e8b33b57c9edef2f9b8021dd",
+    "paper/generated/fig_selected_surfaces.pdf": "ff08b593016cc03e9125ba2a4cbc9736d3f5d23424ccc257f050aa07c61c2699",
+    "paper/generated/selected_montecarlo.csv": "141c8a82a3f3a0c4e9441249e0eb23a7cd79d84cde3ff54cebcf23a1b5fe1c00",
+    "paper/generated/selected_nominal.csv": "d8f2042167a9faeaaf684e9290ae60a6896b6bebd90074e6a9684d33cf3246c2",
+    "paper/generated/macros.tex": "b441fb1d16493fe170f734767539afcc011d3a8523b1623358bd3348e8231274",
+    "paper/generated/tab_mc_pooled.tex": "d13b8a2865c441e6aa840489194938e2b006eb3b8294fe80146b76b94f9a90f4",
+    "paper/generated/tab_mc_test.tex": "6ff23f73f379b40166d4a9fa02d2dbd4f7ea2a4580ff4f65d660680b37190a10",
+    "paper/generated/tab_mc_train.tex": "1a059f48e37877193e0f868179111d239452f3eae0b81a6fcde50ce2fc1ac79a",
+    "paper/generated/tab_nominal.tex": "e4c64af3e6fb356aefbe5eded4e710b78e716f244c30caca2cd4cc2507ec0bef",
+    "paper/generated/tab_tuned.tex": "b20b4d52f6c4ad4b966d612f363f4aba9e1714550a3c2f213f88968ca5cf84c6",
+    "data/identified/20261022_231653/fig3_validation.pdf": "04db3bda1b8bb6bdca7754b8d6a9d6b61019f05d70f841360c7f239484e46a86"
+  },
+  "context_sources": {
+    "sim/controllers.py": "e3ac57d658319f19f02da862b7fb6443986069ba5fe8057f96dd0c6e021b5dec",
+    "sim/plant.py": "f03e69d10b731c28142c1148c8c1293393898e58c94b94e562617adef7c63c8a",
+    "sim/sim.py": "0ef7e80e12ff9f4da390d1192e2378838f0c9b09633c65d815aff20231a912d9",
+    "sim/scenarios.py": "a701639370afe07528ecc856a9ef84043db8eaf3a76dfac51edf8592496cdaf7",
+    "sim/tune.py": "c9347dbee8df7896f64906d8bd3f221921778abd7d547b0002f6f4b13468474c",
+    "sim/evaluate.py": "cacf1e2456e7f7db34803a46815c6beb52be647b18b72b68b7f759bbd2f09069",
+    "data/identified/20261022_231653/identified_params.json": "4936023f93b97314fc273dc5639befbb886cf5b53b749efe7590e4bc9ae24c0c",
+    "data/heat/20261022_195804/metrics.json": "eb34e42d1c238355382684186dacfc020a9920494328e40bb090ecd1e02dc76d"
+  },
+  "selected_configurations": {
+    "PI": [
+      "PI",
+      "PI"
+    ],
+    "PI+FF": [
+      "PIFF",
+      "PI+FF"
+    ],
+    "HACpure": [
+      "HACU",
+      "HAC-$u$"
+    ],
+    "HACpure+FF": [
+      "HACUFF",
+      "HAC-$u$+FF"
+    ],
+    "HACpurePI4H": [
+      "HACDU",
+      "HAC-$\\Delta u$"
+    ],
+    "HACpurePI4H+FF": [
+      "HACDUFF",
+      "HAC-$\\Delta u$+FF"
+    ],
+    "FuzzypurePI4H": [
+      "FCDU",
+      "FC-$\\Delta u$"
+    ],
+    "FuzzypurePI4H+FF": [
+      "FCDUFF",
+      "FC-$\\Delta u$+FF"
+    ]
   },
   "simulation_evals": 3050,
   "simulation_controller_dimensions": {
     "PI": 2,
     "PI+FF": 2,
-    "Fuzzy": 7,
-    "Fuzzy+FF": 7,
-    "HAC": 7,
-    "HAC+FF": 7
+    "HACpure": 6,
+    "HACpure+FF": 6,
+    "HACpurePI4H": 9,
+    "HACpurePI4H+FF": 9,
+    "FuzzypurePI4H": 9,
+    "FuzzypurePI4H+FF": 9
   },
-  "status": "Frozen preliminary snapshot preceding the independent fitted-sensor-delay revision. Later source-context changes are disclosed separately.",
-  "context_sources": {
-    "docs/01_phan_cung.md": "aef3428979e8f1280e8afd56fb230a30bf8fba6fb0fb61c71473633cb616bd95",
-    "docs/02_giao_thuc_uart.md": "aee294ae179641e85f52af0783f2642a6b31251e1a9238f043da516a869012c3",
-    "docs/03_quy_trinh_thi_nghiem.md": "f6e464fed944ee5aabb0085264cbae2b0c573607c14e1c3c674fb29ef80dc659",
-    "sim/controllers.py": "01ae03de1c9eaebd19475774269597c458ec0e71d01df10ad2dbc9e62503adc4",
-    "sim/sim.py": "a91869cdd18713a3bf0c603db87b370bffd1d3d36cde0cbc6242482bb29d8af9",
-    "data/identified/20261022_231653/report.md": "e7cf8978d99cd6c930431e7af9b13b89832815a4d326a9ebe4274011b404bf35",
-    "data/heat/20261022_195804/metrics.json": "eb34e42d1c238355382684186dacfc020a9920494328e40bb090ecd1e02dc76d",
-    "sim/plant.py": "82fb9a054f784a759892ca0179661cd654fa9d6e160214e3d76e41a48967bc01"
+  "nominal_replay": {
+    "cases": 56,
+    "all_metrics_match": true,
+    "training_costs_match": true
   },
-  "context_source_note": "Pre-revision code hashes from the captured baseline; no archived source checkout is implied. Frozen numerical results precede the fitted-delay rerun."
+  "montecarlo": {
+    "plants": 30,
+    "scenarios": 7,
+    "rows_per_configuration": 210,
+    "recomputed_from_saved_csv": true
+  },
+  "status": "Preliminary identified-plant simulation; hardware comparison remains pending."
 }

@@ -23,6 +23,8 @@ và không có bù áp pin (FF).
 4. [docs/07_mo_hinh_nhiet_de_hieu.md](docs/07_mo_hinh_nhiet_de_hieu.md): mô hình nhiệt giải thích cho người không chuyên, câu hỏi phản biện, đoạn văn mẫu.
 5. [docs/08_y_tuong_bai_bao.md](docs/08_y_tuong_bai_bao.md): ý tưởng bài báo (HAC), bằng chứng còn thiếu, đánh giá tầm tạp chí.
 6. [docs/09_bao_cao_dem_23_10.md](docs/09_bao_cao_dem_23_10.md): so sánh chỉ bộ điều khiển (không boost), hàm chi phí, Pareto, chạy E3 qua ST-Link.
+7. [docs/10_E3a_phan_tich_dinh_truoc.md](docs/10_E3a_phan_tich_dinh_truoc.md): E3a bốn họ, chỉ tiêu và cách so sánh định trước, nhật ký sự cố.
+8. [docs/11_ban_giao_23_10.md](docs/11_ban_giao_23_10.md): bàn giao việc dở dang, chép gì sang máy khác, lệnh chạy tiếp.
 4. [sim/README.md](sim/README.md): mô hình, bộ điều khiển, quy trình so sánh công bằng.
 
 ## Bắt đầu nhanh

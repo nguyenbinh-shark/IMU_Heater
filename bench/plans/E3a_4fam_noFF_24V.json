@@ -1,0 +1,52 @@
+{
+  "name": "E3a_4fam_noFF_24V",
+  "description": "E3a sua lai (23/10): PI, HAC-du (HACpurePI4H), FC-du (FuzzypurePI4H), HAC-u co ban (HACpure), ban khong FF, tham so dong bang trong tuned_file. Khoi dong tu u = 0, BOOST tat. Khong co quat nen khong co nhieu gio: 900 s nhu kich ban cold_start_25 mo phong.",
+  "operator_check": "Nguon ban 24 V co dinh. Khong co quat. Board dung yen, khong che dao IMU. Phong dieu hoa 26 C.",
+  "expect_vbat": 24.0,
+  "r_heater_ohm": 47.1,
+  "tuned_file": "sim/results/pure_pi4h_fc/tuned_params.json",
+  "setup": [
+    "BOOST 0"
+  ],
+  "repeats": 5,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60,
+    "ref_window_s": 600
+  },
+  "runs": [
+    {
+      "id": "PI",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "PI"
+    },
+    {
+      "id": "HACpurePI4H",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpurePI4H"
+    },
+    {
+      "id": "FuzzypurePI4H",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "FuzzypurePI4H"
+    },
+    {
+      "id": "HACpure",
+      "mode": "CTRL",
+      "sp": 40.0,
+      "duration_s": 900,
+      "tuned": "HACpure"
+    }
+  ]
+}

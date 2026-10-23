@@ -71,7 +71,7 @@ class PIController(Controller):
     params: [log10 Kp (1/K), log10 Ti (s)]"""
 
     name = "PI"
-    bounds = [(-2.0, 1.0), (0.5, 3.0)]
+    bounds = [(-3.0, 1.0), (0.0, 3.5)]
 
     def __init__(self, params):
         self.kp, self.ti = 10 ** params[0], 10 ** params[1]
@@ -131,11 +131,19 @@ class _IncrementalRuleController(Controller):
         return self.u
 
 
-_RULE = np.clip(np.add.outer(np.arange(-3, 4), np.arange(-3, 4)), -3, 3) + 3  # label index 0..6
+def _rule_table(n):
+    """MacVicar-Whelan table for n labels: output label = sat(i + j), indices from the middle."""
+    m = (n - 1) // 2
+    k = np.arange(-m, m + 1)
+    return np.clip(np.add.outer(k, k), -m, m) + m
 
 
-def _power_centers(gamma: float):
-    k = np.arange(-3, 4) / 3.0
+_RULE = _rule_table(7)  # label index 0..6
+
+
+def _power_centers(gamma: float, n: int = 7):
+    m = (n - 1) // 2
+    k = np.arange(-m, m + 1) / m
     return np.sign(k) * np.abs(k) ** gamma
 
 
@@ -167,7 +175,7 @@ class FuzzyMamdaniPI(_IncrementalRuleController):
     theta = 0.5, symmetric)."""
 
     name = "Fuzzy"
-    bounds = [(-1.0, 1.5), (0.0, 3.0), (-3.0, -0.5), (0.4, 2.5), (0.4, 2.5), (0.15, 0.85), (0.15, 0.85)]
+    bounds = [(-2.0, 1.5), (-2.0, 3.0), (-3.0, 0.0), (0.25, 3.0), (0.25, 3.0), (0.05, 0.95), (0.05, 0.95)]
     N_UNIVERSE = 201
 
     def __init__(self, params):
@@ -184,7 +192,7 @@ class FuzzyMamdaniPI(_IncrementalRuleController):
     @staticmethod
     def _out_mf(z, c, k):
         left = c[k - 1] if k > 0 else c[k] - 1e-9
-        right = c[k + 1] if k < 6 else c[k] + 1e-9
+        right = c[k + 1] if k < len(c) - 1 else c[k] + 1e-9
         rise = np.clip((z - left) / (c[k] - left), 0, 1)
         fall = np.clip((right - z) / (right - c[k]), 0, 1)
         return np.minimum(rise, fall)
@@ -221,6 +229,61 @@ def hedge_semantics(theta: float, alpha: float):
     ])
 
 
+def hedge_semantics_deep(theta: float, alpha: float, depth: int):
+    """Semantic values of every label with up to `depth` hedges, sorted:
+    2 (2^(depth+1) - 1) + 1 labels (depth 1: the 7 of hedge_semantics).
+
+    Each term x owns a fuzziness interval of length fm(x) (fm(c-) = theta,
+    fm(h x) = mu(h) fm(x)); its two children L x and V x split it, and v(x)
+    is the split point. V strengthens and L weakens whatever term it acts on,
+    so below v(x) lies the child that moves towards W for a term that increases
+    away from W (L x), or the one that moves away from W otherwise (V x). That
+    puts the lower child of any term at alpha (if the term grows upwards) or
+    beta of its interval, and makes the lower child a "decreasing" term and the
+    upper child an "increasing" one."""
+    beta = 1.0 - alpha
+
+    def node(left, length, up, d):
+        low = (alpha if up else beta) * length
+        v = left + low
+        if d == 0:
+            return [v]
+        return node(left, low, False, d - 1) + [v] + node(v, length - low, True, d - 1)
+
+    return np.array(node(0.0, theta, False, depth) + [theta] + node(theta, 1.0 - theta, True, depth))
+
+
+def hedge_semantics4(theta: float, a: float, rho_n: float, rho_p: float, depth: int = 1):
+    """Semantic values with four hedges, H- = {L, P} (Little, Possibly) and
+    H+ = {M, V} (More, Very): mu(L) = a rho_n, mu(P) = a (1 - rho_n),
+    mu(V) = (1 - a) rho_p, mu(M) = (1 - a)(1 - rho_p), summing to 1.
+
+    As in hedge_semantics_deep, a term's fuzziness interval is split by its value
+    into the negative-hedge block (length a fm(x)) and the positive one
+    (1 - a); within a block the stronger hedge lies further from the term:
+    for a term growing away from W, L x < P x < x < M x < V x, mirrored otherwise.
+    With mu(P) = mu(M) = 0 this is the two-hedge algebra. Depth 1: 11 labels."""
+    b = 1.0 - a
+    mu = {"L": a * rho_n, "P": a * (1.0 - rho_n), "M": b * (1.0 - rho_p), "V": b * rho_p}
+
+    def node(left, length, up, d):
+        v = left + (a if up else b) * length
+        if d == 0:
+            return [v]
+        lower, upper = (("L", "P"), ("M", "V")) if up else (("V", "M"), ("P", "L"))
+        out, pos = [], left
+        for h in lower:
+            out += node(pos, mu[h] * length, False, d - 1)
+            pos += mu[h] * length
+        out.append(v)
+        for h in upper:
+            out += node(pos, mu[h] * length, True, d - 1)
+            pos += mu[h] * length
+        return out
+
+    return np.array(node(0.0, theta, False, depth) + [theta] + node(theta, 1.0 - theta, True, depth))
+
+
 class HACPI(_IncrementalRuleController):
     """Hedge-algebra controller: inputs mapped linearly to [0, 1] with zero on
     W = theta_in, rule table quantified to a semantic surface, output by
@@ -230,7 +293,7 @@ class HACPI(_IncrementalRuleController):
     the negative generator, so theta != 0.5 makes the two sides unequal."""
 
     name = "HAC"
-    bounds = [(-1.0, 1.5), (0.0, 3.0), (-3.0, -0.5), (0.05, 0.95), (0.05, 0.95), (0.15, 0.85), (0.15, 0.85)]
+    bounds = [(-2.0, 1.5), (-2.0, 3.0), (-3.0, 0.0), (0.02, 0.98), (0.02, 0.98), (0.05, 0.95), (0.05, 0.95)]
 
     def __init__(self, params):
         super().__init__(params)
@@ -239,16 +302,255 @@ class HACPI(_IncrementalRuleController):
 
     def infer(self, en, dn):
         g = self.s_in
-        xe = min(max(self.th_in + en / 2, g[0]), g[-1])
-        xd = min(max(self.th_in + dn / 2, g[0]), g[-1])
-        i = min(int(np.searchsorted(g, xe) - 1), 5) if xe > g[0] else 0
-        j = min(int(np.searchsorted(g, xd) - 1), 5) if xd > g[0] else 0
-        wi = (xe - g[i]) / (g[i + 1] - g[i])
-        wj = (xd - g[j]) / (g[j + 1] - g[j])
-        s = self.surface
-        y = ((1 - wi) * (1 - wj) * s[i, j] + wi * (1 - wj) * s[i + 1, j]
-             + (1 - wi) * wj * s[i, j + 1] + wi * wj * s[i + 1, j + 1])
+        y = _bilinear(g, g, self.surface, self.th_in + en / 2, self.th_in + dn / 2)
         return 2.0 * (y - self.th_out)
 
 
-TUNABLE = {"PI": PIController, "Fuzzy": FuzzyMamdaniPI, "HAC": HACPI}
+def _bilinear(ge, gd, s, xe, xd):
+    """Bilinear interpolation of the n x n surface s on the node grid (ge, gd);
+    inputs beyond the end nodes are held at them."""
+    xe = min(max(xe, ge[0]), ge[-1])
+    xd = min(max(xd, gd[0]), gd[-1])
+    i = min(int(np.searchsorted(ge, xe) - 1), len(ge) - 2) if xe > ge[0] else 0
+    j = min(int(np.searchsorted(gd, xd) - 1), len(gd) - 2) if xd > gd[0] else 0
+    wi = (xe - ge[i]) / (ge[i + 1] - ge[i])
+    wj = (xd - gd[j]) / (gd[j + 1] - gd[j])
+    return ((1 - wi) * (1 - wj) * s[i, j] + wi * (1 - wj) * s[i + 1, j]
+            + (1 - wi) * wj * s[i, j + 1] + wi * wj * s[i + 1, j + 1])
+
+
+class _PureRuleController(Controller):
+    """Positional, gain-free ("pure") rule controller: u = f(e, de/dt).
+
+    The error and its rate enter through FIXED physical reference domains,
+    e in [-E_RANGE, E_RANGE] K and de/dt in [-D_RANGE, D_RANGE] K/s, mapped
+    linearly onto [0, 1]; the output on [0, 1] IS u. Nothing scales the signals,
+    so tuning can only reshape each variable's partition, i.e. the control
+    surface (6 parameters, a pair per variable). There is no integral action:
+    a load change (air, ambient) leaves a steady offset."""
+
+    E_RANGE = 15.0   # K: a cold start at 25 degC to 40 degC
+    D_RANGE = 3.0    # K/s: about the fastest rise at the power cap
+
+    def __init__(self, params):
+        self.rate = RateEstimator()
+
+    def reset(self, setpoint):
+        super().reset(setpoint)
+        self.rate.reset()
+        self.u = 0.0
+
+    def update(self, y, new_sample):
+        if not new_sample:
+            return self.u
+        e = self.sp - y
+        de = -self.rate.update(y)  # d(sp - y)/dt
+        xe = min(max((e + self.E_RANGE) / (2.0 * self.E_RANGE), 0.0), 1.0)
+        xd = min(max((de + self.D_RANGE) / (2.0 * self.D_RANGE), 0.0), 1.0)
+        self.u = min(max(self.infer(xe, xd), 0.0), 1.0)
+        return self.u
+
+
+class HACPure(_PureRuleController):
+    """Pure HAC: each of e, de/dt and u has its own hedge algebra, theta = fm(c-)
+    places W and alpha = mu(L) spreads the hedged labels. The same 7 x 7 rule
+    table, quantified to a semantic surface, bilinear interpolation.
+    params: [theta_e, alpha_e, theta_d, alpha_d, theta_u, alpha_u]"""
+
+    name = "HACpure"
+    bounds = [(0.05, 0.95), (0.02, 0.98)] * 3
+
+    def __init__(self, params):
+        super().__init__(params)
+        self.s_e = hedge_semantics(params[0], params[1])
+        self.s_d = hedge_semantics(params[2], params[3])
+        self.surface = hedge_semantics(params[4], params[5])[_RULE]
+
+    def infer(self, xe, xd):
+        return _bilinear(self.s_e, self.s_d, self.surface, xe, xd)
+
+
+def _warp(c, theta):
+    """Centres on [-1, 1] with the middle one moved to 2 theta - 1 and the ends kept,
+    as theta places W in HAC; returned on [0, 1]."""
+    z0 = 2.0 * theta - 1.0
+    return (np.where(c < 0, z0 + c * (1.0 + z0), z0 + c * (1.0 - z0)) + 1.0) / 2.0
+
+
+class FuzzyPure(_PureRuleController):
+    """Pure Mamdani FC, the counterpart of HACPure: fixed domains, the same rule
+    table, triangular partitions whose middle label sits at theta and whose
+    labels gather towards it for gamma > 1; min/max, centroid on [0, 1] = u.
+    params: [theta_e, gamma_e, theta_d, gamma_d, theta_u, gamma_u]"""
+
+    name = "Fuzzypure"
+    bounds = [(0.05, 0.95), (0.25, 3.0)] * 3
+    N_UNIVERSE = 201
+
+    def __init__(self, params):
+        super().__init__(params)
+        self.c_e = _warp(_power_centers(params[1]), params[0])
+        self.c_d = _warp(_power_centers(params[3]), params[2])
+        c_u = _warp(_power_centers(params[5]), params[4])
+        self.z = np.linspace(0.0, 1.0, self.N_UNIVERSE)
+        self.out_mf = np.array([FuzzyMamdaniPI._out_mf(self.z, c_u, k) for k in range(7)])
+
+    def infer(self, xe, xd):
+        fire = np.minimum.outer(_tri_memberships(xe, self.c_e), _tri_memberships(xd, self.c_d))
+        strength = np.zeros(7)
+        np.maximum.at(strength, _RULE.ravel(), fire.ravel())
+        agg = np.max(np.minimum(self.out_mf, strength[:, None]), axis=0)
+        s = agg.sum()
+        return float(agg @ self.z / s) if s > 0 else 0.0
+
+
+class _PurePIController(Controller):
+    """Incremental (PI-type), gain-free rule controller: u += du(e, de/dt).
+
+    Fixed physical reference domains map linearly onto [0, 1]:
+    e in [E_MIN, E_MAX] K, de/dt in [D_MIN, D_MAX] K/s, and the output [0, 1]
+    onto du in [-DU, DU] per sensor update. The domains are asymmetric because
+    the heater only heats: a cold start is a large positive error and a fast
+    rise a large negative rate, while overshoot and natural cooling stay small.
+    Zero error, zero rate and zero du sit exactly on W, so each theta is fixed
+    by its domain (theta = share of the domain below zero) and the steady state
+    is offset-free (internal model principle: the sum over updates is the
+    integrator). Only the hedges are tuned: 3 parameters, one per variable."""
+
+    E_MIN, E_MAX = -5.0, 15.0    # K
+    D_MIN, D_MAX = -3.0, 1.0     # K/s: fastest rise at the power cap, natural cooling
+    DU = 1.0                     # full power range in one update
+    TH_E = -E_MIN / (E_MAX - E_MIN)
+    TH_D = -D_MIN / (D_MAX - D_MIN)
+    TH_U = 0.5
+
+    def __init__(self, params):
+        self.rate = RateEstimator()
+
+    def reset(self, setpoint):
+        super().reset(setpoint)
+        self.rate.reset()
+        self.u = 0.0
+
+    def preload(self, u0):
+        self.u = min(max(u0, 0.0), 1.0)
+
+    def update(self, y, new_sample):
+        if not new_sample:
+            return self.u
+        e = self.sp - y
+        de = -self.rate.update(y)  # d(sp - y)/dt
+        xe = min(max((e - self.E_MIN) / (self.E_MAX - self.E_MIN), 0.0), 1.0)
+        xd = min(max((de - self.D_MIN) / (self.D_MAX - self.D_MIN), 0.0), 1.0)
+        du = self.DU * (2.0 * self.infer(xe, xd) - 1.0)
+        self.u = min(max(self.u + du, 0.0), 1.0)
+        return self.u
+
+
+class HACPurePI(_PurePIController):
+    """Pure incremental HAC. params: [alpha_e, alpha_d, alpha_u]; thetas from the
+    domains. DEPTH hedges per label: 1 gives 7 labels, 2 gives 15 (finer near W
+    with the same 3 parameters)."""
+
+    name = "HACpurePI"
+    bounds = [(0.02, 0.98)] * 3
+    DEPTH = 1
+
+    def __init__(self, params):
+        super().__init__(params)
+        self.s_e = hedge_semantics_deep(self.TH_E, params[0], self.DEPTH)
+        self.s_d = hedge_semantics_deep(self.TH_D, params[1], self.DEPTH)
+        s_u = hedge_semantics_deep(self.TH_U, params[2], self.DEPTH)
+        self.surface = s_u[_rule_table(len(s_u))]
+
+    def infer(self, xe, xd):
+        return _bilinear(self.s_e, self.s_d, self.surface, xe, xd)
+
+
+class FuzzyPurePI(_PurePIController):
+    """Pure incremental Mamdani FC, the counterpart of HACPurePI: N_LABELS label
+    centres warped so ZE sits at the domain's zero (theta), gamma gathers them
+    towards it. params: [gamma_e, gamma_d, gamma_u]"""
+
+    name = "FuzzypurePI"
+    bounds = [(0.25, 3.0)] * 3
+    N_UNIVERSE = 201
+    N_LABELS = 7
+
+    def __init__(self, params):
+        super().__init__(params)
+        n = self.N_LABELS
+        self.c_e = _warp(_power_centers(params[0], n), self.TH_E)
+        self.c_d = _warp(_power_centers(params[1], n), self.TH_D)
+        c_u = _warp(_power_centers(params[2], n), self.TH_U)
+        self.z = np.linspace(0.0, 1.0, self.N_UNIVERSE)
+        self.out_mf = np.array([FuzzyMamdaniPI._out_mf(self.z, c_u, k) for k in range(n)])
+        self.rule = _rule_table(n)
+
+    def infer(self, xe, xd):
+        fire = np.minimum.outer(_tri_memberships(xe, self.c_e), _tri_memberships(xd, self.c_d))
+        strength = np.zeros(self.N_LABELS)
+        np.maximum.at(strength, self.rule.ravel(), fire.ravel())
+        agg = np.max(np.minimum(self.out_mf, strength[:, None]), axis=0)
+        s = agg.sum()
+        return float(agg @ self.z / s) if s > 0 else 0.0
+
+
+class HACPurePI15(HACPurePI):
+    """HACPurePI with two hedge levels: 15 labels per variable."""
+    name = "HACpurePI15"
+    DEPTH = 2
+
+
+class HACPurePI4H(_PurePIController):
+    """Pure incremental HAC with four hedges (L, P | M, V), one hedge level:
+    11 labels per variable, spacing free to grow away from W (fine near the
+    setpoint, coarse far from it) instead of one alpha per variable.
+    params: [a, rho_n, rho_p] for e, de/dt and du in turn (9); thetas from the domains."""
+
+    name = "HACpurePI4H"
+    bounds = [(0.02, 0.98)] * 9
+
+    def __init__(self, params):
+        super().__init__(params)
+        self.s_e = hedge_semantics4(self.TH_E, *params[0:3])
+        self.s_d = hedge_semantics4(self.TH_D, *params[3:6])
+        s_u = hedge_semantics4(self.TH_U, *params[6:9])
+        self.surface = s_u[_rule_table(len(s_u))]
+
+    def infer(self, xe, xd):
+        return _bilinear(self.s_e, self.s_d, self.surface, xe, xd)
+
+
+class FuzzyPurePI15(FuzzyPurePI):
+    """FuzzyPurePI with 15 membership functions per variable."""
+    name = "FuzzypurePI15"
+    N_LABELS = 15
+
+
+class FuzzyPurePI4H(FuzzyPurePI):
+    """Mamdani counterpart of HACPurePI4H with the SAME 9 parameters: its 11 label
+    centres per variable are the four-hedge semantic values, so FC and HAC share
+    partition, rule table and domains and differ only in the reasoning
+    (min/max/centroid against interpolation on the semantic surface)."""
+
+    name = "FuzzypurePI4H"
+    bounds = [(0.02, 0.98)] * 9
+    N_LABELS = 11
+
+    def __init__(self, params):
+        _PurePIController.__init__(self, params)
+        self.c_e = hedge_semantics4(self.TH_E, *params[0:3])
+        self.c_d = hedge_semantics4(self.TH_D, *params[3:6])
+        c_u = hedge_semantics4(self.TH_U, *params[6:9])
+        self.z = np.linspace(0.0, 1.0, self.N_UNIVERSE)
+        self.out_mf = np.array([FuzzyMamdaniPI._out_mf(self.z, c_u, k) for k in range(self.N_LABELS)])
+        self.rule = _rule_table(self.N_LABELS)
+
+
+# Order matters: firmware CTRL ids are 1 + the position here (bench/protocol.py).
+TUNABLE = {"PI": PIController, "Fuzzy": FuzzyMamdaniPI, "HAC": HACPI,
+           "Fuzzypure": FuzzyPure, "HACpure": HACPure,
+           "FuzzypurePI": FuzzyPurePI, "HACpurePI": HACPurePI,
+           "FuzzypurePI15": FuzzyPurePI15, "HACpurePI15": HACPurePI15,
+           "HACpurePI4H": HACPurePI4H, "FuzzypurePI4H": FuzzyPurePI4H}

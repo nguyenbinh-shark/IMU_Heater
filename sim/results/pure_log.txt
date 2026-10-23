@@ -1,0 +1,6 @@
+Fuzzypure  cost=0.5120 evals=3050 t=297.9s x=[0.507, 2.982, 0.811, 1.108, 0.409, 0.502]
+Fuzzypure+FF cost=0.5535 evals=3050 t=292.9s x=[0.514, 2.989, 0.69, 1.659, 0.48, 0.686]
+HACpure    cost=0.4916 evals=3050 t=229.4s x=[0.53, 0.09, 0.658, 0.67, 0.518, 0.847]
+HACpure+FF cost=0.5300 evals=3050 t=210.7s x=[0.52, 0.051, 0.856, 0.688, 0.558, 0.652]
+wrote results/pure\tuned_params.json
+wrote results/pure\summary.md

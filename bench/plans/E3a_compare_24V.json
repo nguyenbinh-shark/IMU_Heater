@@ -1,5 +1,7 @@
 {
   "name": "E3a_compare_24V",
+  "superseded_by": "E3a_4fam_noFF_24V.json",
+  "superseded_note": "Ho bo dieu khien cu (Vendor/Fuzzy/HAC, tham so sim/results/tuned_params.json); bai dung 4 ho moi, khong boost (23/10).",
   "description": "So sanh bo dieu khien o 24 V (FF ~ 1 nen chi chay ban +FF). Khoi dong + nhieu gio 900-1200 s.",
   "operator_check": "Nguon ban 24.0 V. Quat o vi tri danh dau.",
   "expect_vbat": 24.0,

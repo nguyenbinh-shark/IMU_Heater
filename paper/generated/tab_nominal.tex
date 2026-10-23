@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Nominal cold-start simulation without fast startup. All states initially equal ambient temperature; all commands start from zero.}
+\label{tab:nominal}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Controller & Settling (s) & Overshoot (K) & RMS (K) & Ready (s) & $A_u$ \\
+\midrule
+PI & \SimNomPISettle & \SimNomPIOvershoot & \SimNomPIRms & \SimNomPIReady & \SimNomPIUtv \\
+PI+FF & \SimNomPIFFSettle & \SimNomPIFFOvershoot & \SimNomPIFFRms & \SimNomPIFFReady & \SimNomPIFFUtv \\
+HAC-$u$ & \SimNomHACUSettle & \SimNomHACUOvershoot & \SimNomHACURms & \SimNomHACUReady & \SimNomHACUUtv \\
+HAC-$u$+FF & \SimNomHACUFFSettle & \SimNomHACUFFOvershoot & \SimNomHACUFFRms & \SimNomHACUFFReady & \SimNomHACUFFUtv \\
+HAC-$\Delta u$ & \SimNomHACDUSettle & \SimNomHACDUOvershoot & \SimNomHACDURms & \SimNomHACDUReady & \SimNomHACDUUtv \\
+HAC-$\Delta u$+FF & \SimNomHACDUFFSettle & \SimNomHACDUFFOvershoot & \SimNomHACDUFFRms & \SimNomHACDUFFReady & \SimNomHACDUFFUtv \\
+FC-$\Delta u$ & \SimNomFCDUSettle & \SimNomFCDUOvershoot & \SimNomFCDURms & \SimNomFCDUReady & \SimNomFCDUUtv \\
+FC-$\Delta u$+FF & \SimNomFCDUFFSettle & \SimNomFCDUFFOvershoot & \SimNomFCDUFFRms & \SimNomFCDUFFReady & \SimNomFCDUFFUtv \\
+\bottomrule
+\end{tabular}
+\end{table}

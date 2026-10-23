@@ -1,5 +1,7 @@
 {
   "name": "E3b_compare_21V",
+  "superseded_by": "E3b_4fam_21V.json",
+  "superseded_note": "Ho bo dieu khien cu (Vendor/Fuzzy/HAC, tham so sim/results/tuned_params.json); bai dung 4 ho moi, khong boost (23/10).",
   "description": "Nhu E3a o 21 V (pin gan can): co va khong co FF.",
   "operator_check": "Nguon ban 21.0 V. Quat o vi tri danh dau.",
   "expect_vbat": 21.0,

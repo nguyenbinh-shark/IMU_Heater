@@ -6,7 +6,9 @@ C_FIELDS = ["t_ms", "seq", "traw", "trig", "mode", "ctrl", "ff", "sp_mK",
             "u_ppm", "duty_cnt", "vbat_mV", "cycles"]
 
 MODES = {"IDLE": 0, "OPEN": 1, "EXT": 2, "CTRL": 3}
-CTRL_IDS = {"Vendor": 0, "PI": 1, "Fuzzy": 2, "HAC": 3}
+CTRL_IDS = {"Vendor": 0, "PI": 1, "Fuzzy": 2, "HAC": 3, "Fuzzypure": 4, "HACpure": 5,
+            "FuzzypurePI": 6, "HACpurePI": 7, "FuzzypurePI15": 8, "HACpurePI15": 9,
+            "HACpurePI4H": 10, "FuzzypurePI4H": 11}
 FAULTS = {1: "IMU", 2: "OVERTEMP", 4: "SPI", 8: "STALE_TEMP", 16: "MCU_OVERTEMP"}
 
 HEATER_ARR = 10000

@@ -1,5 +1,7 @@
 {
   "name": "E3a_both_cost_variants_24V",
+  "superseded_by": "E3a_4fam_noFF_24V.json",
+  "superseded_note": "Ho bo dieu khien cu (Vendor/Fuzzy/HAC, tham so sim/results/tuned_params.json); bai dung 4 ho moi, khong boost (23/10).",
   "description": "E3a voi ca hai bo tham so: goc (tuned_params.json) va bien the chi phi chi phat vot lo cam bien thay duoc (sim/results/os_deadband, tham so ghi thang vao day). Xem docs/09.",
   "operator_check": "Nguon ban 24.0 V. Quat o vi tri danh dau.",
   "expect_vbat": 24.0,

@@ -3,7 +3,7 @@
 
 \subsection{Available Evidence and Preliminary Plant Validation}
 \label{sec:validationresults}
-Table~\ref{tab:evidence} distinguishes measurements already recorded from numerical results and outstanding experiments. This distinction is necessary because the identification and startup records do not contain a randomized HAC--Mamdani--PI hardware comparison.
+Table~\ref{tab:evidence} distinguishes recorded measurements, completed numerical comparisons, and outstanding experiments. Identification and startup records do not contain a randomized comparison of PI, HAC-$\Delta u$, FC-$\Delta u$, and basic HAC-$u$ on hardware.
 
 \begin{table}[t]
  \centering
@@ -15,7 +15,7 @@ Table~\ref{tab:evidence} distinguishes measurements already recorded from numeri
  \midrule
  Thermal plant & Recorded heating cycles and independent-session validation; slow modes and fan gain remain provisional.\\
  Repeated startup & Recorded board session with PI holding; \BoostCycles{} completed cycles.\\
- Controller simulation & Preliminary identified-plant snapshot; \SimSnapshotEvals{} evaluations per tuned configuration and \SimSnapshotHacParams{} HAC parameters.\\
+ Controller simulation & Completed saved identified-plant comparison; four families, FF/non-FF pairs, \NumTuneEvals{} evaluations per configuration; nine parameters for each new nonlinear controller.\\
  E3a/E3b controller comparison & \TBD{Unmeasured: repeated board temperature, energy, and command activity.}\\
  Microcontroller update cost & \TBD{Unmeasured: DWT cycle-count distributions.}\\
  E3c implementation comparison & \TBD{Unmeasured: matched onboard and host runs.}\\
@@ -43,66 +43,7 @@ Each completed cycle subsequently maintained the experiment's required temperatu
 
 These results support the feasibility of a short, model-scheduled startup followed by PI holding under the recorded conditions. They do not show an HAC advantage, long-term regulation accuracy, or an invariant warm-up time across ambient conditions. The cycle protocol and threshold also differ from the asymptotic settling-time definition used in simulation. The two quantities should therefore not be merged into a single comparative performance column.
 
-\subsection{Current Tuned Simulation Snapshot}
-\label{sec:simulationresults}
-The results below use the preliminary identified plant and a frozen coherent output set. The saved metadata reports \SimSnapshotEvals{} evaluations per configuration over \SimSnapshotGenerations{} generations; Mamdani and HAC each use \SimSnapshotHacParams{} parameters, including independent input and output asymmetry. The snapshot replaces earlier symmetric-controller outputs. It precedes a separate revision adding the identified output delay and its associated retuning. The fan gain remains unmeasured and the slow thermal parameters remain weakly identified, so these are numerical findings within the stated model and perturbation distribution.
-
-\IfFileExists{generated/tab_tuned.tex}{\input{generated/tab_tuned}}{}
-
-Table~\ref{tab:nominal} reports the nominal cold-start case. The tuned controllers have the same startup-dominated settling time and overshoot in this case, while readiness and command movement differ. The repeated equality of their initial transient metrics is consistent with their shared boost sequence; it should not be presented as independent evidence of identical feedback dynamics. The manufacturer reference has a persistent offset and a much longer settling time under this scenario, but it also lacks the shared startup treatment and independent retuning.
-
-\begin{table}[t]
- \centering
- \caption{Preliminary nominal cold-start simulation. RMS is the true die-temperature error over the steady window. $A_u$ is normalized command variation per minute.}
- \label{tab:nominal}
- \begin{tabular}{lrrrrr}
- \toprule
- Configuration & Settling (s) & Overshoot (K) & RMS (K) & Ready (s) & $A_u$\\
- \midrule
- Manufacturer & \SimNomVendorSettle & \SimNomVendorOvershoot & \SimNomVendorRms & \SimNomVendorReady & \SimNomVendorUtv\\
- PI & \SimNomPISettle & \SimNomPIOvershoot & \SimNomPIRms & \SimNomPIReady & \SimNomPIUtv\\
- PI+FF & \SimNomPIFFSettle & \SimNomPIFFOvershoot & \SimNomPIFFRms & \SimNomPIFFReady & \SimNomPIFFUtv\\
- Mamdani & \SimNomFuzzySettle & \SimNomFuzzyOvershoot & \SimNomFuzzyRms & \SimNomFuzzyReady & \SimNomFuzzyUtv\\
- Mamdani+FF & \SimNomFuzzyFFSettle & \SimNomFuzzyFFOvershoot & \SimNomFuzzyFFRms & \SimNomFuzzyFFReady & \SimNomFuzzyFFUtv\\
- HAC & \SimNomHACSettle & \SimNomHACOvershoot & \SimNomHACRms & \SimNomHACReady & \SimNomHACUtv\\
- HAC+FF & \SimNomHACFFSettle & \SimNomHACFFOvershoot & \SimNomHACFFRms & \SimNomHACFFReady & \SimNomHACFFUtv\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-The pooled Monte Carlo summary is shown in Table~\ref{tab:montecarlo}. With FF enabled, the mean steady-state RMS errors of PI, Mamdani, and HAC are \SimMcPIFFRms, \SimMcFuzzyFFRms, and \SimMcHACFFRms~K, respectively. These small numerical differences are below the temperature register step and are computed from an unquantized simulated state. They do not establish corresponding hardware accuracy. The PI+FF median readiness is \SimMcPIFFReadyTime~s, compared with \SimMcFuzzyFFReadyTime~s for Mamdani+FF and \SimMcHACFFReadyTime~s for HAC+FF. The disturbance-error percentile is also smaller for PI+FF than for HAC+FF in this snapshot.
-
-\begin{table}[t]
- \centering
- \caption{Preliminary pooled Monte Carlo simulation across training and test scenarios. Ready share includes all runs; readiness time is the median among available values. Disturbance error is its \NumNinetyFive{}th percentile over applicable disturbed runs.}
- \label{tab:montecarlo}
- \begin{tabular}{lrrrrr}
- \toprule
- Configuration & Ready share & Ready (s) & Mean RMS (K) & Disturbance (K) & Mean $A_u$\\
- \midrule
- Manufacturer & \SimMcVendorReady & \SimMcVendorReadyTime & \SimMcVendorRms & \SimMcVendorDistPninetyfive & \SimMcVendorUtv\\
- PI & \SimMcPIReady & \SimMcPIReadyTime & \SimMcPIRms & \SimMcPIDistPninetyfive & \SimMcPIUtv\\
- PI+FF & \SimMcPIFFReady & \SimMcPIFFReadyTime & \SimMcPIFFRms & \SimMcPIFFDistPninetyfive & \SimMcPIFFUtv\\
- Mamdani & \SimMcFuzzyReady & \SimMcFuzzyReadyTime & \SimMcFuzzyRms & \SimMcFuzzyDistPninetyfive & \SimMcFuzzyUtv\\
- Mamdani+FF & \SimMcFuzzyFFReady & \SimMcFuzzyFFReadyTime & \SimMcFuzzyFFRms & \SimMcFuzzyFFDistPninetyfive & \SimMcFuzzyFFUtv\\
- HAC & \SimMcHACReady & \SimMcHACReadyTime & \SimMcHACRms & \SimMcHACDistPninetyfive & \SimMcHACUtv\\
- HAC+FF & \SimMcHACFFReady & \SimMcHACFFReadyTime & \SimMcHACFFRms & \SimMcHACFFDistPninetyfive & \SimMcHACFFUtv\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-There is a command-activity tradeoff. HAC+FF has a pooled mean $A_u$ of \SimMcHACFFUtv, compared with \SimMcPIFFUtv{} for PI+FF and \SimMcFuzzyFFUtv{} for Mamdani+FF. Thus the present HAC tuning moves the command less, while it does not deliver the best readiness or disturbance error. This tradeoff is compatible with a less aggressive feedback surface. Since command variation is not itself a term in Equation~\eqref{eq:cost}, these observations do not establish an optimal regulation--activity frontier. A dedicated multiobjective or constrained comparison would be required to make that claim.
-
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=\linewidth,height=\dimexpr\textheight*3/5\relax,keepaspectratio]{airflow.png}
- \caption{Preliminary simulated airflow response from the current evaluation output. The conductance change is a modeled disturbance with an unmeasured fan gain. The figure cannot substitute for E3a/E3b temperature records.}
- \label{fig:airflow}
-\end{figure}
-
-Voltage feedforward reduces the direct effect of supply changes on resistive-heater power before feedback corrects the residual error. Its benefit is therefore scenario dependent: it addresses voltage-driven power variation, not an increase in convective loss. The present results do not show that enabling FF improves every pooled metric in every controller. The low-voltage hardware comparison is needed to evaluate the implemented voltage measurement, cap, and heater map together.
-
-The temperature-based heading proxy is deliberately not reported as an observed gyroscope result. It depends on an assumed temperature coefficient, the weakly identified long thermal response, and the matched-subset availability rule. Its values can help select experimental cases, but neither a favorable nor an unfavorable ranking establishes heading performance on this board.
+\input{sections/06_simulation}
 
 \subsection{Outstanding Hardware and Computation Results}
 \label{sec:missingresults}
@@ -110,11 +51,11 @@ The primary hardware comparison and microcontroller timing results are \TBD{unme
 
 \begin{table}[t]
  \centering
- \caption{Required hardware comparison. Each cell must contain a run-level summary with uncertainty after E3; all entries are currently unmeasured. FF/non-FF pairs at reduced voltage require additional rows.}
+ \caption{Required four-family hardware comparison with frozen settings and startup disabled. Each cell must contain a run-level summary with uncertainty after E3; all entries are unmeasured. FF/non-FF pairs require separately identified configurations.}
  \label{tab:hardwarepending}
  \begin{tabular}{lcccc}
  \toprule
- Metric & Manufacturer & PI+FF & Mamdani+FF & HAC+FF\\
+ Metric & PI & HAC-$u$ & FC-$\Delta u$ & HAC-$\Delta u$\\
  \midrule
  Settling time & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\
  Steady RMS error & \TBD{TBD} & \TBD{TBD} & \TBD{TBD} & \TBD{TBD}\\

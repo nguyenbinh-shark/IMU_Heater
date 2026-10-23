@@ -165,6 +165,34 @@ Với bộ gốc, trên board FC/HAC sẽ trông **tệ hơn** PI (phần lớn 
 ngược với bảng chi phí. Với bộ biến thể, HAC đọc đúng 40,000 trong 98 % thời gian và u giật ít
 hơn PI 8 lần: khác biệt đủ lớn để E3 đo được.
 
+### 3.6. Nới biên tham số (sáng 23/10)
+
+Ở mọi lượt tune trên, gần như mọi bộ FC/HAC đều chạm **biên dưới log Kd = 0 (Kd ≥ 1 s/K)**, vài
+bộ chạm thêm log Ke ≥ −1 và γ ≥ 0,4. Đã nới biên cho cả ba bộ (bảng biên mới ghi trong
+`meta.bounds` của `tuned_params.json`, mã ở `sim/controllers.py`): log Ke −2…1,5; log Kd −2…3;
+log Ku −3…0; θ 0,05…0,95; α 0,02…0,98; γ 0,25…3; PI log Kp −3…1, log Ti 0…3,5. Tune lại, cùng
+3050 lần đánh giá: `sim/results/wide_os_deadband/` (chi phí biến thể), `sim/results/wide/` (chi
+phí gốc).
+
+Biến thể chi phí, Monte Carlo, cấu hình +FF:
+
+| | Chi phí tune | Kd | Sẵn sàng (trung vị) | RMS xác lập | Sai lệch khi nhiễu p95 | Độ giật u |
+|---|---|---|---|---|---|---|
+| PI+FF (biên cũ → mới) | 0,239 → 0,240 | — | 26 → 26 s | 0,052 → 0,052 K | 1,29 → 1,28 K | 0,145 → 0,145 |
+| FC+FF | 0,151 → 0,141 | 1,03 → 0,18 s/K | 48 → 62 s | 0,035 → 0,035 K | 1,56 → 1,28 K | 0,023 → 0,034 |
+| HAC+FF | 0,144 → **0,139** | 1,20 → 0,38 s/K | 55 → **46 s** | 0,035 → 0,035 K | 1,33 → 1,43 K | 0,036 → **0,027** |
+
+- Các cấu hình +FF không còn chạm biên nào. Kd tối ưu 0,18–0,41 s/K, dưới mức chặn cũ: biên cũ
+  đúng là đã chặn FC/HAC.
+- Lợi ích nhỏ: chi phí giảm 3–7 %. HAC+FF sẵn sàng sớm hơn 9 s (Ku lớn gấp đôi, u tăng tối đa
+  0,125 mỗi lần cập nhật thay vì 0,070, nên từ 0 lên hết công suất tối thiểu 10 s thay vì 18 s).
+  FC+FF chống nhiễu tốt lên (1,28 K, ngang PI) nhưng sẵn sàng chậm đi.
+- HAC không FF tệ đi ở Monte Carlo (sẵn sàng 87 s, RMS 0,047 K) và chạm biên mới log Ku = 0:
+  với khoảng tìm kiếm rộng hơn mà cùng ngân sách, bộ tối ưu hội tụ kém hơn ở cấu hình này.
+- Kết luận chính không đổi: FC/HAC giữ nhiệt tốt hơn và êm hơn PI, đổi lại sẵn sàng chậm hơn.
+
+Hình của bộ biên mới: `sim/results/wide_os_deadband/paper/`.
+
 ## 4. Phân tích Pareto: thời gian sẵn sàng so với chi phí
 
 Một điểm tune cho mỗi bộ không nói gì về khởi động, vì ITAE gần như không phạt pha khởi động

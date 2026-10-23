@@ -6,7 +6,7 @@ Differences from the firmware, all deliberate: one 20 ms step per telemetry
 line (the vendor loop runs at 50 Hz, not 1 kHz), the link watchdog uses
 host time so a 1 s host heartbeat still counts at any speed, and there is no
 STALE_TEMP or MCU_OVERTEMP check (the simulated register never freezes, the
-simulated MCU stays cool) and no BOOST fast start (it replies I,ERR).
+simulated MCU stays cool) and no BOOST fast start (only "BOOST 0" is acked).
 """
 import os
 import queue
@@ -131,6 +131,8 @@ class FakeRig:
                 self.faults = 0
             elif c == "VCAL":
                 pass
+            elif c == "BOOST" and t[1:] == ["0"]:
+                pass   # no fast start here, so disabling it is a no-op
             elif c == "?":
                 return self._reply("S", self.mode, self.ctrl_kind, self.ff, int(self.sp * 1000),
                                    int(self.fan * 1000), self.faults, 0, 1000000, len(self.params),

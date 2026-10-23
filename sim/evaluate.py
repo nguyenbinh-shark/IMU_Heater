@@ -27,7 +27,10 @@ RES = os.path.join(HERE, "results")
 FIG = os.path.join(RES, "figures")
 
 # Colour follows the controller in every panel; the vendor baseline is a neutral reference.
-COLORS = {"Vendor": "#8a8984", "PI": "#2a78d6", "Fuzzy": "#eb6834", "HAC": "#1baf7a"}
+COLORS = {"Vendor": "#8a8984", "PI": "#2a78d6", "Fuzzy": "#eb6834", "HAC": "#1baf7a",
+          "Fuzzypure": "#c4387a", "HACpure": "#7b52c4", "FuzzypurePI": "#b8860b", "HACpurePI": "#3a9fbf",
+          "FuzzypurePI15": "#8a6a00", "HACpurePI15": "#0f6e8f",
+          "HACpurePI4H": "#5a2a8f", "FuzzypurePI4H": "#a0522d"}
 METRIC_KEYS = ["settle_s", "overshoot_K", "ss_mean_K", "ss_rms_K", "dist_max_K",
                "dist_rms_K", "energy_Wh", "ready_s", "yaw_drift_deg", "u_tv_per_min"]
 

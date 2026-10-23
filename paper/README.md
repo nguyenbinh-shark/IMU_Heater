@@ -29,7 +29,7 @@ The exact current class interface must be checked against the downloaded templat
 ## Files and evidence
 
 - `main.tex` links the paper; `sections/` holds all prose and equations. `02_methods.tex` includes the controller, comparator, and protocol subsections so the thermal model remains one subsection.
-- `generated/macros.tex` contains numerical quantities; `generated/refresh_macros.py` and its fixed-value source maintain the macro file and tuned-parameter table. Manuscript sections should reference macros instead of copying measurement or simulation numbers.
+- `generated/macros.tex` contains numerical quantities; `generated/refresh_comparison.py` combines fixed measurements with the reviewed saved simulation, checks nominal replay and training costs, and generates tables and figures. Manuscript sections reference macros instead of copying measurement or simulation numbers. `refresh_macros.py` delegates to this same entry point.
 - `refs.bib` contains the verified bibliography. [notes/related_work.md](notes/related_work.md) records each source's access status and interpretation boundary. Full-text and abstract-only checks are distinguished there.
 - [notes/source_audit.md](notes/source_audit.md) records repository discrepancies that should not be copied into manuscript claims.
 - [TODO.md](TODO.md) lists missing evidence and author decisions. Red `\TBD{...}` text in the PDF marks unknown author declarations and unmeasured results.
@@ -37,14 +37,13 @@ The exact current class interface must be checked against the downloaded templat
 Figures are referenced directly, without altering the original artifacts, through `\graphicspath`:
 
 ```text
-../sim/results/paper/
+generated/
 ../data/identified/20261022_231653/
-../sim/results/figures/
 ```
 
-The draft includes the controller surfaces, independent-session validation, and preliminary airflow simulation. The hardware photograph, E3 trajectories, and E4 gyroscope outcomes are framed text placeholders with captions that explicitly identify missing measurements. They are not synthetic result plots.
+The draft includes newly generated controller surfaces and FF/non-FF response plots for exactly four families: PI, new HAC controlling delta-u (`HACpurePI4H`), new centroid Mamdani FC controlling delta-u (`FuzzypurePI4H`), and basic direct-command HAC (`HACpure`). Each has FF and non-FF parameters. Independent-session validation uses the existing identification figure. Hardware-photo, E3, and E4 placeholders remain explicit.
 
-The frozen coherent simulation snapshot contains 3050 evaluations per configuration, 60 generations, and seven parameters for HAC and Mamdani, including asymmetric theta. Earlier 2050-evaluation/five-parameter values are superseded and are not used for the current tables. The macro generator captures the saved summary and parameters with source metadata; it must be refreshed only from a complete coherent output set. During final review another session added a fitted sensor delay to `sim/plant.py` and `sim/sim.py` and started a new tuning job. The draft's frozen results precede that change and omit the additional delay; this limitation is visible in the manuscript. The audit reports later source-context drift separately from changes to the actual referenced numerical/figure artifacts.
+The reviewed source is `sim/results/pure_pi4h_fc/`: 3050 evaluations per configuration, 60 generations, no fast startup, 0.292896 s fitted output delay, and 0.0625 K overshoot-cost deadband. New HAC and FC have eleven terms per variable and nine independently tuned shape parameters, PI has two, and basic HAC has six. The snapshot preserves raw CSVs and tuning metadata, including inherited configurations. All 56 selected nominal cases and eight training costs match replay. Tables separately report 90 training, 120 test, and 210 pooled perturbed plant--scenario cases per configuration, recomputed from saved CSV. Refresh performs replay and redraws selected figures; it never retunes or accesses hardware.
 
 ## Claim boundaries
 
@@ -52,7 +51,7 @@ The recorded complete startup session is `data/heat/20261022_195804/metrics.json
 
 The thermal model validation is based on independent recorded sessions with fitted session offsets. Slow board parameters and fan gain are not fully identified. A legacy sample paragraph claiming that long open-loop steps already confirmed the slow pathway is not supported by the current experiment status and is excluded. Likewise, an old `sim/README.md` statement of 1 W at the heater cap conflicts with the schematic-value resistance; the paper uses approximately 0.613 W at 24 V and 5% duty with a nominal 47-ohm array, qualified as unmeasured resistance.
 
-The fresh simulation shows lower command variation for HAC+FF, while PI+FF has faster pooled readiness and smaller disturbance error. This is a preliminary tradeoff; no HAC superiority is asserted. Command variation describes normalized command movement, not PWM carrier switching rate or proven energy savings. Tiny true-state simulated RMS differences below one temperature-register step are not reported as measured accuracy.
+Non-FF new HAC has lower pooled mean RMS and command variation than the selected PI and FC, with complete readiness, while PI becomes ready sooner. FF HAC has incomplete readiness and worse pooled RMS/activity despite favorable nominal behavior. Failures remain in the success-rate denominator. Command variation describes command movement, not PWM carrier switching or proven energy savings. True-state simulation differences below a register step are not measured accuracies. Section 2.3.2 explains the incremental choice: its accumulator retains adjustable equilibrium heater power at zero error. Basic/new HAC also differ in domains and linguistic resolution, so their numerical difference does not isolate the accumulator's effect.
 
 E3a/E3b, DWT computation times, E3c, and E4 are unmeasured. Python timings are excluded from MCU efficiency claims. Sugeno interpolation can reproduce the HAC map under the specified equivalent construction, so any future computation advantage must name the centroid Mamdani comparator. The temperature-derived heading proxy is not a gyroscope measurement and uses an illustrative datasheet coefficient rather than a board calibration.
 
@@ -68,4 +67,4 @@ The completed draft audit is recorded in [notes/validation_report.md](notes/vali
 - Recheck simulation metadata, surfaces, figures, parameter table, and summary describe the same saved output set.
 - Complete the hardware and authorship items in `TODO.md`; replace placeholders only with traceable measured results.
 
-No tuning, evaluation, firmware flashing, hardware experiment, source-code modification, or git mutation is part of this drafting work.
+This revision changes only `paper/`, replays saved nominal simulations, recomputes CSV summaries, and builds the PDF. No optimizer, firmware flashing, hardware experiment, or git commit is performed. Legacy experiment plans require reconciliation with the revised four-family/no-boost hardware protocol before execution.

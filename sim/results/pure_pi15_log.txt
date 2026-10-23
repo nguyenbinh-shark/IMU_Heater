@@ -1,0 +1,8 @@
+FuzzypurePI15 cost=0.4183 evals=3050 t=264.0s x=[0.266, 0.412, 2.848]
+FuzzypurePI15+FF cost=0.2359 evals=3050 t=264.5s x=[0.256, 0.522, 2.983]
+HACpurePI15 cost=0.3150 evals=3050 t=197.0s x=[0.513, 0.385, 0.029]
+HACpurePI15+FF cost=0.2402 evals=3050 t=195.8s x=[0.527, 0.382, 0.032]
+wrote results/pure_pi15\tuned_params.json
+P:\Prj_STM32\IMU_Heater\sim\evaluate.py:189: RuntimeWarning: All-NaN slice encountered
+  f"{fmt(np.nanmedian(a['ready_s']))} | {fmt(np.nanmean(a['ss_rms_K']))} | "
+wrote results/pure_pi15\summary.md

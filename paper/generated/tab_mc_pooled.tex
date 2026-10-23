@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Pooled Monte Carlo results: 210 plant--scenario cases per configuration. Failures remain in the denominator.}
+\label{tab:mcpooled}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Controller & Settled & Ready & Ready (s) & Mean RMS (K) & Mean $A_u$ \\
+\midrule
+PI & \SimPooledPISettled & \SimPooledPIReady & \SimPooledPIReadyTime & \SimPooledPIRms & \SimPooledPIUtv \\
+PI+FF & \SimPooledPIFFSettled & \SimPooledPIFFReady & \SimPooledPIFFReadyTime & \SimPooledPIFFRms & \SimPooledPIFFUtv \\
+HAC-$u$ & \SimPooledHACUSettled & \SimPooledHACUReady & \SimPooledHACUReadyTime & \SimPooledHACURms & \SimPooledHACUUtv \\
+HAC-$u$+FF & \SimPooledHACUFFSettled & \SimPooledHACUFFReady & \SimPooledHACUFFReadyTime & \SimPooledHACUFFRms & \SimPooledHACUFFUtv \\
+HAC-$\Delta u$ & \SimPooledHACDUSettled & \SimPooledHACDUReady & \SimPooledHACDUReadyTime & \SimPooledHACDURms & \SimPooledHACDUUtv \\
+HAC-$\Delta u$+FF & \SimPooledHACDUFFSettled & \SimPooledHACDUFFReady & \SimPooledHACDUFFReadyTime & \SimPooledHACDUFFRms & \SimPooledHACDUFFUtv \\
+FC-$\Delta u$ & \SimPooledFCDUSettled & \SimPooledFCDUReady & \SimPooledFCDUReadyTime & \SimPooledFCDURms & \SimPooledFCDUUtv \\
+FC-$\Delta u$+FF & \SimPooledFCDUFFSettled & \SimPooledFCDUFFReady & \SimPooledFCDUFFReadyTime & \SimPooledFCDUFFRms & \SimPooledFCDUFFUtv \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Readiness time is the median among successful cases. RMS uses true simulated die temperature. All perturbed cases contribute to RMS and command activity.}
+\end{table}
