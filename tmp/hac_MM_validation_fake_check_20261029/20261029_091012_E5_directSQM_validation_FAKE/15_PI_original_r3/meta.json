@@ -1,0 +1,35 @@
+{
+  "run": {
+    "id": "PI_original",
+    "mode": "CTRL",
+    "ctrl": "PI",
+    "params": [
+      -1.0800136075976077,
+      1.2154866997840907
+    ],
+    "sp": 40.0,
+    "duration_s": 900,
+    "fan": 0
+  },
+  "controller": "PI",
+  "params": [
+    -1.0800136075976077,
+    1.2154866997840907
+  ],
+  "ff": 0,
+  "mode": "CTRL",
+  "plan": "E5_directSQM_validation",
+  "idle_ref": {
+    "imu_c": 30.0,
+    "mcu_c": 34.562000000000005,
+    "t_s": 663.219,
+    "window_s": 600,
+    "stable": true
+  },
+  "precondition_met": true,
+  "host_start": "2026-10-29T09:14:54.778876",
+  "status": "ok",
+  "device_t0_s": 31841.76,
+  "device_t1_s": 32754.84,
+  "host_end": "2026-10-29T09:15:03.211739"
+}

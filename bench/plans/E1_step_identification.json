@@ -9,7 +9,8 @@
     "slope_K_per_min": 0.05,
     "stable_window_s": 120,
     "max_wait_s": 3600,
-    "settle_after_fan_s": 60
+    "settle_after_fan_s": 60,
+    "ref_window_s": 600
   },
   "runs": [
     {
@@ -68,5 +69,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "r_heater_ohm": 47.1
 }

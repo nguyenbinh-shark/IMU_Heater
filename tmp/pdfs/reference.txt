@@ -1,0 +1,883 @@
+=== PAGE 1 ===
+ 
+Contents lists available at ScienceDirect
+Applied Soft Computing
+journal homepage: www.elsevier.com/locate/asoc 
+Entropy-weighted adaptive hedge algebra clustering with linguistically 
+interpretable prototypes
+Nguyen Duy Hieu a iD, Vu Nhu Lan b iD, Hoang Trong Minh c,∗ iD
+a Faculty of Natural Sciences and Technology, Tay Bac University, Son La, Viet Nam
+b Faculty of Information Technology, Dai Nam University, Ha Noi, Viet Nam
+c Posts and Telecommunications Institute of Technology, Ha Noi, Viet Nam
+H I G H L I G H T S
+• EWA-HAC couples entropy-weighted clustering with hedge-algebra semantic coordinates.
+• SQM anchoring supports direct linguistic decoding of learned cluster prototypes.
+• The fixed entropy scale yields monotone block descent with low per-fit complexity.
+• Accuracy remains competitive under three unsupervised model-selection criteria.
+A R T I C L E  I N F O
+Keywords:
+Hedge algebra
+Semantically quantifying mapping
+Interpretable clustering
+Explainable clustering
+Feature-weighted clustering
+Entropy regularization
+Linguistic prototypes
+Unsupervised learning
+A B S T R A C T
+Clustering of tabular decision-support data may require both accurate partitions and readable cluster descrip­
+tions. This paper proposes Entropy-Weighted Adaptive Hedge Algebra Clustering (EWA-HAC), which maps attributes 
+to a hedge-algebra semantic axis, learns entropy-regularized feature weights, constrains prototypes toward 
+Semantically Quantifying Mapping (SQM) anchors, and decodes the converged prototypes into linguistic terms. A 
+scale-stable entropy coefficient prevents feature-weight collapse while preserving monotone block descent under 
+a fixed objective. Across 10 UCI datasets, EWA-HAC achieves the lowest average ranks for Adjusted Rand Index 
+(ARI) and Normalized Mutual Information (NMI) under the primary Silhouette-based protocol. The Friedman test 
+is non-significant for ARI (𝑝= 0 .413) and significant for NMI (𝑝= 0 .020), while Holm-corrected pairwise NMI dif­
+ferences are significant only against EW-FCM and HDBSCAN. Alternative Calinski–Harabasz and Davies–Bouldin 
+selection criteria give similar descriptive rankings. The results support EWA-HAC as an interpretable clustering 
+framework with competitive accuracy rather than a uniformly superior clustering algorithm. 
+1 . Introduction
+In tabular decision-support problems, a clustering method is useful 
+only if the receiver can inspect not only the assigned groups but also 
+the meaning of each group. Standard 𝑘-means [1] and Fuzzy 𝐶-Means 
+(FCM) [2] produce compact numeric prototypes, but the coordinates do 
+not directly translate into linguistic descriptions. Entropy-weighted clus­
+tering reduces the effect of redundant features [3,4], yet it still operates 
+on numeric prototypes without semantic decoding.
+Hedge Algebra (HA) theory [ 5,6] provides an ordered algebraic 
+model for linguistic variables. Its Semantically Quantifying Mapping 
+(SQM) [7] maps terms such as Low, High, Little, and Very to ordered 
+points in [0,1] . Existing HA applications mainly use this semantic axis 
+in supervised, forecasting, control, or decision-making models; unsuper­
+vised multidimensional clustering still lacks a mechanism that jointly 
+learns feature relevance, optimizes semantic prototypes, and returns 
+linguistic cluster summaries.
+This paper proposes Entropy-Weighted Adaptive Hedge Algebra 
+Clustering (EWA-HAC). The method maps each feature to the HA seman­
+tic axis, learns adaptive feature weights, attracts prototypes toward SQM 
+anchors during optimization, and decodes the converged prototypes into 
+linguistic phrases. The contributions are:
+1. a scale-stable entropy-weighted objective on the HA semantic 
+axis, with a closed-form weight update and monotone alternating 
+optimization for a fixed entropy coefficient;
+∗ Corresponding author.
+ Email addresses: hieund@utb.edu.vn (N.D. Hieu), lanvu.cyber@gmail.com (V.N. Lan), hoangtrongminh@ptit.edu.vn (H.T. Minh).
+https://doi.org/10.1016/j.asoc.2026.116683
+Received 6 July 2026; Received in revised form 9 October 2026; Accepted 15 October 2026
+Applied Soft Computing Journal 204 (2027) 116683 
+Available online 16 October 2026 
+1568-4946/© 2026 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies. 
+=== PAGE 2 ===
+N.D. Hieu, V.N. Lan and H.T. Minh
+2. an SQM-anchored prototype representation that makes linguistic 
+term positions part of the clustering objective; its role is seman­
+tic regularization rather than an assumed independent gain in 
+external clustering accuracy;
+3. a desemanticization procedure that converts each converged pro­
+totype into per-feature HA terms and a quantitative fidelity check 
+that measures how closely the decoded prototype representation 
+preserves the learned partition.
+The evaluation uses ten UCI datasets, identical preprocessing, fully 
+unsupervised model selection, seed-level variability, formal ablation 
+tests, runtime and tuning-cost measurements, alternative internal se­
+lection criteria, a correlated-feature diagnostic, convergence traces, and 
+an interpretability comparison with ExKMC. The empirical claims are 
+deliberately restricted to this benchmark.
+2 . Related work
+Feature-weighted and fuzzy clustering.  Weighted 𝑘-means [ 3] and 
+entropy-weighted clustering [4] jointly learn a partition and a feature-
+weight vector by regularizing feature relevance. More recent work 
+extends feature and entropy weighting to robust high-dimensional clus­
+tering [
+8] and entropy-regularized fuzzy clustering for interval-valued 
+data [9]. These approaches improve robustness or the representation of 
+uncertainty, but their prototypes remain numerical. EWA-HAC retains 
+feature weighting on the HA semantic axis and adds SQM anchoring so 
+that prototype coordinates can be decoded into ordered linguistic terms.
+Kernel and spectral clustering.  Kernel FCM (KFCM) [ 10] replaces the 
+Euclidean metric with a kernel-induced distance, 𝑑(𝑥, 𝑣) = 1 −𝐾(𝑥, 𝑣)
+under a Gaussian kernel, thereby accommodating non-linear cluster 
+boundaries. Spectral clustering [
+11] partitions the data using the eigen­
+vectors of a graph Laplacian and is effective on non-convex structures; 
+we include it as a modern non-linear baseline.
+Density-based clustering.  HDBSCAN [ 12] extends DBSCAN to a hier­
+archy of densities, requires few hyperparameters, and can outperform 
+partitional methods when cluster densities vary; we include it as a 
+representative density-based method.
+Deep clustering. Deep embedded clustering [ 13] and subsequent meth­
+ods [14] jointly learn a latent representation and the assignment, and 
+excel on unstructured data such as images and text. Their emphasis is 
+on representation learning, but the learned embedding is opaque, so the 
+resulting prototypes admit no direct linguistic reading. Since our objec­
+tive is interpretable prototypes over tabular, feature-semantic attributes, 
+the appropriate baselines are classical and feature-weighted partitional 
+methods rather than deep encoders.
+Interpretable and explainable clustering.  Tree-based interpretable clus­
+tering explains assignments by fitting explicit feature splits [ 15]. 
+Explainable 𝑘-means/𝑘-medians and ExKMC use axis-aligned threshold 
+trees to approximate a partition [ 16,17]. Optimization-based inter­
+pretable clustering can also construct the tree jointly with the partition 
+[
+18], while fuzzy decision-tree clustering represents ambiguous bound­
+aries through fuzzy memberships and interpretable paths [ 19]. Recent 
+studies extend interpretable clustering to categorical data and multi-
+view settings [20,21], and a recent survey emphasizes that explanation 
+mechanisms in unsupervised learning remain heterogeneous and diffi­
+cult to compare directly [ 22]. A 2026 TSK fuzzy clustering framework 
+further integrates fuzzy-rule inference into the clustering process [ 23]. 
+These methods mainly explain assignments through trees, rules, tests, 
+or view-specific structures. EWA-HAC instead returns a flat linguistic 
+prototype in the original feature coordinates. Because these explana­
+tion artifacts are structurally different, the revised evaluation treats 
+fidelity as directly comparable and reports description length only in 
+each method’s native unit.
+Hedge algebra theory and applications. The fuzziness measure and SQM 
+for linear hedge algebras were developed in [ 7,24]. HA has been used 
+in fuzzy rule-based classification [ 25], linguistic time-series forecast­
+ing [ 26,27], mathematically explicit controller design for structural 
+vibration control [28], and intelligent decision support for medical diag­
+nosis integrated with picture fuzzy relations [29]. These studies confirm 
+that HA can encode ordered linguistic semantics in optimization or 
+decision models, but they do not address unsupervised multidimen­
+sional clustering with learned feature relevance and prototype-level 
+desemanticization.
+Computing with words.  Zadeh’s Computing with Words  paradigm [ 30] 
+provides the general setting for linguistic modeling, and linguistic data 
+summarization [
+31] is the closest qualitative counterpart to our pro­
+totype decoding, though it is formulated for univariate rather than 
+multivariate summaries. EWA-HAC achieves this aim quantitatively by 
+grounding each cluster description in a precise algebraic semantics.
+3 . Hedge algebra preliminaries
+We recall only the hedge-algebra machinery required by EWA-HAC; 
+the full development is given by [ 7,24]. A single linguistic variable is 
+modeled by a linear hedge algebra AX= (X, 𝐺, 𝐶, 𝐻,≤) , in which the 
+generators 𝐺= {𝑐 −, 𝑐+} define the scale (𝑐− < 𝑐 +, e.g., Low < High), the 
+constants 𝐶= {0, 𝑊 ,1}  denote the least, neutral, and greatest elements, 
+and the hedges 𝐻=𝐻 − ∪𝐻 + (negative and positive) act on terms; the 
+relation ≤ encodes their semantic order.
+Definition 1  (Fuzziness measure).A map 𝑓 𝑚∶X→[0,1]  is a fuzzi­
+ness measure provided that the generators partition the unit mass, 
+𝑓 𝑚(𝑐−) +𝑓 𝑚(𝑐 +) = 1 ; the hedges preserve mass, ∑
+ℎ∈𝐻 𝑓 𝑚(ℎ𝑥) =
+𝑓 𝑚(𝑥) for every term 𝑥; and each hedge scales mass proportionally, 
+𝑓 𝑚(ℎ𝑥) =𝜇(ℎ)𝑓 𝑚(𝑥) , where the hedge-dependent constant 𝜇(ℎ) satisfies ∑
+ℎ∈𝐻 − 𝜇(ℎ) =𝛼 , ∑
+ℎ∈𝐻 + 𝜇(ℎ) =𝛽 , and 𝛼+𝛽= 1 .
+Let 𝜃∶=𝑓 𝑚(𝑐 −). Every term 𝑥 has a fuzziness interval ℑ(𝑥)⊆[0,1]
+of length 𝑓 𝑚(𝑥), which the hedges divide into one sub-interval each; 
+their left-to-right ordering is determined by the sign Sgn(𝑥) ∈ {−1,+1} , 
+given by Sgn(𝑐−) = −1 , Sgn(𝑐+) = +1 , and Sgn(ℎ𝑥) =sign(ℎ)Sgn(𝑥)
+(a positive hedge preserves the sign, a negative one reverses it). The 
+SQM 𝜈∶X→[0,1]  assigns to 𝑥 the point within ℑ(𝑥) that separates its 
+negative-hedge mass (𝛼) from its positive-hedge mass (𝛽):
+𝜈(𝑥) =𝓁(𝑥) + [ 𝛼[Sgn(𝑥)>0] +𝛽[Sgn(𝑥)<0] ] 𝑓 𝑚(𝑥), (1)
+where 𝓁(𝑥) denotes the left endpoint of ℑ(𝑥) and [⋅] is the Iverson 
+bracket. For the generators and the neutral constant, (1) reduces to the 
+classical values
+𝜈(𝑐 −) =𝜃(1 −𝛼), 𝜈(𝑊) =𝜃, 𝜈(𝑐 +) =𝜃+𝛼(1 −𝜃), (2)
+and applying it recursively to any hedge string ℎ𝑘 ⋯ℎ 1𝑐 yields a non-
+uniform partition of [0,1]  that is finer near the generators. Table 1 lists 
+this term set up to hedge depth 2 for the canonical two-hedge algebra 
+𝐻 − = {Little}, 𝐻 + = {Very} at 𝜃=𝛼= 0.5 , the granularity being deter­
+mined jointly by (𝜃, 𝛼) and the maximum hedge depth. Desemanticization
+inverts the mapping: a value 𝑠∈ [0,1]  is decoded to the term whose 𝜈 is 
+closest to it (e.g., 0.88↦  Very High), which is precisely what converts a 
+numeric prototype into a linguistic summary.
+4 . Proposed method: EWA-HAC
+4.1 . Semantization onto the HA semantic axis
+Let 𝑋= {𝑥 𝑖}𝑁
+𝑖=1 ⊂ℝ 𝐹 . Following standard practice in HA-based 
+models, each feature 𝑗 is mapped linearly onto the semantic axis [0,1] ,
+𝑆𝑖𝑗 =
+𝑥𝑖𝑗 − min𝑖 𝑥𝑖𝑗
+max𝑖 𝑥𝑖𝑗 − min𝑖 𝑥𝑖𝑗
+∈ [0,1], (3)
+Applied Soft Computing 204 (2027) 116683 
+2 
+=== PAGE 3 ===
+N.D. Hieu, V.N. Lan and H.T. Minh
+Table 1 
+Complete SQM term set up to hedge depth 2 for the canonical 
+two-hedge algebra 𝐻 − = {Little}, 𝐻 + = {Very} with 𝜽=𝜶= 𝟎.𝟓 , 
+sorted by 𝜈. The neutral constant is 𝜈(𝑊) =𝜃= 0.5 .
+Term 𝜈 Term 𝜈
+Very Very Low 0.0625 Very Little High 0.5625
+Very Low 0.1250 Little High 0.6250
+Little Very Low 0.1875 Little Little High 0.6875
+Low 0.2500 High 0.7500
+Little Little Low 0.3125 Little Very High 0.8125
+Little Low 0.3750 Very High 0.8750
+Very Little Low 0.4375 Very Very High 0.9375
+so that 𝑆∈ [0,1] 𝑁×𝐹  lies within the interval over which the SQM de­
+fines its linguistic partition.1 Eq. (3) uses dataset-wide min/max for the 
+unsupervised benchmark; in deployment, the same statistics should be 
+fixed from training data and applied with clipping. The HA contribution 
+is the semantic structure placed on this normalized axis: SQM anchors, 
+prototype regularization toward those anchors, and inverse decoding 
+into linguistic phrases.
+4.2 . Objective function
+Given a crisp partition Π = {𝐶 𝑘}𝐾
+𝑘=1, semantic prototypes 𝑆𝐶=
+{𝑆𝐶𝑘}⊂[0,1] 𝐹 , feature weights 𝐰= (𝑤 1,…, 𝑤 𝐹 ) on the probability 
+simplex (∑
+𝑗 𝑤𝑗 = 1, 𝑤𝑗 ≥0 ), and the SQM value set V= {𝜈(𝑡) ∶𝑡∈T}
+taken at decode depth, EWA-HAC minimizes
+𝐽(Π, 𝑆𝐶,𝐰) =
+𝐾∑
+𝑘=1
+∑
+𝑖∈𝐶𝑘
+𝐹∑
+𝑗=1
+𝑤𝑗 (𝑆𝑖𝑗 −𝑆𝐶 𝑘𝑗 )2
+⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟
+weighted semantic dispersion
++𝑔
+𝐹∑
+𝑗=1
+𝑤𝑗 ln𝑤 𝑗
+⏟ ⏞⏞⏞⏞⏞⏞ ⏟ ⏞⏞⏞⏞⏞⏞ ⏟
+entropy regularizer
++𝜆
+𝐾∑
+𝑘=1
+𝐹∑
+𝑗=1
+min
+𝜈∈V
+(𝑆𝐶𝑘𝑗 −𝜈) 2
+⏟ ⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞ ⏟ ⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞ ⏟
+SQM regularizer
+, (4)
+where 𝑔 >0  governs the spread of the weights and 𝜆≥0  governs 
+the strength of attraction toward SQM term positions. The first term fa­
+vors clusters that are compact under the weighted semantic metric; the 
+second discourages weight collapse; the third—which standard entropy-
+weighted 
+𝑘-means omits—incorporates the HA into the objective by 
+penalizing prototypes far from any meaningful term position. For 𝜆= 0 , 
+the objective reduces to entropy-weighted 𝑘-means on the semantic axis.
+4.3 . Alternating optimization and the weight update
+We minimize (4) through three alternating block updates.
+Assignment. With 𝑆𝐶,𝐰  fixed, each point is assigned to the near­
+est prototype with respect to the weighted semantic distance, 𝑘⋆(𝑖) =
+argmin 𝑘
+∑
+𝑗 𝑤𝑗 (𝑆𝑖𝑗 −𝑆𝐶 𝑘𝑗 )2.
+Prototype update.Because the SQM term in ( 4) is a pointwise min­
+imum over V, it is non-differentiable along the Voronoi boundaries 
+separating adjacent anchors. For fixed Π,𝐰 , we therefore minimize 
+a majorizing surrogate in which the nearest SQM anchor 𝜈⋆
+𝑘𝑗 =
+argmin 𝜈∈V |𝑆𝐶 prev
+𝑘𝑗 −𝜈|  is held fixed at its previous value; this surrogate 
+is strictly convex and yields the closed-form weighted average
+𝑆𝐶𝑘𝑗 =
+𝑤𝑗 𝑛𝑘 ̄𝑆𝑘𝑗 +𝜆 𝜈 ⋆
+𝑘𝑗
+𝑤𝑗 𝑛𝑘 +𝜆 , (5)
+where 𝑛𝑘 =|𝐶 𝑘| and ̄𝑆𝑘𝑗 = 1
+𝑛𝑘
+∑
+𝑖∈𝐶𝑘 𝑆𝑖𝑗 is the per-feature cluster mean. 
+For 𝜆= 0 , (5) reduces to the semantic mean, whereas for 𝜆 >0  it forms 
+1 If max𝑖 𝑥𝑖𝑗 = min 𝑖 𝑥𝑖𝑗, the denominator is set to 1 and the constant feature is 
+mapped to the neutral value 0.5.
+a weighted combination of the data-driven mean and the nearest mean­
+ingful term position, so that prototypes remain within the HA semantic 
+structure. Proposition 1 makes precise the magnitude of this anchoring 
+displacement.
+Proposition 1  (Prototype displacement under SQM anchoring).
+Fix a partition and weights. The prototype (5) satisfies
+||
+|𝑆𝐶𝑘𝑗 − ̄𝑆𝑘𝑗
+|
+|
+| = 𝜆
+𝑤𝑗 𝑛𝑘 +𝜆
+|
+|
+|𝜈⋆
+𝑘𝑗 − ̄𝑆𝑘𝑗
+|
+|
+|
+≤ 𝜆
+𝑤𝑗 𝑛𝑘 +𝜆 Δmax,
+(6)
+where Δmax = max 𝜈,𝜈 ′∈V |𝜈−𝜈 ′|≤1  is the span of the SQM anchors. The 
+displacement grows with 𝜆, tends to zero as 𝜆→0 , and is attenuated by the 
+effective mass 𝑤𝑗 𝑛𝑘: coordinates with large population and weight are dis­
+placed only slightly, whereas sparse or low-weight coordinates are displaced 
+more substantially.
+Proof. Subtracting ̄𝑆𝑘𝑗 from (5) gives 𝑆𝐶𝑘𝑗 − ̄𝑆𝑘𝑗 =𝜆(𝜈 ⋆
+𝑘𝑗 − ̄𝑆𝑘𝑗 )∕(𝑤𝑗 𝑛𝑘 +
+𝜆); the equality follows by taking absolute values, and the inequality 
+follows from |𝜈⋆
+𝑘𝑗 − ̄𝑆𝑘𝑗 |≤Δ max. The factor 𝜆∕(𝑤𝑗 𝑛𝑘 +𝜆)  is increasing in 
+𝜆 and decreasing in 𝑤𝑗 𝑛𝑘. □
+Weight update.  Let 𝐷𝑗 = ∑
+𝑘
+∑
+𝑖∈𝐶𝑘 (𝑆𝑖𝑗 −𝑆𝐶 𝑘𝑗 )2 denote the per-
+feature dispersion. Minimizing the first two terms of (4) over 𝐰 subject to ∑
+𝑗 𝑤𝑗 = 1 via the Lagrangian L= ∑
+𝑗 𝑤𝑗 𝐷𝑗 +𝑔 ∑
+𝑗 𝑤𝑗 ln𝑤 𝑗 +𝜇( ∑
+𝑗 𝑤𝑗 − 1)
+yields 𝜕L∕𝜕𝑤 𝑗 =𝐷 𝑗 +𝑔(1 + ln𝑤 𝑗 ) +𝜇= 0 , and hence the closed form
+𝑤𝑗 =
+exp(−𝐷𝑗 ∕𝑔)
+∑𝐹
+𝑙=1 exp(−𝐷𝑙∕𝑔)
+. (7)
+In practice, a constant 𝐷min = min 𝑙 𝐷𝑙 is subtracted from the exponents 
+before exponentiation—the standard log-sum-exp stabilization—which 
+prevents numerical overflow without affecting the result.
+4.4 . Scale-stable entropy coefficient
+Using a fixed constant 𝛾 in place of 𝑔 in ( 7) is unstable because 
+the dispersions 𝐷𝑗 grow with 𝑁 and with the feature scale; in high di­
+mensions one feature can capture nearly all of the weight, causing the 
+partition to degenerate—the “over-weighting paradox”. We prevent this 
+by computing a single data-driven scale from the semantized data,
+scale= 1
+𝐹
+𝐹∑
+𝑗=1
+𝑁∑
+𝑖=1
+(𝑆𝑖𝑗 − ̄𝑆𝑗 )2, 𝑔=𝛾⋅scale, (8)
+and keeping it fixed across iterations. The ratio 𝐷𝑗 ∕𝑔 is then dimension­
+less and comparable between datasets, and since 𝑔 stays constant during 
+optimization, (4) remains one well-defined objective.
+Theorem 2  (Monotone convergence).With 𝑔 fixed as in (8) and every 
+cluster kept non-empty across iterations, no block update of EWA-HAC raises 
+𝐽, and 𝐽 is bounded below by 𝑔(− ln𝐹) ; the sequence {𝐽 (𝑡)} is therefore 
+non-increasing and convergent.
+Proof. Both the dispersion and SQM terms of ( 4) are non-negative, 
+while the entropy term obeys ∑
+𝑗 𝑤𝑗 ln𝑤 𝑗 ≥− ln𝐹  on the simplex, so 
+𝐽≥𝑔(− ln𝐹) . The assignment step minimizes 𝐽 pointwise in Π. The pro­
+totype step is of majorize–minimize type: let the surrogate ̃𝐽(𝑆𝐶)  be (4) 
+with min𝜈∈V (𝑆𝐶𝑘𝑗 −𝜈) 2 replaced by (𝑆𝐶𝑘𝑗 −𝜈 ⋆
+𝑘𝑗 )2, where 𝜈⋆
+𝑘𝑗 is the SQM 
+value nearest the previous prototype. Then ̃𝐽(𝑆𝐶 prev) =𝐽(𝑆𝐶 prev) (the 
+anchor is optimal at 𝑆𝐶 prev) and ̃𝐽≥𝐽  pointwise (the minimum over V
+never exceeds the distance to any single 𝜈). Since (5) exactly minimizes 
+the strictly convex surrogate, 𝐽(𝑆𝐶 new)≤ ̃𝐽(𝑆𝐶 new)≤ ̃𝐽(𝑆𝐶 prev) =
+𝐽(𝑆𝐶 prev). Lastly, (7) is the unique stationary point of the strictly convex 
+weight subproblem (linear in 𝑤𝑗 plus 𝑔 𝑤𝑗 ln𝑤 𝑗, whose second derivative 
+𝑔∕𝑤𝑗 >0  on the open simplex). Thus 𝐽 (𝑡+1) ≤𝐽 (𝑡), and being bounded 
+below the sequence converges. □
+Applied Soft Computing 204 (2027) 116683 
+3 
+=== PAGE 4 ===
+N.D. Hieu, V.N. Lan and H.T. Minh
+Algorithm 1 EWA-HAC.
+Require: data 𝑋, clusters 𝐾, HA parameters (𝜃, 𝛼), entropy 𝛾, SQM 
+strength 𝜆, tolerance 𝜖
+1: semantize 𝑆𝑖𝑗 by (3); set 𝑔←𝛾⋅scale (8)
+2: compute V←{𝜈(𝑡) ∶𝑡∈T}  (SQM values at decode depth)
+3: initialize 𝑆𝐶  at 𝐾 evenly spread SQM term values; 𝑤𝑗 ←1∕𝐹
+4: repeat
+5:  
+ 
+ 
+ 
+assign each 𝑖 to argmin 𝑘
+∑
+𝑗 𝑤𝑗 (𝑆𝑖𝑗 −𝑆𝐶 𝑘𝑗 )2
+6: find anchors 𝜈⋆
+𝑘𝑗 ←argmin 𝜈∈V |𝑆𝐶𝑘𝑗 −𝜈|
+7: update 𝑆𝐶𝑘𝑗 by (5) (SQM-regularized mean)
+8: update 𝑤𝑗 by (7) with dispersion 𝐷𝑗
+9: until max𝑘,𝑗 |𝑆𝐶 new
+𝑘𝑗 −𝑆𝐶 𝑘𝑗 |< 𝜖
+10: decode each 𝑆𝐶𝑘𝑗 to the nearest term in V
+11: return labels, prototypes 𝑆𝐶 , weights 𝐰, linguistic descriptions
+Remark 1  (Majorization and anchor switching).The surrogate ̃𝐽
+majorizes 𝐽 pointwise for any fixed anchor 𝜈⋆
+𝑘𝑗 ∈V , since 
+min𝜈∈V (𝑆𝐶𝑘𝑗 −𝜈) 2 ≤(𝑆𝐶 𝑘𝑗 −𝜈 ⋆
+𝑘𝑗 )2 holds globally, not just near the cur­
+rent iterate. What changes between iterations is only which anchor is 
+fixed (Algorithm 1, line 6); since each iteration’s surrogate still touches 𝐽
+at its own previous prototype and majorizes it everywhere else, 𝐽 (𝑡+1) ≤
+𝐽 (𝑡) holds regardless of anchor switching. EWA-HAC is thus a standard 
+MM scheme with iteration-varying surrogates, rather than optimizing a 
+single fixed surrogate to convergence.
+Proposition 3  (Fixed-partition convergence).Resolving assignment 
+ties in favor of the incumbent cluster (Algorithm 1, line 5) forces 𝐽 (𝑡+1) < 𝐽 (𝑡)
+strictly whenever Π(𝑡+1) ≠Π (𝑡): a partition change implies at least one point 
+has strictly improved its weighted semantic distance, since under the tie-
+breaking rule no point would otherwise move. As there are finitely many 
+partitions of 𝑁 points into 𝐾 clusters and {𝐽 (𝑡)} strictly decreases at every 
+change, no partition recurs, so Π(𝑡) = Π ⋆ for every 𝑡 past some finite 𝑇Π. 
+Once at Π⋆, the updates (5) and (7) uniquely minimize their strictly convex 
+subproblems, hence (𝑆𝐶 (𝑡),𝐰 (𝑡)) tends to the unique (𝑆𝐶 ⋆,𝐰 ⋆); the same 
+line of reasoning is classical for FCM-type schemes [32].
+Remark 2.Our implementation re-seeds any emptied cluster at the 
+currently worst-fitted point. Each re-seeding changes at least one as­
+signment, so a partition cannot recur; re-seeding is therefore triggered at 
+most 𝑁 times before Proposition 3 applies and the algorithm terminates.
+4.5 . Desemanticization and interpretability
+After convergence, every coordinate 𝑆𝐶𝑘𝑗 is decoded through 𝜈−1 to 
+its nearest linguistic term ( Section 3), e.g., Very High. Cluster 𝑘 is then 
+summarized by a vector of per-feature terms, while the learned weights 
+𝐰 rank the attributes by relevance, indicating which features drive the 
+partition.
+4.6 . Algorithm and complexity
+Algorithm 1 summarizes EWA-HAC. The prototypes are initialized 
+deterministically at 𝐾 SQM term values evenly spaced (in 𝜈) over 
+[0,1] , which links the initialization to the algebra parameters (𝜃, 𝛼) and 
+removes the seed dependence of random initialization.
+The iteration terminates once the largest prototype shift falls below 𝜖; 
+since the block updates keep 𝐽 non-increasing (Theorem 2), a vanishing 
+shift coincides with convergence of 𝐽, so this serves as a convenient 
+surrogate for the objective-based criterion. Throughout the experiments, 
+V is constructed with a maximum hedge depth of 2 (the 14 terms in 
+Table 1), thereby fixing the granularity of both the SQM anchors and 
+the decoding.
+Each iteration costs 𝑂(𝑁𝐾𝐹)  for assignment and dispersion—the 
+same order as 𝑘-means—plus 𝑂(𝐾𝐹)  times the (small) term-set size for 
+decoding, which is performed once at the end.
+5 . Experiments
+5.1 . Protocol
+We evaluate the methods on ten UCI datasets [33] (Table 2), with 𝑁
+from 150 to 5000 and 𝐹 from 4 to 40. All methods use identical Min–Max 
+scaling to [0,1] . The primary hyperparameter-selection rule is the mean 
+Silhouette coefficient [34], computed only over valid partitions in which 
+all 𝐾 clusters are used, and each cluster contains at least ⌈𝑁∕(10K)⌉
+points. Ten random seeds are used for stochastic methods; HDBSCAN 
+and EWA-HAC are deterministic under the implementations used here 
+and are evaluated once per hyperparameter configuration. The tables 
+report the mean± sample standard deviation for stochastic methods and 
+single values for deterministic methods.
+The search grids are: 𝑘-means 𝑛init ∈ {5,10,20} ; FCM fuzzifier 
+𝑚∈ {1.5,2.0,2.5} ; Kernel-FCM 𝛾∈ {0.01,0.05,0.1,0.5} ; Spectral 𝛾∈
+{0.01,0.1,1,5} ; HDBSCAN 𝑚min ∈ {5,10,15} ; EW-FCM 𝛾∈ {0.1,0.5,1,2} ; 
+and EWA-HAC 𝜃, 𝛼∈ {0.3,0.5,0.7} , 𝛾∈ {0.1,0.5,1,2} , with 𝜆= 0.01
+fixed. External evaluation uses ARI [ 35] and NMI [ 36]. Average ranks 
+are evaluated using the Friedman test, followed by pairwise Wilcoxon 
+signed-rank tests with Holm correction; the ten-dataset benchmark 
+limits statistical power, so significance is interpreted conservatively 
+[37].
+The revision also evaluates two alternative unsupervised selection 
+criteria, Calinski–Harabasz (CH) and Davies–Bouldin (DB), using the 
+same candidate grids and valid-partition constraint. Labels are never 
+used for hyperparameter selection. Runtime measurements were ob­
+tained on an Apple M1 Pro system (10 physical/logical cores, 32 GB 
+memory) running macOS 27.0.1 (arm64), with Python 3.14.7, NumPy 
+2.4.6, SciPy 1.17.1, scikit-learn 1.9.0, and pandas 3.0.3. Library thread 
+settings were left at their defaults and no other workload was run dur­
+ing timing. Single-fit timing repetitions and model-selection cost are 
+reported separately.
+5.2 . Clustering accuracy and statistical evidence
+Under Silhouette-based selection, EWA-HAC has the lowest descrip­
+tive average rank for ARI ( 2.85) and NMI ( 2.25), but the inferential 
+evidence is asymmetric. The Friedman test is non-significant for ARI 
+(𝜒 2
+𝐹 = 6.09 , 𝑝= 0.413 ) and significant for NMI ( 𝜒 2
+𝐹 = 15.03 , 𝑝=
+0.020). Holm-corrected Wilcoxon comparisons for NMI are significant 
+only against EW-FCM ( 𝑝= 0.0234 ) and HDBSCAN ( 𝑝= 0.0488 ); no 
+corrected ARI comparison is significant. Tables 3 and 4 therefore sup­
+port competitive accuracy with favorable average ranks, not uniform 
+empirical superiority.
+5.3 . Robustness to the search budget and selection criterion
+EWA-HAC searches 3 × 3 × 4 = 36  parameter configurations, com­
+pared with three or four for the other tuned methods. Under the pre­
+viously defined four-configuration budget-matched subset, EWA-HAC 
+remains first in descriptive average rank (ARI 
+3.10, NMI 2.30). This con­
+trols the number of candidate configurations but not their wall-clock 
+cost; the latter is reported separately below.
+Table 2 
+Benchmark datasets.
+Dataset 𝑁 𝐹 𝐾
+Iris 150 4 3
+Seeds 210 7 3
+Wine 178 13 3
+Glass 214 9 6
+Ecoli 336 7 8
+Ionosphere 351 34 2
+Vehicle 846 18 4
+Breast Cancer 569 30 2
+Segmentation 2310 19 7
+Waveform 5000 40 3
+Applied Soft Computing 204 (2027) 116683 
+4 
+=== PAGE 5 ===
+N.D. Hieu, V.N. Lan and H.T. Minh
+Table 3 
+Adjusted Rand Index (the mean ± sample standard deviation over ten seeds for the stochastic methods; HDBSCAN and EWA-HAC 
+are deterministic and are reported as single values).
+Dataset 𝑘-m FCM K-FCM EW-FCM Spec HDBS EWA-HAC
+Iris 0.716 ± 0.000 0.703 ± 0.000 0.729 ± 0.000 0.743 ± 0.000 0.730 ± 0.000 0.568 0.745
+Seeds 0.705 ± 0.000 0.705 ± 0.000 0.727 ± 0.000 0.693 ± 0.000 0.689 ± 0.000 0.391 0.693
+Wine 0.866 ± 0.006 0.865 ± 0.000 0.850 ± 0.000 0.865 ± 0.000 0.899 ± 0.000 0.409 0.869
+Glass 0.167 ± 0.003 0.188 ± 0.007 0.161 ± 0.000 0.161 ± 0.000 0.173 ± 0.001 0.195 0.237
+Ecoli 0.444 ± 0.012 0.366 ± 0.024 0.360 ± 0.002 0.360 ± 0.002 0.414 ± 0.003 0.038 0.75
+Ionosphere 0.177 ± 0.002 0.173 ± 0.000 0.173 ± 0.000 0.173 ± 0.000 0.173 ± 0.000 0.007 0.178
+Vehicle 0.076 ± 0.000 0.073 ± 0.000 0.078 ± 0.000 0.075 ± 0.000 0.092 ± 0.000 0.081 0.094
+Breast Cancer 0.730 ± 0.000 0.730 ± 0.000 0.730 ± 0.000 0.718 ± 0.000 0.497 ± 0.000 0.742 0.718
+Segmentation 0.506 ± 0.006 0.506 ± 0.000 0.506 ± 0.000 0.501 ± 0.011 0.446 ± 0.001 0.504 0.479
+Waveform 0.252 ± 0.000 0.247 ± 0.000 0.353 ± 0.000 0.350 ± 0.000 0.250 ± 0.000 0.303 0.252
+Avg. rank 3.50 4.30 3.70 4.50 4.35 4.80 2.85
+Table 4 
+Normalized Mutual Information (mean ± sample standard deviation over ten seeds for stochastic methods; HDBSCAN and 
+EWA-HAC are deterministic and are reported as single values).
+Dataset 𝑘-m FCM K-FCM EW-FCM Spec HDBS EWA-HAC
+Iris 0.742 ± 0.000 0.728 ± 0.000 0.743 ± 0.000 0.758 ± 0.000 0.758 ± 0.000 0.734 0.778
+Seeds 0.674 ± 0.000 0.674 ± 0.000 0.691 ± 0.000 0.665 ± 0.000 0.683 ± 0.000 0.515 0.665
+Wine 0.851 ± 0.005 0.847 ± 0.000 0.834 ± 0.000 0.847 ± 0.000 0.878 ± 0.000 0.524 0.853
+Glass 0.326 ± 0.006 0.342 ± 0.002 0.296 ± 0.000 0.296 ± 0.000 0.325 ± 0.002 0.272 0.393
+Ecoli 0.605 ± 0.008 0.559 ± 0.009 0.550 ± 0.006 0.551 ± 0.006 0.556 ± 0.004 0.112 0.728
+Ionosphere 0.134 ± 0.002 0.130 ± 0.000 0.130 ± 0.000 0.130 ± 0.000 0.130 ± 0.000 0.001 0.135
+Vehicle 0.100 ± 0.000 0.097 ± 0.000 0.101 ± 0.000 0.099 ± 0.000 0.145 ± 0.000 0.132 0.15
+Breast Cancer 0.623 ± 0.000 0.623 ± 0.000 0.615 ± 0.000 0.603 ± 0.000 0.452 ± 0.000 0.638 0.621
+Segmentation 0.614 ± 0.005 0.610 ± 0.000 0.610 ± 0.000 0.612 ± 0.001 0.615 ± 0.000 0.637 0.665
+Waveform 0.365 ± 0.000 0.318 ± 0.000 0.365 ± 0.000 0.360 ± 0.000 0.365 ± 0.000 0.369 0.363
+Avg. rank 3.20 4.70 4.60 5.10 3.35 4.80 2.25
+Table 5 
+Average ranks under three unsupervised model-selection criteria. 
+Lower is better.
+Criterion Method position ARI rank NMI rank
+Silhouette EWA-HAC 2.85 (1st) 2.25 (1st)
+Calinski–Harabasz EWA-HAC 3.20 (1st) 3.00 (2nd)
+Davies–Bouldin EWA-HAC 2.90 (1st) 2.40 (1st)
+To test whether the ranking is specific to Silhouette selection, the 
+same grids were selected using CH and DB. Table 5 shows that EWA-HAC 
+remains first in ARI under all three criteria. For NMI, it is first under 
+Silhouette and DB and second under CH, where Spectral has a rank of 
+2.85 and EWA-HAC has a rank of 3.00. The Friedman tests under CH 
+and DB are non-significant for ARI ( 𝑝= 0.682  and 0.554) and slightly 
+above 0.05 for NMI (𝑝= 0.054  and 0.056). Thus, the favorable descriptive 
+ranking is not restricted to Silhouette, but the ten-dataset benchmark 
+does not support strong claims of criterion-independent significance.
+5.4 . Runtime, iterations, and tuning cost
+The per-iteration complexity of EWA-HAC remains 𝑂(𝑁𝐾𝐹) , match­
+ing the order of centroid-based partitional clustering. On the recorded 
+Apple M1 Pro platform, the selected EWA-HAC configuration requires 
+14.3 ± 0.4  ms per fit over ten timing repetitions and converges in 12.6
+iterations on average. FCM requires 15.7 ± 1.4  ms per fit and 51.9 it­
+erations on average. Model-selection cost is reported separately from 
+timing repetitions: deterministic EWA-HAC evaluates exactly 36 unique 
+configurations, yielding 36 selection fits per dataset, whereas stochastic 
+methods evaluate each configuration over 10 seeds. The mean EWA-HAC 
+selection time is 
+0.534 s per dataset, compared with 0.368 s for FCM, 
+0.620 s for 𝑘-means, 1.134 s for EW-FCM, 4.083 s for Kernel-FCM, and 
+7.670 s for Spectral clustering. Thus, the 36-configuration grid increases 
+search effort relative to FCM, but deterministic evaluation prevents the 
+Table 6 
+Measured fit and model-selection costs. Selection fits count unique hyperpa­
+rameter/seed evaluations; timing repetitions are used only to estimate single-fit 
+runtime and are not additional model-selection trials.
+Method Fit (ms) Fit SD
+(ms)
+Select (s) Iter. Configs Select
+fits/data
+𝑘-means 24.4 5.8 0.620 9.15 3 30
+FCM 15.7 1.4 0.368 51.92 3 30
+Kernel-FCM 97.2 10.3 4.083 49.22 4 40
+EW-FCM 29.9 2.8 1.134 46.96 4 40
+Spectral 190.7 10.1 7.670 – 4 40
+HDBSCAN 80.1 3.2 0.258 – 3 3
+EWA-HAC 14.3 0.4 0.534 12.60 36 36
+360-fit accounting used in the previous draft. Table 6 separates unique 
+configurations, selection fits, timing repetitions, and single-fit cost.
+5.5 . Ablation and component roles
+The ablation results do not support the claim that every compo­
+nent independently improves external clustering accuracy. Across the 
+ten datasets, the mean ARI difference between the full method and the 
+no-SQM-regularizer variant is only 
+0.0066, with a median difference of 0, 
+and the Holm-corrected Wilcoxon test gives 𝑝= 1.0 . The corresponding 
+mean change in anchor distance is only −5.9 × 10−5 with Holm-corrected 
+𝑝= 0.859 , so at the fixed 𝜆= 0.01  the ablation does not establish a mea­
+surable cross-dataset anchoring gain either. The no-SQM-initialization 
+and no-weighting comparisons are also non-significant after correction. 
+Accordingly, the revised interpretation separates mathematical roles 
+from empirical gains: feature weighting defines the diagonal-partition 
+metric, SQM initialization sets the initial semantic configuration, and 
+the SQM term provides the mechanism that penalizes the distance of 
+prototypes from linguistic anchors. We do not claim that any of these 
+components independently improves ARI/NMI or that the selected SQM 
+Applied Soft Computing 204 (2027) 116683 
+5 
+=== PAGE 6 ===
+N.D. Hieu, V.N. Lan and H.T. Minh
+Table 7 
+Paired ablation tests over ten datasets. Δ denotes the full minus the 
+ablated variant.
+Comparator Metric Mean Δ Holm 𝑝
+No weighting ARI 0.0636 1.000
+No weighting NMI 0.0426 1.000
+No SQM initialization ARI 0.0519 1.000
+No SQM initialization NMI 0.0263 0.859
+No SQM regularizer ARI 0.0066 1.000
+No SQM regularizer NMI 0.0057 1.000
+No SQM regularizer Anchor distance −0.000059 0.859
+No SQM regularizer Snap fidelity 0.0014 1.000
+Fig. 1. Sensitivity of EWA-HAC. Top: ARI and feature-weight entropy versus 𝛾
+on Iris. Bottom: ARI over (𝜃, 𝛼) on Wine at 𝛾= 1 .
+penalty produces a statistically significant anchoring reduction across 
+the ten datasets (Table 7).
+5.6 . Sensitivity and convergence
+The entropy coefficient remains the most influential hyperparame­
+ter. On Iris, moderate weight concentration can improve ARI, while a 
+very small 𝛾 causes weight collapse. The (𝜃, 𝛼) study on Wine shows a 
+broad plateau away from extreme settings. These observations motivate 
+the unsupervised selection of 𝛾 rather than a claim of parameter-free 
+robustness (Fig. 1).
+The convergence trace provides four complementary views of the 
+iterative behavior on Iris, Wine, and Waveform. The relative objective 
+decrease is non-negative throughout because the maximum observed ob­
+jective increase is zero; the raw objective changes from −10.03 to −12.55
+on Iris, from −11.93 to −15.21 on Wine, and from −308.50 to −336.49 on 
+Waveform. The maximum prototype displacement approaches zero, and 
+the fraction of changed assignments vanishes at termination, directly vi­
+sualizing prototype and partition stabilization. The mean distance to the 
+nearest SQM anchor also approaches a stable, dataset-dependent value, 
+although it need not decrease monotonically (Fig. 2). These traces illus­
+trate the optimization and semantic-prototype evolution using quantities 
+recorded during the original runs; they are consistent with, but do not 
+replace, the monotonicity result in Theorem 2.
+5.7 . Correlated-feature diagnostic and waveform limitation
+Waveform is the clearest failure case: EWA-HAC attains ARI 0.252, 
+compared with 0.353 for Kernel-FCM and 0.350 for EW-FCM. Its 40 
+attributes are correlated, and the informative directions are not well 
+represented by a diagonal, feature-wise metric. We therefore tested 
+an unsupervised whitening diagnostic before rescaling the transformed 
+coordinates to the semantic interval. Whitening reduced the mean abso­
+lute cross-feature correlation from 0.0885 to 0 on Waveform, but ARI 
+decreased from 0.2517 to 0.0007 and NMI from 0.3632 to 0.0010. On 
+Ionosphere, ARI decreased from 0.1776 to 0.1001, while NMI changed 
+from 0.1349 to 0.1412.
+The diagnostic shows that generic decorrelation is not a remedy for 
+EWA-HAC. Whitening replaces original attributes with linear combina­
+tions, whereas SQM decoding assigns semantics to individual feature 
+coordinates. Removing correlation can therefore destroy the feature-
+wise semantic correspondence on which the linguistic prototype is 
+defined. The appropriate extension is not generic whitening, but a 
+structure-aware, non-diagonal, or kernel-based semantic metric that 
+preserves a mapping back to interpretable attributes (Table 8).
+5.8 . Interpretability analysis
+On Iris, the learned weights rank the petal attributes above the sepal 
+attributes, and the decoded prototypes show increasing petal length and 
+width across the three clusters. This example illustrates the intended 
+output: a cluster prototype expressed directly by ordered HA terms in 
+the original feature coordinates.
+The Random-Forest feature-importance comparison is retained only 
+as a proxy sanity check, not as an interpretability validation. Significant 
+positive rank correlation occurs only in a subset of datasets, whereas 
+Ecoli exhibits disagreement despite high clustering accuracy. The 
+learned EWA-HAC weights should therefore be interpreted as describing 
+the geometry of the unsupervised partition, rather than supervised class 
+relevance. Human comprehensibility of the phrases remains unverified 
+without a controlled user study.
+For comparison with ExKMC [ 17], fidelity is the directly compara­
+ble quantity: ExKMC measures agreement between the explanatory tree 
+and its reference 𝑘-means partition, while EWA-HAC measures agree­
+ment between the original prototype partition and the partition after 
+snapping prototypes to the nearest SQM terms. EWA-HAC obtains a 
+mean fidelity of 0.991, compared with 0.978 for the expanded ExKMC 
+tree (Table 9). Description length is reported only in each method’s na­
+tive unit because a threshold condition and a linguistic term are not 
+commensurate compactness units. 
+The present study is limited by the ten-dataset benchmark, a shared 
+hedge algebra across all features, and crisp cluster assignments. The 
+Waveform and whitening results further show that correlated or oblique 
+feature structures are not well handled by the current diagonal semantic 
+metric, while generic decorrelation can destroy feature-wise linguistic 
+meaning. In addition, linguistic fidelity does not establish human com­
+prehensibility, and the entropy coefficient 𝛾 still requires unsupervised 
+tuning. Future work should therefore consider broader benchmarks, 
+Applied Soft Computing 204 (2027) 116683 
+6 
+=== PAGE 7 ===
+N.D. Hieu, V.N. Lan and H.T. Minh
+Fig. 2. Convergence and semantic-prototype diagnostics on Iris, Wine, and Waveform. (a) Relative objective decrease from the first iteration, (b) maximum prototype 
+displacement on a logarithmic scale, (c) fraction of changed assignments, and (d) mean distance to the nearest SQM anchor. Prototype displacement and assignment 
+changes vanish at convergence; anchor distance stabilizes but need not decrease monotonically.
+Table 8 
+Whitening diagnostic for correlated/high-dimensional data.
+Dataset Mode ARI NMI Mean |𝜌|
+Waveform Raw 0.2517 0.3632 0.0885
+Waveform Whitened 0.0007 0.0010 <10 −15
+Ionosphere Raw 0.1776 0.1349 0.2306
+Ionosphere Whitened 0.1001 0.1412 <10 −15
+Table 9 
+Interpretability comparison with ExKMC. Description length is de­
+scriptive only within each method’s native representation; fidelity is 
+the comparable column.
+Method Native description Depth Fidelity
+ExKMC (𝑘 leaves) 3.1 conditions 2.8 0.930
+ExKMC (4𝑘 leaves) 13.6 conditions 6.7 0.978
+EWA-HAC 63.5 (33.9) terms 1 0.991
+feature-specific hedge algebras, fuzzy memberships, structure-aware 
+semantic metrics, automatic 𝛾 selection, and human-subject validation.
+6 . Conclusion
+EWA-HAC integrates entropy-based feature weighting with hedge-
+algebra semantic coordinates, yielding a partition and linguistically 
+decodable prototypes. The optimization uses a fixed scale-stable entropy 
+coefficient and SQM-regularized prototype updates; the recorded ob­
+jective traces on representative datasets are consistent with the proven 
+non-increasing block descent.
+The experiments clarify the role and operating boundary of the 
+method. EWA-HAC has favorable descriptive average ranks under the 
+primary Silhouette protocol and remains first in ARI under Silhouette, 
+CH, and DB selections, but ARI differences are not statistically sig­
+nificant across the ten datasets, and corrected NMI significance is 
+limited to selected baselines. Ablation tests show that SQM regular­
+ization should be interpreted as semantic anchoring rather than an 
+independent accuracy module. EWA-HAC also has a low single-fit cost; 
+its 36-configuration search is more expensive than FCM but remains be­
+low the measured search time of EW-FCM, Kernel-FCM, and Spectral 
+clustering on the same platform. The Waveform and whitening results 
+identify the principal structural limitation: feature-wise linguistic se­
+mantics and generic decorrelation are not automatically compatible 
+when informative directions are correlated or oblique.
+The next algorithmic step is a structure-aware, non-diagonal or 
+kernel-based semantic metric that preserves a traceable mapping to the 
+original attributes. Feature-dependent hedge algebras and fuzzy mem­
+berships are separate extensions for heterogeneous semantic scales and 
+uncertain cluster boundaries, while a controlled human study is required 
+to validate the cognitive interpretability.
+CRediT authorship contribution statement
+Nguyen Duy Hieu: Writing – original draft, Validation, 
+Methodology, Conceptualization. Vu Nhu Lan: Supervision, 
+Methodology, Formal analysis. Hoang Trong Minh: Writing – review 
+& editing, Supervision.
+Code availability
+The reference implementation and the scripts that reproduce every 
+table and figure will be released publicly upon acceptance.
+Funding
+The authors received no specific funding for this work.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Applied Soft Computing 204 (2027) 116683 
+7 
+=== PAGE 8 ===
+N.D. Hieu, V.N. Lan and H.T. Minh
+Acknowledgements
+The authors sincerely thank the Posts and Telecommunications 
+Institute of Technology (PTIT) for supporting this work.
+Data availability
+All datasets are publicly available from the UCI Machine Learning 
+Repository [33].
+References
+[1] J. MacQueen, Some methods for classification and analysis of multivariate observa­
+tions, in: Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics 
+and Probability, vol. 1, University of California Press, Berkeley, CA, 1967, pp. 
+281–297.
+[2] J.C. Bezdek, Pattern Recognition with Fuzzy Objective Function Algorithms, Plenum 
+Press, New York, 1981, https://doi.org/10.1007/978-1-4757-0450-1
+[3] J.Z. Huang, M.K. Ng, H. Rong, Z. Li, Automated variable weighting in K-means type 
+clustering, IEEE Trans. Pattern Anal. Mach. Intell. 27 (5) (2005) 657–668, https:
+//doi.org/10.1109/TPAMI.2005.95
+[4] L. Jing, M.K. Ng, J.Z. Huang, An entropy weighting K-means algorithm for subspace 
+clustering of high-dimensional sparse data, IEEE Trans. Knowl. Data Eng. 19 (8) 
+(2007) 1026–1041, https://doi.org/10.1109/TKDE.2007.1048
+[5] N.C. Ho, W. Wechler, Hedge algebras: an algebraic approach to structure of sets of 
+linguistic truth values, Fuzzy Sets Syst. 35 (3) (1990) 281–293, https://doi.org/10.
+1016/0165-0114(90)90002-N
+[6] N.C. Ho, W. Wechler, Extended hedge algebras and their application to fuzzy logic, 
+Fuzzy Sets Syst. 52 (3) (1992) 259–281, https://doi.org/10.1016/0165-0114(92)
+90237-X
+[7] N.C. Ho, N.V. Long, Fuzziness measure on complete hedge algebras and quantifying 
+semantics of terms in linear hedge algebras, Fuzzy Sets Syst. 158 (4) (2007) 452–471, 
+https://doi.org/10.1016/j.fss.2006.10.023
+[8] X. Du, A robust and high-dimensional clustering algorithm based on feature weight 
+and entropy, Entropy 25 (3) (2023) 510, https://doi.org/10.3390/e25030510
+[9] P. D’urso, L. De Giovanni, L.S. Alaimo, R. Mattera, V. Vitale, Fuzzy clustering with 
+entropy regularization for interval-valued data with an application to scientific jour­
+nal citations, Ann. Oper. Res. 342 (3) (2024) 1605–1628, https://doi.org/10.1007/
+s10479-023-05180-1
+[10] D. Zhang, S. Chen, Clustering incomplete data using kernel-based fuzzy c-means 
+algorithm, Neural Process. Lett. 18 (3) (2003) 155–162, https://doi.org/10.1023/B:
+NEPL.0000011135.19145.1b
+[11] A.Y. Ng, M.I. Jordan, Y. Weiss, On spectral clustering: analysis and an algorithm, 
+in: Advances in Neural Information Processing Systems 14 (NIPS 2001), MIT Press, 
+Cambridge, MA, 2002, pp. 849–856.
+[12] R.J. Campello, D. Moulavi, J. Sander, Density-based clustering based on hierarchical 
+density estimates, in: Advances in Knowledge Discovery and Data Mining (PAKDD 
+2013), Lecture Notes in Computer Science, vol. 7819, Springer, Berlin, Heidelberg, 
+2013, pp. 160–172, https://doi.org/10.1007/978-3-642-37456-2_14
+[13] J. Xie, R. Girshick, A. Farhadi, Unsupervised deep embedding for clustering analysis, 
+in: Proceedings of the 33rd International Conference on Machine Learning (ICML), 
+PMLR, vol. 48, 2016, pp. 478–487, https://proceedings.mlr.press/v48/xieb16.html. 
+[14] Y. Ren, J. Pu, Z. Yang, J. Xu, G. Li, X. Pu, P.S. Yu, L. He, Deep clustering: a com­
+prehensive survey, IEEE Trans. Neural Netw. Learn. Syst. 36 (4) (2025) 5858–5878, 
+https://doi.org/10.1109/TNNLS.2024.3403155
+[15] R. Fraiman, B. Ghattas, M. Svarc, Interpretable clustering using unsupervised bi­
+nary trees, Adv. Data Anal. Classif. 7 (2) (2013) 125–145, https://doi.org/10.1007/
+s11634-013-0129-3
+[16] M. Moshkovitz, S. Dasgupta, C. Rashtchian, N. Frost, Explainable 𝑘-means and 𝑘-
+medians clustering, in: Proceedings of the 37th International Conference on Machine 
+Learning (ICML), PMLR, vol. 119, 2020, pp. 7055–7065.
+[17] N. Frost, M. Moshkovitz, C. Rashtchian, ExKMC: expanding explainable 𝑘-means 
+clustering, arXiv preprint, 2020, https://doi.org/10.48550/arXiv.2006.02399
+[18] D. Bertsimas, A. Orfanoudaki, H. Wiberg, Interpretable clustering: an optimization 
+approach, Mach. Learn. 110 (1) (2021) 89–138, https://doi.org/10.1007/s10994-
+020-05896-2
+[19] L. Jiao, H. Yang, Z.-G. Liu, Q. Pan, Interpretable fuzzy clustering using unsupervised 
+fuzzy decision trees, Inf. Sci. 611 (2022) 540–563, https://doi.org/10.1016/j.ins.
+2022.08.077
+[20] L. Hu, M. Jiang, J. Dong, X. Liu, Z. He, Interpretable categorical data clustering via 
+hypothesis testing, Pattern Recognit. 162 (2025) 111364, https://doi.org/10.1016/
+j.patcog.2025.111364
+[21] M. Jiang, L. Hu, Z. He, Z. Chen, Interpretable multi-view clustering, Pattern Recognit. 
+162 (2025) 111418, https://doi.org/10.1016/j.patcog.2025.111418
+[22] R. Dewoprabowo, L.Y. Stefanus, A. Saptawijaya, Explainable clustering: methods, 
+challenges, and future opportunities, J. Intell. Syst. 34 (1) (2025) 20240477, https:
+//doi.org/10.1515/jisys-2024-0477
+[23] S. Gu, Y. Wang, Y. Chou, J. Cong, M. Lu, Z. Jiao, Interpretable style 
+Takagi–Sugeno–Kang fuzzy clustering, Neurocomputing 691 (2026) 133802, https:
+//doi.org/10.1016/j.neucom.2026.133802
+[24] N.C. Ho, A topological completion of refined hedge algebras and a model of fuzziness 
+of linguistic terms and hedges, Fuzzy Sets Syst. 158 (4) (2007) 436–451, https://doi.
+org/10.1016/j.fss.2006.09.013
+[25] N.C. Ho, W. Pedrycz, T.L. Duong, T.S. Tran, A genetic design of linguistic terms 
+for fuzzy rule based classifiers, Int. J. Approx. Reason. 54 (1) (2013) 1–21, https:
+//doi.org/10.1016/j.ijar.2012.07.007
+[26] N.D. Hieu, N.C. Ho, V.N. Lan, Enrollment forecasting based on linguistic time series, 
+J. Comput. Sci. Cybern. 36 (2) (2020) 119–137, https://doi.org/10.15625/1813-
+9663/36/2/14396
+[27] N.D. Hieu, M.V. Linh, P.D. Phong, A co-optimization algorithm utilizing particle 
+swarm optimization for linguistic time series, Mathematics 11 (7) (2023) 1597, https:
+//doi.org/10.3390/math11071597
+[28] H.L. Bui, T.A. Le, V.B. Bui, Explicit formula of hedge-algebras-based fuzzy con­
+troller and applications in structural vibration control, Appl. Soft Comput. 60 (2017) 
+150–166, https://doi.org/10.1016/j.asoc.2017.06.045
+[29] H.V. Pham, T.L. Hoang, N.Q. Hung, T.K. Phung, Proposed intelligent decision 
+support system using hedge algebra integrated with picture fuzzy relations for im­
+provement of decision-making in medical diagnoses, Int. J. Fuzzy Syst. 25 (8) (2023) 
+3260–3270, https://doi.org/10.1007/s40815-023-01548-4
+[30] L.A. Zadeh, Fuzzy logic = computing with words, IEEE Trans. Fuzzy Syst. 4 (2) 
+(1996) 103–111, https://doi.org/10.1109/91.493904
+[31] R.R. Yager, A new approach to the summarization of data, Inf. Sci. 28 (1) (1982) 
+69–86, https://doi.org/10.1016/0020-0255(82)90033-0
+[32] R.J. Hathaway, J.C. Bezdek, Recent convergence results for the fuzzy c-means 
+clustering algorithms, J. Classif. 5 (2) (1988) 237–247, https://doi.org/10.1007/
+BF01897166
+[33] M. Kelly, R. Longjohn, K. Nottingham, The UCI machine learning repository, 2023. 
+https://archive.ics.uci.edu. 
+[34] P.J. Rousseeuw, Silhouettes: a graphical aid to the interpretation and validation of 
+cluster analysis, J. Comput. Appl. Math. 20 (1987) 53–65, https://doi.org/10.1016/
+0377-0427(87)90125-7
+[35] L. Hubert, P. Arabie, Comparing partitions, J. Classif. 2 (1) (1985) 193–218, https:
+//doi.org/10.1007/BF01908075
+[36] A. Strehl, J. Ghosh, Cluster ensembles—a knowledge reuse framework for combining 
+multiple partitions, J. Mach. Learn. Res. 3 (2002) 583–617, https://jmlr.org/papers/
+v3/strehl02a.html. 
+[37] J. Demšar, Statistical comparisons of classifiers over multiple data sets, J. Mach. 
+Learn. Res. 7 (2006) 1–30, https://jmlr.org/papers/v7/demsar06a.html. 
+Applied Soft Computing 204 (2027) 116683 
+8 

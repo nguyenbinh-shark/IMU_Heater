@@ -1,0 +1,58 @@
+{"start": 1.0, "rss": 182.48826430351392, "nfev": 40, "success": true}
+{"start": 0.2, "rss": 182.48826424474333, "nfev": 31, "success": true}
+{"start": 5.0, "rss": 182.48826419203607, "nfev": 42, "success": true}
+{
+  "status": "development_fit",
+  "q": {
+    "c_h": 0.14165009593607863,
+    "c_b": 27.362111103749655,
+    "r_hi": 19.79241489225769,
+    "r_ha": 2025.2924624487644,
+    "r_hb": 72.6834058193447,
+    "r_ba": 10.0
+  },
+  "delay_s": 0.3011709531774887,
+  "train": [
+    {
+      "name": "heat/20261022_195804",
+      "anchored": false,
+      "baseline_c": 32.0,
+      "ambient_c": 32.954462129775344,
+      "b0_c": -0.325196352469661,
+      "rmse_K": 0.1458329180021619
+    },
+    {
+      "name": "20261028_133922_E1_step_identification/00_step_0p5pct_r0",
+      "anchored": true,
+      "baseline_c": 32.375,
+      "ambient_c": 32.15535961223686,
+      "b0_c": 0.24020860323851187,
+      "rmse_K": 0.24047986261578322
+    },
+    {
+      "name": "20261028_133922_E1_step_identification/01_step_1pct_r0",
+      "anchored": true,
+      "baseline_c": 32.125,
+      "ambient_c": 31.825000000000003,
+      "b0_c": -0.24025190942930771,
+      "rmse_K": 0.1409880712190901
+    },
+    {
+      "name": "20261028_133922_E1_step_identification/02_step_1p5pct_r0",
+      "anchored": true,
+      "baseline_c": 31.75,
+      "ambient_c": 32.04999999999999,
+      "b0_c": 0.10942059050969169,
+      "rmse_K": 0.13822418328061267
+    }
+  ],
+  "fixed_coordinate_r_ba": 10.0,
+  "baseline_tolerance_K": 0.3,
+  "note": "R_ba fixed to resolve structural ambiguity; not a physical measurement. Inspected staircase is development data; a new independent validation is required.",
+  "development_staircase_rmse_K": 0.11184377105016627,
+  "development_staircase_offsets": [
+    31.490092120375923,
+    -0.03701225876365449
+  ],
+  "finished_at": "2026-10-28T20:10:57.714012+07:00"
+}

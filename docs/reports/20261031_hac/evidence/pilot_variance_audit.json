@@ -1,0 +1,152 @@
+{
+  "created_at": "2026-10-30T22:10:04.337682+07:00",
+  "hardware_opened": false,
+  "source_campaign": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746",
+  "scope": "Earlier completed one-block pilot and analytic surface slopes; not the new logging/model repeat",
+  "metrics_reproduced_from_raw_C": [
+    {
+      "id": "HAC_original",
+      "samples": 235,
+      "reading_RMS_K": 0.1540672000383585,
+      "mean_error_K": 0.013297872340425532,
+      "error_population_variance_K2": 0.02355986871887732,
+      "bias_squared_K2": 0.0001768334087822544,
+      "mean_squared_error_K2": 0.023736702127659576,
+      "command_TV_per_min": 0.46455560000000007,
+      "reading_error_histogram": {
+        "-0.375": 3,
+        "-0.25": 20,
+        "-0.125": 47,
+        "0.0": 80,
+        "0.125": 54,
+        "0.25": 26,
+        "0.375": 5
+      }
+    },
+    {
+      "id": "HAC_candidate",
+      "samples": 235,
+      "reading_RMS_K": 0.08315583934409704,
+      "mean_error_K": 0.007446808510638298,
+      "error_population_variance_K2": 0.006859438660027161,
+      "bias_squared_K2": 5.545495699411499e-05,
+      "mean_squared_error_K2": 0.006914893617021276,
+      "command_TV_per_min": 0.024178800000000018,
+      "reading_error_histogram": {
+        "-0.25": 2,
+        "-0.125": 38,
+        "0.0": 140,
+        "0.125": 54,
+        "0.25": 1
+      }
+    },
+    {
+      "id": "PI_original",
+      "samples": 235,
+      "reading_RMS_K": 0.06822210286372692,
+      "mean_error_K": 0.002127659574468085,
+      "error_population_variance_K2": 0.004649728383884112,
+      "bias_squared_K2": 4.526935264825713e-06,
+      "mean_squared_error_K2": 0.004654255319148936,
+      "command_TV_per_min": 0.2049897999999999,
+      "reading_error_histogram": {
+        "-0.125": 33,
+        "0.0": 165,
+        "0.125": 37
+      }
+    },
+    {
+      "id": "FC_original",
+      "samples": 235,
+      "reading_RMS_K": 0.10346394170938275,
+      "mean_error_K": 0.040957446808510635,
+      "error_population_variance_K2": 0.009027274784970576,
+      "bias_squared_K2": 0.001677512449071978,
+      "mean_squared_error_K2": 0.010704787234042553,
+      "command_TV_per_min": 0.2531747999999999,
+      "reading_error_histogram": {
+        "-0.25": 1,
+        "-0.125": 26,
+        "0.0": 116,
+        "0.125": 79,
+        "0.25": 13
+      }
+    }
+  ],
+  "candidate_vs_PI_MSE_decomposition": {
+    "candidate_minus_PI_MSE_K2": 0.0022606382978723402,
+    "share_of_excess_MSE_from_reading_variance": 0.977471839799749,
+    "share_of_excess_MSE_from_squared_sample_bias": 0.022528160200250318
+  },
+  "local_SQM_slopes": [
+    {
+      "id": "HAC_original",
+      "wire_params": [
+        0.744337,
+        0.270886,
+        0.77203,
+        0.171878,
+        0.22426,
+        0.362255,
+        0.033181,
+        0.091469,
+        0.933875
+      ],
+      "central_positive_error_slope": 0.0037948382593909627,
+      "central_negative_error_slope": 0.011384514778172889,
+      "central_positive_rate_slope": 0.091926800876902,
+      "central_negative_rate_slope": 0.030642266958967334,
+      "geometric_mean_error_slope_over_PI_integral_increment_scale": 1.0140162812669373,
+      "geometric_mean_rate_slope_over_PI_proportional_increment_scale": 0.4985234014714847
+    },
+    {
+      "id": "HAC_candidate",
+      "wire_params": [
+        0.840444,
+        0.925817,
+        0.187119,
+        0.227447,
+        0.759087,
+        0.813988,
+        0.050223,
+        0.039578,
+        0.952439
+      ],
+      "central_positive_error_slope": 0.0010137708801478947,
+      "central_negative_error_slope": 0.0030413126404436838,
+      "central_positive_rate_slope": 0.01415396422683105,
+      "central_negative_rate_slope": 0.004717988075610351,
+      "geometric_mean_error_slope_over_PI_integral_increment_scale": 0.2708890623731772,
+      "geometric_mean_rate_slope_over_PI_proportional_increment_scale": 0.07675761935971467
+    }
+  ],
+  "PI_wire_increment_reference_scales": {
+    "integral": 0.006481999148533497,
+    "proportional_times_Ts": 0.10646233070576587
+  },
+  "interpretation": "The larger reading RMS in this pilot is mostly a reading-variance difference, not a constant offset. Native geometry suggests useful sensitivity search coordinates; it does not establish the cause of the variance or a closed-loop cure.",
+  "limits": "PI integrates previous error; HAC uses current error and LS4 rate, asymmetric local cells and nonlinear outer regions. Local scale ratios are not equivalent controllers. Reading variance mixes physical variation, sensor noise and quantization; no independent probe is available. One randomized block cannot establish population superiority.",
+  "new_candidate_selected": false,
+  "prior_failed_pilot_disposition_unchanged": true,
+  "goal_achieved": false,
+  "plot": "C:\\Users\\shark\\IMU_Heater_runs\\pilot_error_variance_and_SQM_slopes_20261030_221003\\old_pilot_error_decomposition.png",
+  "plot_sha256": "64cef7bfc713eef2e3a5502c6deb091a3f6cb989e2f4f0f1d42e2c7f6101cc94",
+  "sources_sha256": {
+    "C:\\Users\\shark\\IMU_Heater_runs\\audit_pilot_error_variance_and_SQM_slopes.py": "1fb1eac60c6b9f571851fedc132ffd4e0b615ea83b316432b11aa6f4f9236fa9",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\root_pilot_review.json": "023e18c6533a94a43dea28f1e8537647ce51df4d5dd448e699e6005d11b87b03",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\pilot_plan.json": "df828cf5ce8ef9eec2fbc3b807117e3a89b391657964709c04cbf5f9ad6899e3",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\pilot_review\\reviewed_metrics.csv": "a381c877f1bcc23b9c1522144d15b7a68aef6e5150179c76600e2e796fcbb0fe",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\pilot_review\\review_inputs.json": "35cba9e8e198076c492482a673d09792d0911af3a93f8419910546d1808d3bf2",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\source_hashes.json": "3bc20dce0681e5305c5770d1c157b2c63ce6d7e5d1399a23c57a3658e5737832",
+    "P:\\Prj_STM32\\IMU_Heater\\firmware\\App\\controllers.c": "5fb9e869ec0f1bb4e92b293d05c77d059b308e416dd702d2424ab54eb03c41e9",
+    "P:\\Prj_STM32\\IMU_Heater\\sim\\controllers.py": "e3ac57d658319f19f02da862b7fb6443986069ba5fe8057f96dd0c6e021b5dec",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\04_HAC_original_r0\\meta.json": "e2e02ff5b00dc0a1e6e5476aa81629d05bf8acdfe2c8dfbff0808ce2b5882f8e",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\04_HAC_original_r0\\C.csv": "5b8d82db9580f713c86a49847697e7a885d3ec8d366cda335ecc3367b8b332e1",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\00_HAC_candidate_r0\\meta.json": "0d380530a7f70b9c5941c2b06adf42957a19c40fec984ee1025fed0348148ece",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\00_HAC_candidate_r0\\C.csv": "ba50cb82e368b2512a8c665faf667bd0754f9eca56546e74e7923aac5e7bd2d5",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\03_PI_original_r0\\meta.json": "75c950023bb21f696bc20fc7d85082afe63c9112c4f543cd623a4298e9913ffc",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\03_PI_original_r0\\C.csv": "ec34d5e38f2c5ebce64ac08c19fcb17ee6441a18c0f00f0f387e92a5cb7694a5",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\02_FC_original_r0\\meta.json": "ee4a793c41bf0384d303094d5c1e9f54a2b560b297538e7ea59d4cb17e4a47ea",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\02_FC_original_r0\\C.csv": "178445589ec329260d1560eab3b711f8cb546ce2f2c2666b06b234dda2728b94"
+  }
+}

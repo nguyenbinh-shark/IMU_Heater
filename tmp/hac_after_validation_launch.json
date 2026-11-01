@@ -1,0 +1,8 @@
+{
+  "pid": 1948,
+  "out": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_parameter_campaign_20261028_202107",
+  "log": "P:\\Prj_STM32\\IMU_Heater\\tmp\\hac_after_validation_20261028_202107.log",
+  "wait_pid": 24364,
+  "validation_dir": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_model_validation_20261028_201416",
+  "stop_at": "2026-10-29T14:51:17.697814+07:00"
+}

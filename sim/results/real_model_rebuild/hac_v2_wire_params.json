@@ -1,0 +1,86 @@
+{
+  "controller": "HACpurePI4H",
+  "architecture": "HAC-v2: Symmetric Anti-Windup Dual-Slice 4-Hedge Semantic P+I (Lipschitz Projection)",
+  "wire_command": "C,5,0.633027,0.224886,0.341939,0.044718,0.398579,0.058293,0.040529,0.097937,0.489162",
+  "params": [
+    0.633027,
+    0.224886,
+    0.341939,
+    0.044718,
+    0.398579,
+    0.058293,
+    0.040529,
+    0.097937,
+    0.489162
+  ],
+  "param_names": [
+    "a_in",
+    "b_in",
+    "g_in",
+    "a_d",
+    "b_d",
+    "g_d",
+    "a_u",
+    "b_u",
+    "g_u"
+  ],
+  "quiet_variant_params": [
+    0.561267,
+    0.208208,
+    0.899512,
+    0.157806,
+    0.106144,
+    0.699729,
+    0.077508,
+    0.035075,
+    0.370146
+  ],
+  "quiet_wire_command": "C,5,0.561267,0.208208,0.899512,0.157806,0.106144,0.699729,0.077508,0.035075,0.370146",
+  "rebuilt_warm_metrics": {
+    "quantized_y_rms_mK_mean": 75.65494006143577,
+    "quantized_y_rms_mK_sd": 4.390934347116143,
+    "true_T_rms_mK_mean": 23.756597785729646,
+    "u_tv_per_min_mean": 0.08730336380004883,
+    "u_tv_per_min_sd": 0.008013695461375165,
+    "ready_s_mean": 27.4936,
+    "overshoot_mK_mean": 250.0,
+    "ss_mean_mK_mean": 0.4468085106382979
+  },
+  "rebuilt_e3a_mix_metrics": {
+    "quantized_y_rms_mK_mean": 78.4048989475896,
+    "quantized_y_rms_mK_sd": 4.283023121009237,
+    "true_T_rms_mK_mean": 25.45659534779373,
+    "u_tv_per_min_mean": 0.09184159088134765,
+    "u_tv_per_min_sd": 0.008812946652674639,
+    "ready_s_mean": 31.828799999999998,
+    "overshoot_mK_mean": 250.0,
+    "ss_mean_mK_mean": 1.2767760548142804
+  },
+  "holdout_warm50_metrics": {
+    "quantized_y_rms_mK_mean": 74.07903280201907,
+    "quantized_y_rms_mK_sd": 3.432659040315324,
+    "true_T_rms_mK_mean": 23.59824002783393,
+    "u_tv_per_min_mean": 0.08630318641662597,
+    "u_tv_per_min_sd": 0.006634174887210856,
+    "ready_s_mean": 33.9232,
+    "overshoot_mK_mean": 237.5,
+    "ss_mean_mK_mean": 0.6489812477461234
+  },
+  "holdout_mix50_metrics": {
+    "quantized_y_rms_mK_mean": 77.32619089434935,
+    "quantized_y_rms_mK_sd": 4.025680730211355,
+    "true_T_rms_mK_mean": 24.882292695370896,
+    "u_tv_per_min_mean": 0.09093585014343261,
+    "u_tv_per_min_sd": 0.007701255048802309,
+    "ready_s_mean": 39.55640000000001,
+    "overshoot_mK_mean": 247.5,
+    "ss_mean_mK_mean": 1.6157591056617382
+  },
+  "seven_scenarios_metrics": {
+    "dist_rms_mK_mean": 116.6526504734496,
+    "ss_rms_mK_mean": 34.265765560910815,
+    "u_tv_per_min_mean": 0.0020718261023061893,
+    "ready_s_mean": 33.82857142857143,
+    "overshoot_mK_mean": 77.84810073802362
+  }
+}

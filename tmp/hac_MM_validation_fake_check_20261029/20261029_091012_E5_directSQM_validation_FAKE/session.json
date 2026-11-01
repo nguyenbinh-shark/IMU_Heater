@@ -1,0 +1,129 @@
+{
+  "plan": {
+    "name": "E5_directSQM_validation",
+    "description": "Five fresh randomized comparison blocks; exploratory pilot excluded",
+    "environment": {
+      "room_reported_c": 26,
+      "room_source": "reported condition, no independent ambient thermometer",
+      "supply_nominal_V": 24,
+      "fan": "off, including cooldown"
+    },
+    "expect_vbat": 24,
+    "r_heater_ohm": 47.1,
+    "setup": [
+      "BOOST 0"
+    ],
+    "randomize": true,
+    "repeats": 5,
+    "require_precondition": true,
+    "precondition": {
+      "cooldown": true,
+      "cooldown_fan": 0,
+      "tol_K": 0.3,
+      "slope_K_per_min": 0.05,
+      "stable_window_s": 120,
+      "max_wait_s": 3600,
+      "settle_after_fan_s": 60,
+      "ref_window_s": 600
+    },
+    "host_limits": {
+      "max_temp_c": 45,
+      "max_mcu_c": 65,
+      "min_vbat": 23,
+      "max_vbat": 25,
+      "max_telemetry_age_s": 3
+    },
+    "parameter_source": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_multimodel_tune_20261029_085237\\candidate_wire_params.json",
+    "runs": [
+      {
+        "id": "HAC_candidate",
+        "mode": "CTRL",
+        "ctrl": "HACpurePI4H",
+        "params": [
+          0.897174,
+          0.836104,
+          0.76603,
+          0.221416,
+          0.674092,
+          0.489982,
+          0.037427,
+          0.092349,
+          0.922587
+        ],
+        "sp": 40.0,
+        "duration_s": 900,
+        "fan": 0
+      },
+      {
+        "id": "PI_original",
+        "mode": "CTRL",
+        "ctrl": "PI",
+        "params": [
+          -1.0800136075976077,
+          1.2154866997840907
+        ],
+        "sp": 40.0,
+        "duration_s": 900,
+        "fan": 0
+      },
+      {
+        "id": "FC_original",
+        "mode": "CTRL",
+        "ctrl": "FuzzypurePI4H",
+        "params": [
+          0.6906733730110857,
+          0.3265465926427502,
+          0.33395119991363836,
+          0.21076318682926515,
+          0.4418857789258172,
+          0.12505916446037263,
+          0.03051400548631983,
+          0.5217989842390388,
+          0.9109938665781582
+        ],
+        "sp": 40.0,
+        "duration_s": 900,
+        "fan": 0
+      },
+      {
+        "id": "HAC_u_original",
+        "mode": "CTRL",
+        "ctrl": "HACpure",
+        "params": [
+          0.5303020574306297,
+          0.08986906108378956,
+          0.6580255768450338,
+          0.6702489822415878,
+          0.5184447643989882,
+          0.8467548012721803
+        ],
+        "sp": 40.0,
+        "duration_s": 900,
+        "fan": 0
+      }
+    ]
+  },
+  "room_c": 26.0,
+  "fake": true,
+  "seed": 20261028,
+  "vcal": null,
+  "transport": "fake",
+  "idle_ref": {
+    "imu_c": 30.0,
+    "mcu_c": 34.562000000000005,
+    "t_s": 663.219,
+    "window_s": 600,
+    "stable": true
+  },
+  "start": "20261029_091012",
+  "stop_at": null,
+  "provenance": {
+    "plan_file": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_direct_MM_pilot_20261029\\validation_plan.json",
+    "plan_sha256": "879916279e45302f50c51517d3ac7e7f8004e1ebf3995ed0d8ed97c00616b98e",
+    "tuned_file": null,
+    "tuned_sha256": null,
+    "elf_sha256": "c0946fa1031d15efc89279cf9e4199420872e9bbf50b4bc9490e48f5a235f520",
+    "git_head": "4988a7ff8916b55d4addefff178f0c2a8b6ab1d8",
+    "git_dirty": true
+  }
+}

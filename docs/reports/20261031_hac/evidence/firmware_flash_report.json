@@ -1,0 +1,27 @@
+{
+  "completed_at": "2026-10-30T21:52:17.268434+07:00",
+  "flash_returncode": 0,
+  "command": [
+    "C:\\Program Files\\STMicroelectronics\\STM32Cube\\STM32CubeProgrammer\\bin\\STM32_Programmer_CLI.exe",
+    "-c",
+    "port=SWD",
+    "freq=1000",
+    "mode=UR",
+    "-w",
+    "C:\\Users\\shark\\IMU_Heater_runs\\firmware_large_ring_20261030_215001\\firmware\\build\\imu_heater_rig.hex",
+    "-v",
+    "-rst"
+  ],
+  "image_sha256": "393a91cd66c7a6b87b4cd194fcbff50c7b523ba5bdbeaabdda7a0fb0f916c7d5",
+  "elf_sha256": "1632678fd20ab14b0bcdba40811bf385f0219f5da7a4562babaca719c4fc1e13",
+  "preflash_off_report": "C:\\Users\\shark\\IMU_Heater_runs\\supply_check_20261030_215129\\off_check.json",
+  "preflash_off_report_sha256": "a5730ecdde7e76468a7ba4757e949f0bcbeffc277bd7562cd503872672df51ff",
+  "log": "C:\\Users\\shark\\IMU_Heater_runs\\firmware_large_ring_20261030_215001\\flash.log",
+  "log_sha256": "199326c945f097f25c0dd37538e19b159eab5ae328f37f2caea1c502dcedfa67",
+  "heat_requested": false,
+  "controller_structure_or_parameters_changed": false,
+  "logging_ring_bytes": 65536,
+  "fresh_postflash_OFF_verified": true,
+  "postflash_noheat_report": "C:\\Users\\shark\\IMU_Heater_runs\\supply_check_20261030_215217\\off_check.json",
+  "postflash_noheat_report_sha256": "fb9b44edad4a0d343dac3a7db57ad70bfb3df96d80e65bbcc1cf5d263aa7613b"
+}

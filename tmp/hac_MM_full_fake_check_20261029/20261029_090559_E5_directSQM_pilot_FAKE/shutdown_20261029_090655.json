@@ -1,0 +1,23 @@
+{
+  "host_time": "2026-10-29T09:06:54.962135+07:00",
+  "stop_at": null,
+  "errors": [],
+  "verified_off": true,
+  "state": {
+    "t_ms": 10207040,
+    "gx": 1558,
+    "gy": -1819,
+    "gz": 2221,
+    "n": 20,
+    "traw": 88,
+    "vbat_mV": 24000,
+    "mcu_mC": 37942,
+    "duty_cnt": 0,
+    "fan_pm": 0,
+    "mode": 0,
+    "faults": 0,
+    "temp_c": 34.0,
+    "mcu_c": 37.942,
+    "vbat": 24.0
+  }
+}

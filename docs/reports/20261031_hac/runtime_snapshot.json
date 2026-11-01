@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-10-31T06:19:25.972104+07:00",
+  "hardware_accessed": false,
+  "matching_experiment_or_tuner_processes": [],
+  "memory_GiB": {
+    "total_phys": 15.729,
+    "avail_phys": 2.576,
+    "total_page": 59.729,
+    "avail_page": 42.816
+  },
+  "tuner_memory_guard_satisfied": true,
+  "disk_free_GiB": {
+    "C:/": 140.44,
+    "P:/": 17.192
+  },
+  "new_wide_tuning_artifacts_present": {
+    "latest_wide_geometry_launch.json": false,
+    "latest_qualified_geometry_attempt.json": false,
+    "latest_qualified_geometry_tune.json": false
+  },
+  "last_hardware_readback_completed_at": "2026-10-31T04:05:44.561614+07:00",
+  "hardware_readback_is_not_a_current_live_measurement": true
+}

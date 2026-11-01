@@ -1,0 +1,319 @@
+{
+  "created_at": "2026-10-30T22:48:32.193011+07:00",
+  "status": "software_qualified",
+  "hardware_opened": false,
+  "research_trial_data": false,
+  "controller_selected": false,
+  "theory_source": "paper_v2/main.tex:203, all three shapes per variable are in (0,1)",
+  "search_box_all_nine": [
+    0.0025,
+    0.9975
+  ],
+  "search_box_is_not_blanket_admissibility": "Every exact wire-rounded vector must separately pass native positive measures, sum within 1e-6, all eleven knots interior and separated by at least 1e-6",
+  "tests": {
+    "vectors_tested": 4019,
+    "native_accepted": 3997,
+    "native_rejected": 22,
+    "max_Python_vs_native_knot_difference": 1.4159381434009077e-07,
+    "minimum_accepted_native_knot_gap": 1.0132789611816406e-06,
+    "all_accepted_surfaces_finite_in_range_and_zero_at_W": true,
+    "boundary_cases": [
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.03125
+      },
+      {
+        "params": [
+          0.0025,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": false,
+        "minimum_gap": 7.748603820800781e-07
+      },
+      {
+        "params": [
+          0.9975,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.0003117024898529053
+      },
+      {
+        "params": [
+          0.5,
+          0.0025,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00015625357627868652
+      },
+      {
+        "params": [
+          0.5,
+          0.9975,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00015625357627868652
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.0025,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.03125
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.9975,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00015625357627868652
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.0025,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": false,
+        "minimum_gap": 7.748603820800781e-07
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.9975,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00031173229217529297
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0025,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00015622377395629883
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.9975,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00015628337860107422
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0025,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.03125
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.9975,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00015622377395629883
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0025,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 1.5497207641601562e-06
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.9975,
+          0.5,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.0006234049797058105
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0025,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00031250715255737305
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.9975,
+          0.5
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00031250715255737305
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0025
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.03125
+      },
+      {
+        "params": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.9975
+        ],
+        "native_numerically_admissible": true,
+        "minimum_gap": 0.00031250715255737305
+      }
+    ]
+  },
+  "controller_equations_domains_rules_LS4_period_accumulator_PWM_or_reference_parameters_changed": false,
+  "software_geometry_does_not_prove_closed_loop_performance": true,
+  "sources_sha256": {
+    "C:\\Users\\shark\\IMU_Heater_runs\\prepare_wide_SQM_pipeline.py": "b912bad0c5c14493808a61d8b4e50b0477838dac4e7a814f06a4062899274c07",
+    "P:\\Prj_STM32\\IMU_Heater\\paper_v2\\main.tex": "2eb0b878b89474644e2610e282dd5bc8dd38391b82558d6c9b28272a5ca2729d",
+    "C:\\Users\\shark\\IMU_Heater_runs\\SQM_geometry_audit_20261030_201347\\audit.json": "482e6de22a7a449c5d33d91e17c7845e58295cb8b227188e8f75c7e97aa8d9b5",
+    "C:\\Users\\shark\\IMU_Heater_runs\\SQM_geometry_audit_20261030_201347\\sqm_geometry.dll": "bcc1b1943fe4e7aa5343b7d8b457acbe317c41531b67d0794de3c164bdf5b8cd",
+    "P:\\Prj_STM32\\IMU_Heater\\firmware\\App\\controllers.c": "5fb9e869ec0f1bb4e92b293d05c77d059b308e416dd702d2424ab54eb03c41e9",
+    "P:\\Prj_STM32\\IMU_Heater\\firmware\\App\\controllers.h": "43c6826e58c9e227eede81c3292f5dccb1b34f1be16e19250720d2290a7d66df",
+    "P:\\Prj_STM32\\IMU_Heater\\sim\\controllers.py": "e3ac57d658319f19f02da862b7fb6443986069ba5fe8057f96dd0c6e021b5dec"
+  }
+}

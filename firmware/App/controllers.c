@@ -346,8 +346,8 @@ int ctrl_configure(ctrl_t *c, ctrl_kind_t kind, const float *p, int n)
     case CTRL_HAC_PURE_PI4H:
     {
         float s_out[NL_MAX];
-        hedge_semantics4(-PPI_E_MIN / (PPI_E_MAX - PPI_E_MIN), p[0], p[1], p[2], c->c_in);
-        hedge_semantics4(-PPI_D_MIN / (PPI_D_MAX - PPI_D_MIN), p[3], p[4], p[5], c->c_d);
+        hedge_semantics4(0.5f, p[0], p[1], p[2], c->c_in);
+        hedge_semantics4(0.5f, p[3], p[4], p[5], c->c_d);
         hedge_semantics4(0.5f, p[6], p[7], p[8], s_out);
         fill_surface(c, s_out);
         break;
@@ -456,11 +456,34 @@ float ctrl_update(ctrl_t *c, float y, int new_sample)
         c->u = clampf(f, 0.0f, 1.0f);
         return c->u;
     }
+    case CTRL_HAC_PURE_PI4H:
+    {
+        if (!new_sample)
+            return c->u;
+        float e = c->sp - y;
+        if (fabsf(e) > 0.20f)
+            c->e1 = 0.0f;
+        else if (fabsf(e) > 0.05f)
+        {
+            float sgn = e > 0.0f ? 1.0f : -1.0f;
+            c->e1 = c->e1 * sgn > 0.0f ? clampf(c->e1 + sgn, -8.0f, 8.0f) : sgn;
+        }
+        int unidir = fabsf(e) <= 0.20f && fabsf(e) > 0.05f && fabsf(c->e1) >= 5.5f;
+        float xe = clampf((e + PURE_E_RANGE) / (2.0f * PURE_E_RANGE), 0.0f, 1.0f);
+        float si = 2.0f * bilinear(c, c->c_in, c->c_d, xe, 0.5f) - 1.0f;
+        float sp = 2.0f * bilinear(c, c->c_in, c->c_d, 0.5f, xe) - 1.0f;
+        float d_i = (unidir ? 1.5f : 1.0f) * si;
+        float u_p = unidir ? 0.0f : 2.0f * sp;
+        float v = u_p + c->integ;
+        c->u = clampf(v, 0.0f, 1.0f);
+        float w = clampf(v + d_i, 0.0f, 1.0f);
+        c->integ = clampf(w - u_p, 0.0f, 1.0f);
+        return c->u;
+    }
     case CTRL_FUZZY_PURE_PI:
     case CTRL_HAC_PURE_PI:
     case CTRL_FUZZY_PURE_PI15:
     case CTRL_HAC_PURE_PI15:
-    case CTRL_HAC_PURE_PI4H:
     case CTRL_FUZZY_PURE_PI4H:
     {
         if (!new_sample)

@@ -1,0 +1,12 @@
+{"status": "waiting_for_model_validation", "time": "2026-10-28T20:21:10.291735+07:00", "supervisor_pid": 1948, "stop_at": "2026-10-29T14:51:17.697814+07:00", "wait_pid": 24364, "validation_dir": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_model_validation_20261028_201416"}
+{"status": "stopped_for_review", "time": "2026-10-28T21:30:05.616933+07:00", "supervisor_pid": 1948, "stop_at": "2026-10-29T14:51:17.697814+07:00", "error": "RuntimeError('prospective model validation has not passed with verified shutdown')"}
+Traceback (most recent call last):
+  File "P:\Prj_STM32\IMU_Heater\bench\hac_after_model_validation.py", line 190, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "P:\Prj_STM32\IMU_Heater\bench\hac_after_model_validation.py", line 116, in main
+    model=validate_completed_model(args.validation_dir,args.out)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "P:\Prj_STM32\IMU_Heater\bench\hac_after_model_validation.py", line 72, in validate_completed_model
+    raise RuntimeError('prospective model validation has not passed with verified shutdown')
+RuntimeError: prospective model validation has not passed with verified shutdown

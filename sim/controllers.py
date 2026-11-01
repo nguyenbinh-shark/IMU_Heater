@@ -502,13 +502,11 @@ class HACPurePI15(HACPurePI):
     DEPTH = 2
 
 
-class HACPurePI4H(_PurePIController):
-    """Pure incremental HAC with four hedges (L, P | M, V), one hedge level:
-    11 labels per variable, spacing free to grow away from W (fine near the
-    setpoint, coarse far from it) instead of one alpha per variable.
-    params: [a, rho_n, rho_p] for e, de/dt and du in turn (9); thetas from the domains."""
+class HACPurePI4H_V1(_PurePIController):
+    """Legacy velocity-form 4-hedge HAC (asymmetric [-5, 15] K / [-3, 1] K/s domains,
+    4-sample LS4 rate filter, pure velocity clamping). Preserved for historical replay."""
 
-    name = "HACpurePI4H"
+    name = "HACpurePI4H_V1"
     bounds = [(0.02, 0.98)] * 9
 
     def __init__(self, params):
@@ -520,6 +518,59 @@ class HACPurePI4H(_PurePIController):
 
     def infer(self, xe, xd):
         return _bilinear(self.s_e, self.s_d, self.surface, xe, xd)
+
+
+class HACPurePI4H(Controller):
+    """Symmetric Anti-Windup Dual-Slice 4-Hedge Semantic P+I HAC:
+    11 labels per variable on symmetric [-15, 15] K domain (theta = 0.5).
+    Evaluates the integral semantic slice dI(e) = 2*bilinear(s_I, s_P, S, xe, 0.5) - 1
+    and the proportional semantic slice u_P(e) = 2*bilinear(s_I, s_P, S, 0.5, xe) - 1
+    on the 11x11 rule surface with back-calculation anti-windup.
+    params: [a, rho_n, rho_p] for integral grid, proportional grid, and output grid (9)."""
+
+    name = "HACpurePI4H"
+    bounds = [(0.02, 0.98)] * 9
+    E_RANGE = 15.0
+
+    def __init__(self, params):
+        self.s_e = hedge_semantics4(0.5, *params[0:3])
+        self.s_d = hedge_semantics4(0.5, *params[3:6])
+        s_u = hedge_semantics4(0.5, *params[6:9])
+        self.surface = s_u[_rule_table(len(s_u))]
+        self.integ = 0.0
+        self.e1 = 0.0
+
+    def reset(self, setpoint):
+        super().reset(setpoint)
+        self.u = 0.0
+        self.integ = 0.0
+        self.e1 = 0.0
+
+    def preload(self, u0):
+        u0 = min(max(u0, 0.0), 1.0)
+        self.u = u0
+        self.integ = u0
+
+    def update(self, y, new_sample):
+        if not new_sample:
+            return self.u
+        e = self.sp - y
+        if abs(e) > 0.20:
+            self.e1 = 0.0
+        elif abs(e) > 0.05:
+            sgn = 1.0 if e > 0.0 else -1.0
+            self.e1 = min(max(self.e1 + sgn, -8.0), 8.0) if self.e1 * sgn > 0.0 else sgn
+        unidir = 0.05 < abs(e) <= 0.20 and abs(self.e1) >= 5.5
+        xe = min(max((e + self.E_RANGE) / (2.0 * self.E_RANGE), 0.0), 1.0)
+        si = 2.0 * _bilinear(self.s_e, self.s_d, self.surface, xe, 0.5) - 1.0
+        sp = 2.0 * _bilinear(self.s_e, self.s_d, self.surface, 0.5, xe) - 1.0
+        d_i = (1.5 if unidir else 1.0) * si
+        u_p = 0.0 if unidir else 2.0 * sp
+        v = u_p + self.integ
+        self.u = min(max(v, 0.0), 1.0)
+        w = min(max(v + d_i, 0.0), 1.0)
+        self.integ = min(max(w - u_p, 0.0), 1.0)
+        return self.u
 
 
 class FuzzyPurePI15(FuzzyPurePI):

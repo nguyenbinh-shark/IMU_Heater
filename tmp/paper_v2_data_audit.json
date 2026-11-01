@@ -1,0 +1,105 @@
+{
+  "audited_saved_runs": 12,
+  "blocks": [
+    0,
+    1,
+    2
+  ],
+  "raw_metric_mismatches": [],
+  "tables_match": {
+    "tab_main.tex": true,
+    "tab_paired.tex": true,
+    "tab_dwt.tex": true
+  },
+  "hashes": {
+    "plan_sha256": {
+      "sha256": "c4c03ff3f5682ff3759e2d353b98646526c10c8c46f8fa7425ec1a80114c3f62",
+      "matches_session": true
+    },
+    "tuned_sha256": {
+      "sha256": "0f6137751bf552bbf13da8e353e1ee3c7843b218d3f2ff73e163bab23b06eb9a",
+      "matches_session": true
+    },
+    "elf_sha256": {
+      "sha256": "c0946fa1031d15efc89279cf9e4199420872e9bbf50b4bc9490e48f5a235f520",
+      "matches_session": true
+    }
+  },
+  "prefailed_runs_retained": 4,
+  "runs": [
+    {
+      "dir": "00_HACpure_r0",
+      "samples": 705,
+      "max_gap_s": 1.3200000000001637
+    },
+    {
+      "dir": "01_PI_r0_a2",
+      "samples": 705,
+      "max_gap_s": 1.3200000000006185
+    },
+    {
+      "dir": "02_HACpurePI4H_r0",
+      "samples": 705,
+      "max_gap_s": 1.320000000001528
+    },
+    {
+      "dir": "03_FuzzypurePI4H_r0",
+      "samples": 705,
+      "max_gap_s": 1.320000000001528
+    },
+    {
+      "dir": "04_HACpure_r1",
+      "samples": 705,
+      "max_gap_s": 1.3200000000001637
+    },
+    {
+      "dir": "05_HACpurePI4H_r1",
+      "samples": 705,
+      "max_gap_s": 1.320000000001528
+    },
+    {
+      "dir": "06_PI_r1",
+      "samples": 705,
+      "max_gap_s": 1.320000000001528
+    },
+    {
+      "dir": "07_FuzzypurePI4H_r1",
+      "samples": 705,
+      "max_gap_s": 1.320000000003347
+    },
+    {
+      "dir": "08_FuzzypurePI4H_r2",
+      "samples": 705,
+      "max_gap_s": 1.320000000003347
+    },
+    {
+      "dir": "09_HACpure_r2",
+      "samples": 705,
+      "max_gap_s": 1.320000000006985
+    },
+    {
+      "dir": "10_HACpurePI4H_r2",
+      "samples": 705,
+      "max_gap_s": 1.3200000000001637
+    },
+    {
+      "dir": "11_PI_r2",
+      "samples": 706,
+      "max_gap_s": 1.320000000001528
+    }
+  ],
+  "dwt_median_us": {
+    "HACpurePI4H": 4.182291666666666,
+    "FuzzypurePI4H": 341.27604166666663,
+    "PI": 0.7291666666666666,
+    "HACpure": 3.5989583333333335
+  },
+  "dwt_max_us": {
+    "HACpurePI4H": 4.53125,
+    "FuzzypurePI4H": 342.359375,
+    "PI": 0.8072916666666666,
+    "HACpure": 3.734375
+  },
+  "has_raw_hash_manifest": false,
+  "scope": "Only the previously saved twelve-run snapshot was recalculated."
+}

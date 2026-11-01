@@ -1,0 +1,100 @@
+{
+  "params": {
+    "r_heater": 47.1,
+    "duty_max": 0.05,
+    "duty_abs": 0.07,
+    "v_nom": 24.0,
+    "c_h": 0.15914519789887163,
+    "c_i": 0.05,
+    "c_b": 29.200533274178397,
+    "r_hi": 3.2554547018680595,
+    "r_ha": 99999.99999995899,
+    "r_hb": 72.65341854061064,
+    "r_ba": 10.0,
+    "p_self": 0.0,
+    "sensor_delay": 0.0
+  },
+  "delay_s": 0.1528282755270488,
+  "k_fan": null,
+  "room_c": 33.621428571428574,
+  "r_heater_measured": true,
+  "structure": "M3 three-node (sim/plant.py) + realistic sensor/event-gate/PWM model",
+  "sources": [
+    "warm_fixed_model_check_large_ring_20261030_215352/20261030_221502_E1c_warm_fixed_models/00_staircase_frozen_models_r0",
+    "20261028_133922_E1_step_identification",
+    "zero_heat_drift_20261028_213733/20261028_213745_E1c_zero_heat_mode_drift",
+    "20261023_134657_E3a_4fam_noFF_24V",
+    "hac_MM_validation_recovery_20261030_030335",
+    "hac_accuracy_pilot_20261030_152746/20261030_154955_E5_accuracySQM_pilot"
+  ],
+  "sensor_and_actuation_model": {
+    "integration_substep_s": 0.02,
+    "bmi088_quantization_K": 0.125,
+    "prequant_noise_sigma_K": 0.061,
+    "prequant_noise_ar1_rho": 0.15,
+    "physical_refresh_period_s": 1.276,
+    "event_gate_watchdog_ms": 1320,
+    "event_gate_fallback_step_ms": 1280,
+    "pwm_timer_arr": 10000,
+    "ambient_drift_amplitude_K": 0.12,
+    "board_initial_disequilibrium_K": 0.15
+  },
+  "ensemble_models": {
+    "M3_warm_20261030": {
+      "params": {
+        "r_heater": 47.1,
+        "duty_max": 0.05,
+        "duty_abs": 0.07,
+        "v_nom": 24.0,
+        "c_h": 0.15914519789887163,
+        "c_i": 0.05,
+        "c_b": 29.200533274178397,
+        "r_hi": 3.2554547018680595,
+        "r_ha": 99999.99999995899,
+        "r_hb": 72.65341854061064,
+        "r_ba": 10.0,
+        "p_self": 0.0,
+        "sensor_delay": 0.0
+      },
+      "delay_s": 0.1528282755270488,
+      "e1c_2460s_rmse_K": 0.11297131975309042
+    },
+    "M3_anchored_20261028": {
+      "params": {
+        "r_heater": 47.1,
+        "duty_max": 0.05,
+        "duty_abs": 0.07,
+        "v_nom": 24.0,
+        "c_h": 0.14165009593607863,
+        "c_i": 0.05,
+        "c_b": 27.362111103749655,
+        "r_hi": 19.79241489225769,
+        "r_ha": 2025.2924624487644,
+        "r_hb": 72.6834058193447,
+        "r_ba": 10.0,
+        "p_self": 0.6296993762373551,
+        "sensor_delay": 0.0
+      },
+      "delay_s": 0.3011709531774887,
+      "e1c_2460s_rmse_K": 0.3356586164993985
+    },
+    "M3_old_20261022": {
+      "params": {
+        "r_heater": 47.0,
+        "duty_max": 0.05,
+        "duty_abs": 0.07,
+        "v_nom": 24.0,
+        "c_h": 0.13961810133905586,
+        "c_i": 0.05,
+        "c_b": 16.58941243666793,
+        "r_hi": 21.320101236729258,
+        "r_ha": 280.45846095460456,
+        "r_hb": 91.77863178723304,
+        "r_ba": 38.999114844810904,
+        "p_self": 0.25838867174004443
+      },
+      "delay_s": 0.29289614581873724,
+      "e1c_2460s_rmse_K": 0.2790292231182805
+    }
+  }
+}

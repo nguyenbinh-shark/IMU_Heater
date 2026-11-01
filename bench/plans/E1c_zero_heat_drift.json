@@ -1,0 +1,21 @@
+{
+  "name": "E1c_zero_heat_mode_drift",
+  "description": "Diagnostic IDLE -> OPEN DUTY 0 -> IDLE, same telemetry, no heater or fan. Not a controller comparison.",
+  "expect_vbat": 24.0,
+  "r_heater_ohm": 47.1,
+  "precondition": {"cooldown": false},
+  "setup": ["DUTY 0", "BOOST 0"],
+  "host_limits": {
+    "max_duty_cnt": 0,
+    "max_temp_c": 50,
+    "max_mcu_c": 65,
+    "min_vbat": 23,
+    "max_vbat": 25,
+    "max_telemetry_age_s": 3
+  },
+  "runs": [
+    {"id": "idle_before", "mode": "IDLE", "duration_s": 900},
+    {"id": "open_zero", "mode": "OPEN", "duration_s": 900, "events": [[0, "DUTY 0"]]},
+    {"id": "idle_after", "mode": "IDLE", "duration_s": 900}
+  ]
+}

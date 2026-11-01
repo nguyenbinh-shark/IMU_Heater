@@ -37,7 +37,8 @@ def run_metrics(run, r_heater=None):
     g = g[(g["t"] >= 0) & (g["t"] < t_end)]
     t, y = c["t"].to_numpy(), c["temp"].to_numpy()
     t_dist = disturbance_time(run)
-    m = {"id": run["id"], "dir": os.path.basename(run["dir"]), "status": run["meta"].get("status")}
+    m = {"id": run["id"], "dir": os.path.basename(run["dir"]),
+         "status": run["meta"].get("status") or "incomplete: meta.json has no status (host crashed mid-run)"}
     m.update(temp_metrics(t, y, sp, t_dist, t_end))
     # What the board can show of the steady state (docs/09, 3.5): share of readings off
     # the setpoint, and actuator activity as sim/sim.py u_tv_per_min. u comes from the

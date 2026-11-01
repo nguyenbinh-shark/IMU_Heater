@@ -1,0 +1,69 @@
+{
+  "blocks": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "excluded": [
+    [
+      "01_PI_r0",
+      "communication failure (no ok status)"
+    ],
+    [
+      "13_HACpurePI4H_r3_a2",
+      "C gap 2.6 s"
+    ],
+    [
+      "18_HACpurePI4H_r4",
+      "communication failure (no ok status)"
+    ]
+  ],
+  "partial_not_used": [],
+  "macros": {
+    "NBlocks": 5,
+    "NRuns": 20,
+    "NPartial": 0,
+    "NExcluded": 3,
+    "NPreFail": 4,
+    "RmsHAC": "69.7",
+    "RmsFC": "130.6",
+    "RmsPI": "90.4",
+    "RmsHACu": "173.2",
+    "RmsPreHAC": "69.7",
+    "RmsPreFC": "117.3",
+    "RmsPrePI": "88.3",
+    "RmsPreHACu": "158.8",
+    "RmsRed": "47",
+    "AuHAC": "0.076",
+    "AuFC": "0.301",
+    "AuPI": "0.266",
+    "AuHACu": "1.476",
+    "ReadyHAC": "23",
+    "ReadyFC": "82",
+    "ReadyPI": "23",
+    "ReadyHACu": "72",
+    "OsHAC": "0.15",
+    "OsFC": "0.40",
+    "OsPI": "0.23",
+    "OsHACu": "1.07",
+    "SsMeanHACu": "+129",
+    "EnHAC": "23.8",
+    "EnFC": "23.6",
+    "DwtHAC": "4.17",
+    "DwtFC": "341.28",
+    "DwtPI": "0.73",
+    "DwtHACu": "3.60",
+    "DwtMaxHAC": "4.53",
+    "DwtMaxFC": "342.42",
+    "DwtRatio": "82",
+    "Vbat": "23.83",
+    "DRmsFC": "+60.9",
+    "DRmsPI": "+20.7",
+    "DRmsHACu": "+103.5",
+    "WarmModRmse": "113",
+    "OldModZeroRmse": "279",
+    "OldModOneRmse": "336"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "created_at": "2026-10-31T06:19:25.972104+07:00",
+  "report_evidence_only": true,
+  "files": [
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\combined_review_20261030_145125\\review.json",
+      "copy": "evidence\\mm_5block_review.json",
+      "sha256": "5007759dddae0f1bd175efcba9e8fccfc3cc07f74b96f183d5a29903e3b263a6",
+      "bytes": 9553
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\combined_review_20261030_145125\\root_review.json",
+      "copy": "evidence\\mm_5block_root_review.json",
+      "sha256": "76c4728e98fa751478b66a3ea414584b80f156fe2c22c5aeae0f2f80f9dc0b4d",
+      "bytes": 2325
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\pilot_review\\reviewed_metrics.csv",
+      "copy": "evidence\\pilot_metrics.csv",
+      "sha256": "a381c877f1bcc23b9c1522144d15b7a68aef6e5150179c76600e2e796fcbb0fe",
+      "bytes": 2194
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\root_pilot_review.json",
+      "copy": "evidence\\pilot_root_review.json",
+      "sha256": "023e18c6533a94a43dea28f1e8537647ce51df4d5dd448e699e6005d11b87b03",
+      "bytes": 2684
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\pilot_error_variance_and_SQM_slopes_20261030_221003\\audit.json",
+      "copy": "evidence\\pilot_variance_audit.json",
+      "sha256": "527de30fd8c32e6b4fe6fdf9f69978ad91f3de53efabf0993bed140e7af42b84",
+      "bytes": 8137
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\model_results.json",
+      "copy": "evidence\\frozen_model_results.json",
+      "sha256": "27729b71a93eedd125a3ab9b4ed3f0da0102610d222eb57f12c3e48c140a7e1a",
+      "bytes": 1692
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\data_quality.json",
+      "copy": "evidence\\fresh_model_data_quality.json",
+      "sha256": "ba742e09a84fd479f59b4ac3298f97e8536488660051a67d1a54eff7761335da",
+      "bytes": 156
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\fresh_repeat_review\\review.json",
+      "copy": "evidence\\additional_model_review.json",
+      "sha256": "2a340d54fcf0a6246a9cee4f1f18eb69c8a15aa4f5b6fe6457a5de7c4c50fe3e",
+      "bytes": 4234
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\qualified_predictor_registry.json",
+      "copy": "evidence\\qualified_predictor_registry.json",
+      "sha256": "49cd2499015cb9a69de6bbd44bd7edc3ba8e0f46c2ea566dc9cb46055f7a82bd",
+      "bytes": 4873
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\supply_check_20261031_040527\\off_check.json",
+      "copy": "evidence\\latest_recorded_off_check.json",
+      "sha256": "cbc841c88a2e8808de873ee87d907163a9f422f1ce7c56194286aa4bd9ebcb97",
+      "bytes": 1908
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\latest_wide_SQM_pipeline.json",
+      "copy": "evidence\\wide_SQM_pipeline.json",
+      "sha256": "abfc4baf8f1391e9ef04a21e855609b6d1d249e73ee5f08b59dfe53145909f48",
+      "bytes": 1170
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\SOFTWARE_ONLY_wide_SQM_box_20261030_224832\\qualification.json",
+      "copy": "evidence\\wide_SQM_software_qualification.json",
+      "sha256": "dd824a7fcbaab171b3897e6c82a5b634537ad4e63413545205c28b14a66bcf4c",
+      "bytes": 7551
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\firmware_large_ring_20261030_215001\\qualification.json",
+      "copy": "evidence\\firmware_build_qualification.json",
+      "sha256": "18eb855cc3d029eba082c1a4d65ae18bf6f5571683a4dd8e4815ccc63f5a1b5e",
+      "bytes": 52280
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\firmware_large_ring_20261030_215001\\flash_report.json",
+      "copy": "evidence\\firmware_flash_report.json",
+      "sha256": "634d849f578a3d6b6c04e6690023d5d58bad6c3591837e1e3b30779c17086ec6",
+      "bytes": 1364
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\new_candidate_command_replay_20261030_162100\\audit.json",
+      "copy": "evidence\\candidate_command_replay.json",
+      "sha256": "17f8ed087283b4a5d49baae83c6e3731b8076f3d5f9a1849a6f3f9af4af6de32",
+      "bytes": 5056
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\event_timing_study_20261030_193444\\ket_luan_kiem_tra_nhip.md",
+      "copy": "evidence\\event_timing_conclusion.md",
+      "sha256": "011ddb88519729b668a3c71f2610a2071f625fd4b0b06d1d8e97860c285ee4fc",
+      "bytes": 2960
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\pilot_review\\block_0_curves.png",
+      "copy": "pilot_5_controllers.png",
+      "sha256": "d4c791351490a33990f956a907bfb80ef86f39f69264eb05c5343c51237a4693",
+      "bytes": 188134
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\fresh_repeat_review\\registered_predictor_fresh_repeat.png",
+      "copy": "additional_model_fresh_prediction.png",
+      "sha256": "fb4a047a56825bbfca8b65910edccd0d230395aecc9ea5c9227d88f424693e2a",
+      "bytes": 255427
+    },
+    {
+      "source": "C:\\Users\\shark\\IMU_Heater_runs\\pilot_error_variance_and_SQM_slopes_20261030_221003\\old_pilot_error_decomposition.png",
+      "copy": "pilot_error_decomposition.png",
+      "sha256": "64cef7bfc713eef2e3a5502c6deb091a3f6cb989e2f4f0f1d42e2c7f6101cc94",
+      "bytes": 79743
+    }
+  ]
+}

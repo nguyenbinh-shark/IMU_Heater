@@ -1,0 +1,11 @@
+{
+  "out": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_MM_validation_retry_20261029_214033",
+  "status": "validation_supervisor_started",
+  "stage": "validation",
+  "requires_new_attempt_dir": false,
+  "completed_pilot_runs": 5,
+  "completed_validation_runs": 0,
+  "planned_validation_runs": 20,
+  "hardware_started": true,
+  "candidate": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_multimodel_tune_20261029_085237\\candidate_wire_params.json"
+}

@@ -1,0 +1,306 @@
+{
+  "created_at": "2026-10-30T14:51:25.258246+07:00",
+  "status": "awaiting_root_raw_curve_and_completion_review",
+  "dataset_description": "19 quality-valid original trials plus 1 separately recorded technical PI repeat",
+  "original_first_pass_valid": 19,
+  "original_first_pass_invalid": 1,
+  "technical_repeats_used": 1,
+  "original_validation_all_twenty_passed": false,
+  "logical_blocks_for_comparison": 5,
+  "fixed_performance_gates": {
+    "RMS_no_worse_than_PI_original": false,
+    "RMS_no_worse_than_FC_original": true,
+    "activity_lower_than_PI_original": true,
+    "activity_lower_than_FC_original": true,
+    "max_overshoot_at_most_1K": true,
+    "each_candidate_in_band_at_least_0995": true
+  },
+  "all_fixed_performance_gates_met": false,
+  "parameter_and_structure_checks": {
+    "nine_SQM_values_only": true,
+    "all_in_original_bounds": true,
+    "error_knots_strictly_ordered": true,
+    "rate_knots_strictly_ordered": true,
+    "output_knots_strictly_ordered": true,
+    "firmware_and_controller_sources_match_frozen_hashes": true
+  },
+  "all_parameter_checks_met": true,
+  "means": {
+    "FC_original": {
+      "ss_rms_K": 0.0996563228,
+      "u_tv_per_min": 0.23860036,
+      "PWM_TV_count_per_min": 120.0,
+      "ready_s": 51.004,
+      "overshoot_K": 0.3
+    },
+    "HAC_candidate": {
+      "ss_rms_K": 0.0728815463,
+      "u_tv_per_min": 0.04081828,
+      "PWM_TV_count_per_min": 21.04,
+      "ready_s": 69.336,
+      "overshoot_K": 0.375
+    },
+    "HAC_u_original": {
+      "ss_rms_K": 0.201250663,
+      "u_tv_per_min": 1.26128852,
+      "PWM_TV_count_per_min": 632.8,
+      "ready_s": 44.396,
+      "overshoot_K": 1.275
+    },
+    "PI_original": {
+      "ss_rms_K": 0.0676322667,
+      "u_tv_per_min": 0.21584436,
+      "PWM_TV_count_per_min": 108.56,
+      "ready_s": 21.752,
+      "overshoot_K": 0.15
+    }
+  },
+  "paired_by_block": {
+    "PI_original": {
+      "ss_rms_K": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": 0.005249279600045964,
+        "descriptive_95pct_t_interval": [
+          -0.002904827362334006,
+          0.013403386562425935
+        ],
+        "individual_differences": {
+          "0": -0.0009292656331412186,
+          "1": 0.0020387741780822644,
+          "2": 0.007924409631875406,
+          "3": 0.015473907396497288,
+          "4": 0.0017385724269160796
+        }
+      },
+      "u_tv_per_min": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -0.17502607999999995,
+        "descriptive_95pct_t_interval": [
+          -0.20147853969616344,
+          -0.14857362030383645
+        ],
+        "individual_differences": {
+          "0": -0.18429699999999993,
+          "1": -0.17428299999999997,
+          "2": -0.1731490000000001,
+          "3": -0.14251759999999986,
+          "4": -0.2008838
+        }
+      },
+      "PWM_TV_count_per_min": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -87.52000000000001,
+        "descriptive_95pct_t_interval": [
+          -101.23867346444233,
+          -73.80132653555769
+        ],
+        "individual_differences": {
+          "0": -91.4,
+          "1": -85.80000000000001,
+          "2": -87.4,
+          "3": -71.2,
+          "4": -101.80000000000001
+        }
+      },
+      "ready_s": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": 47.583999999999286,
+        "descriptive_95pct_t_interval": [
+          42.2657224811012,
+          52.90227751889737
+        ],
+        "individual_differences": {
+          "0": 54.45999999999958,
+          "1": 44.219999999999345,
+          "2": 44.08000000000038,
+          "3": 48.69999999999982,
+          "4": 46.45999999999731
+        }
+      },
+      "overshoot_K": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": 0.225,
+        "descriptive_95pct_t_interval": [
+          0.15558887237005503,
+          0.294411127629945
+        ],
+        "individual_differences": {
+          "0": 0.125,
+          "1": 0.25,
+          "2": 0.25,
+          "3": 0.25,
+          "4": 0.25
+        }
+      }
+    },
+    "FC_original": {
+      "ss_rms_K": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -0.026774776515214826,
+        "descriptive_95pct_t_interval": [
+          -0.04017493715366778,
+          -0.013374615876761869
+        ],
+        "individual_differences": {
+          "0": -0.024006536628929487,
+          "1": -0.03362270376826594,
+          "2": -0.013260871991020731,
+          "3": -0.021895206225024014,
+          "4": -0.041088563962833946
+        }
+      },
+      "u_tv_per_min": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -0.19778208,
+        "descriptive_95pct_t_interval": [
+          -0.2372684215920992,
+          -0.1582957384079008
+        ],
+        "individual_differences": {
+          "0": -0.18959859999999995,
+          "1": -0.19178080000000003,
+          "2": -0.15875820000000002,
+          "3": -0.20198299999999997,
+          "4": -0.24678979999999995
+        }
+      },
+      "PWM_TV_count_per_min": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -98.96000000000001,
+        "descriptive_95pct_t_interval": [
+          -118.64528949377834,
+          -79.27471050622168
+        ],
+        "individual_differences": {
+          "0": -93.4,
+          "1": -95.4,
+          "2": -80.80000000000001,
+          "3": -101.2,
+          "4": -124.0
+        }
+      },
+      "ready_s": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": 18.331999999999788,
+        "descriptive_95pct_t_interval": [
+          10.608957729120856,
+          26.05504227087872
+        ],
+        "individual_differences": {
+          "0": 8.38000000000011,
+          "1": 19.780000000000655,
+          "2": 21.26000000000022,
+          "3": 24.959999999999127,
+          "4": 17.279999999998836
+        }
+      },
+      "overshoot_K": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": 0.075,
+        "descriptive_95pct_t_interval": [
+          -0.01001092258228213,
+          0.1600109225822821
+        ],
+        "individual_differences": {
+          "0": 0.0,
+          "1": 0.125,
+          "2": 0.125,
+          "3": 0.0,
+          "4": 0.125
+        }
+      }
+    },
+    "HAC_u_original": {
+      "ss_rms_K": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -0.1283691167614711,
+        "descriptive_95pct_t_interval": [
+          -0.142865800961517,
+          -0.11387243256142525
+        ],
+        "individual_differences": {
+          "0": -0.1257981668706603,
+          "1": -0.1282614182668124,
+          "2": -0.13632349458808316,
+          "3": -0.14092058488059273,
+          "4": -0.11054191920120689
+        }
+      },
+      "u_tv_per_min": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -1.2204702399999998,
+        "descriptive_95pct_t_interval": [
+          -1.4345355302893363,
+          -1.0064049497106633
+        ],
+        "individual_differences": {
+          "0": -1.0297102,
+          "1": -1.2350153999999998,
+          "2": -1.4059844,
+          "3": -1.3704653999999998,
+          "4": -1.0611758
+        }
+      },
+      "PWM_TV_count_per_min": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -611.7599999999999,
+        "descriptive_95pct_t_interval": [
+          -718.9419150341532,
+          -504.57808496584653
+        ],
+        "individual_differences": {
+          "0": -516.0,
+          "1": -619.1999999999999,
+          "2": -704.6,
+          "3": -686.8,
+          "4": -532.2
+        }
+      },
+      "ready_s": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": 24.939999999999237,
+        "descriptive_95pct_t_interval": [
+          9.023242924502977,
+          40.856757075495494
+        ],
+        "individual_differences": {
+          "0": 42.05999999999949,
+          "1": 24.019999999998618,
+          "2": 12.579999999999927,
+          "3": 33.099999999999454,
+          "4": 12.93999999999869
+        }
+      },
+      "overshoot_K": {
+        "n_blocks": 5,
+        "mean_HAC_minus_reference": -0.9,
+        "descriptive_95pct_t_interval": [
+          -1.0700218451645642,
+          -0.7299781548354358
+        ],
+        "individual_differences": {
+          "0": -1.0,
+          "1": -0.75,
+          "2": -0.75,
+          "3": -1.0,
+          "4": -1.0
+        }
+      }
+    }
+  },
+  "excluded_original": {
+    "path": "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\20261029_223148_E5_directSQM_validation\\16_PI_original_r4",
+    "C_max_gap_s": 3.8400000000001455,
+    "maximum_sequence_jump": 3,
+    "raw_data_preserved": true
+  },
+  "limitations": [
+    "Block 4 PI is a later technical repeat, outside its original randomized time position.",
+    "Block 3 spans reconnects and fresh references. Report sensitivity summaries, not only the combined result.",
+    "Blocks 0-1 used a source reported as battery; later voltage was approximately 24.08 V.",
+    "Ambient 26 C was reported, without an independent thermometer.",
+    "Five blocks and descriptive paired intervals do not prove universal superiority or global closed-loop stability.",
+    "Recorded shutdowns are verified; current live board state must be checked separately by the root after hardware owner exit."
+  ],
+  "completion_not_decided_by_this_script": true
+}

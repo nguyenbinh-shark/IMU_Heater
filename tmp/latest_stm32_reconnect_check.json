@@ -1,0 +1,14 @@
+{
+  "time": "2026-10-29T21:40:01.178924+07:00",
+  "returncode": 0,
+  "out": "P:\\Prj_STM32\\IMU_Heater\\data\\stlink_reconnect_20261029_213935",
+  "command": [
+    "C:\\Program Files\\Python311\\python.exe",
+    "-X",
+    "utf8",
+    "-u",
+    "bench/stlink_smoke.py",
+    "--seconds",
+    "2"
+  ]
+}

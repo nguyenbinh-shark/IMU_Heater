@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-10-30T18:12:18.721231+07:00",
+  "approved_for_fresh_validation": false,
+  "pilot_session": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot",
+  "pilot_gate_result_sha256": "aa36af680b21defdf06cd4d1ea571197fd69e9670a5a2a0b36c3a53dc419d9e4",
+  "pilot_review_inputs_sha256": "35cba9e8e198076c492482a673d09792d0911af3a93f8419910546d1808d3bf2",
+  "pilot_reviewed_metrics_sha256": "a381c877f1bcc23b9c1522144d15b7a68aef6e5150179c76600e2e796fcbb0fe",
+  "controller_structure_unchanged": true,
+  "frozen_sources_verified": 48,
+  "review_input_hashes_verified": 29,
+  "all_five_trials_quality_passed": true,
+  "curve_reviews": [
+    {
+      "path": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\pilot_review\\block_0_curves.png",
+      "sha256": "d4c791351490a33990f956a907bfb80ef86f39f69264eb05c5343c51237a4693",
+      "acceptable": true,
+      "observation": "Candidate warm-up is smooth but slower than PI; no growing oscillation visible over the recorded 900 s; last300s in-band fraction is 1.0. This is finite-window behavior, not a general stability proof."
+    }
+  ],
+  "all_pilot_gates_met": false,
+  "failed_gates": [
+    "RMS_no_worse_than_both_references"
+  ],
+  "candidate_RMS_K": 0.083155839344097,
+  "PI_RMS_K": 0.0682221028637269,
+  "FC_RMS_K": 0.1034639417093827,
+  "candidate_RMS_ratio_to_PI": 1.2188988004400878,
+  "candidate_RMS_ratio_to_FC": 0.8037180680557423,
+  "command_TV_reduction_vs_PI_percent": 88.20487653532028,
+  "PWM_count_TV_reduction_vs_PI_percent": 87.81925343811395,
+  "max_candidate_overshoot_K": 0.375,
+  "candidate_ready_s": 82.93999999999869,
+  "historical_HOST_SWD_events": 1,
+  "HOST_SWD_event_evidence": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\host_swd_transient_20261030_170500.json",
+  "host_event_disposition": "Retained: no G gap or C sequence loss, no board faults or debugger restart. Event and raw logs preserved; do not claim zero link errors.",
+  "ambient_independently_measured": false,
+  "one_block_pilot_not_statistical_validation": true,
+  "fresh_no_heat_check": "C:\\Users\\shark\\IMU_Heater_runs\\supply_check_20261030_180949\\off_check.json",
+  "fresh_no_heat_check_sha256": "727d2db49aca9c60f16c2a459a1cba0a1116be9b966c255d079f0def240d99f1",
+  "fresh_no_heat_verified_off": true,
+  "fresh_no_heat_completed_at": "2026-10-30T18:10:06.036749+07:00",
+  "next_action": "Diagnose fixed-model prediction errors and retune only nine admissible SQM parameters; do not launch the twenty-trial validation for this failed candidate.",
+  "goal_achieved": false
+}

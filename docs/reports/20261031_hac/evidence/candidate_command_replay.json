@@ -1,0 +1,112 @@
+{
+  "created_at": "2026-10-30T16:21:36.825262+07:00",
+  "scope": "Archived raw C updates, recorded input replay, no thermal model and no hardware access",
+  "alignment": "No sample shifts; C contains post-update output for the temperature on that same C row (rig.c control_sample). Reset at MODE CTRL with BOOST 0.",
+  "threshold_normalized": 0.0002,
+  "threshold_note": "Existing software qualification tolerance; exact ppm residuals also reported. Not a plant performance gate.",
+  "source_sha256": {
+    "C:\\Users\\shark\\IMU_Heater_runs\\new_candidate_command_replay_input_20261030_162100.json": "5c0eb5987be1fe775cfb731d0c1f0cf009a3de09693a85ca744348a45d8d0c38",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_qualification_20261030_152105\\hac_kernel.dll": "fe306f781442f777b0f8ae3bd92492ab27f51c7e6bbe697b497006053685b256",
+    "P:\\Prj_STM32\\IMU_Heater\\firmware\\App\\rig.c": "1b9bd077d4c43a10fc8bebe01a587cbf0b5664ccbce25009a255954f81335f16",
+    "P:\\Prj_STM32\\IMU_Heater\\firmware\\App\\controllers.c": "5fb9e869ec0f1bb4e92b293d05c77d059b308e416dd702d2424ab54eb03c41e9",
+    "P:\\Prj_STM32\\IMU_Heater\\sim\\controllers.py": "e3ac57d658319f19f02da862b7fb6443986069ba5fe8057f96dd0c6e021b5dec",
+    "C:\\Users\\shark\\IMU_Heater_runs\\audit_measured_command_replay.py": "31e2e428181c58f0be7dcc113d918fa191887cd4cc0eff2b3a0bb95e239fe59b"
+  },
+  "trials": [
+    {
+      "logical_index": 0,
+      "analysis_block": 0,
+      "id": "HAC_candidate",
+      "actual_trial": "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\00_HAC_candidate_r0",
+      "origin": "new_accuracy_pilot",
+      "raw_metadata_not_rewritten": true,
+      "rows": 706,
+      "first_seq": 23842,
+      "last_seq": 24547,
+      "wire_tokens": [
+        "0.840444",
+        "0.925817",
+        "0.187119",
+        "0.227447",
+        "0.759087",
+        "0.813988",
+        "0.050223",
+        "0.039578",
+        "0.952439"
+      ],
+      "wire_matches_six_decimal_metadata": true,
+      "native_modes": {
+        "standard_float32": {
+          "max_abs_normalized": 7.16173553466648e-06,
+          "rms_normalized": 4.010207941701687e-06,
+          "max_abs_ppm": 7.16173553466648,
+          "count_above_2e_4": 0,
+          "max_held_change": 0.0,
+          "params_float32": [
+            0.840444028377533,
+            0.9258170127868652,
+            0.1871190071105957,
+            0.2274470031261444,
+            0.7590870261192322,
+            0.8139879703521729,
+            0.05022300034761429,
+            0.03957799822092056,
+            0.95243901014328
+          ]
+        },
+        "firmware_parser_separate": {
+          "max_abs_normalized": 7.16173553466648e-06,
+          "rms_normalized": 4.010207941701687e-06,
+          "max_abs_ppm": 7.16173553466648,
+          "count_above_2e_4": 0,
+          "max_held_change": 0.0,
+          "params_float32": [
+            0.840444028377533,
+            0.9258170127868652,
+            0.1871190071105957,
+            0.2274470031261444,
+            0.7590869665145874,
+            0.8139879703521729,
+            0.05022300407290459,
+            0.03957799822092056,
+            0.95243901014328
+          ]
+        },
+        "firmware_parser_fused": {
+          "max_abs_normalized": 7.16173553466648e-06,
+          "rms_normalized": 4.010207941701687e-06,
+          "max_abs_ppm": 7.16173553466648,
+          "count_above_2e_4": 0,
+          "max_held_change": 0.0,
+          "params_float32": [
+            0.840444028377533,
+            0.9258170127868652,
+            0.1871190071105957,
+            0.2274470031261444,
+            0.7590869665145874,
+            0.8139879703521729,
+            0.05022300407290459,
+            0.03957799822092056,
+            0.95243901014328
+          ]
+        }
+      },
+      "python_vs_hardware": {
+        "max_abs_normalized": 7.644033242965032e-06,
+        "rms_normalized": 4.273180415030368e-06,
+        "max_abs_ppm": 7.6440332429650315,
+        "count_above_2e_4": 0
+      },
+      "input_sha256": {
+        "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\00_HAC_candidate_r0\\meta.json": "0d380530a7f70b9c5941c2b06adf42957a19c40fec984ee1025fed0348148ece",
+        "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\00_HAC_candidate_r0\\C.csv": "ba50cb82e368b2512a8c665faf667bd0754f9eca56546e74e7923aac5e7bd2d5",
+        "C:\\Users\\shark\\IMU_Heater_runs\\hac_accuracy_pilot_20261030_152746\\20261030_154955_E5_accuracySQM_pilot\\00_HAC_candidate_r0\\events.csv": "848e425fcec88242db98968cda793167a8f2f6bef23d9f90af1f6339b816152e"
+      }
+    }
+  ],
+  "trials_checked": 1,
+  "updates_checked": 706,
+  "all_native_modes_within_existing_qualification_tolerance": true,
+  "all_python_within_existing_qualification_tolerance": true,
+  "goal_achieved": false
+}

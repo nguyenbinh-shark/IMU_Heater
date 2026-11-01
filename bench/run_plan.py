@@ -32,6 +32,49 @@ IDLE_GUESS_C = 35.0        # powered idle BMI088 on 22/10: 31.9-34.7 degC
 OPEN_LOOP_LIMIT_C = 55.0   # firmware trips at 60 degC; the 1 % fit has no slow board mode
 
 
+class DeadlineReached(KeyboardInterrupt):
+    """Unwind every experiment phase through its normal heater-off cleanup."""
+
+
+class SafetyStop(RuntimeError):
+    """Terminal host guard for a plan which explicitly declares host_limits."""
+
+
+class DeadlineRig(Rig):
+    def __init__(self, transport, stop_at=None, limits=None):
+        super().__init__(transport)
+        self.stop_at = stop_at
+        self.limits = limits or {}
+        self._seen_tick = None
+        self._seen_at = time.monotonic()
+
+    def check_deadline(self):
+        if self.stop_at is not None and time.time() >= self.stop_at:
+            raise DeadlineReached()
+        if self.limits and self.state:
+            tick = self.state.get("t_ms")
+            if tick != self._seen_tick:
+                self._seen_tick, self._seen_at = tick, time.monotonic()
+            if time.monotonic() - self._seen_at > self.limits.get("max_telemetry_age_s", 3):
+                raise SafetyStop("telemetry did not advance")
+            if "max_duty_cnt" in self.limits and self.state.get("duty_cnt", 0) > self.limits["max_duty_cnt"]:
+                raise SafetyStop(f"duty_cnt={self.state['duty_cnt']} exceeds max_duty_cnt={self.limits['max_duty_cnt']}")
+            for field, limit, upper in [("temp_c", "max_temp_c", True),
+                                         ("mcu_c", "max_mcu_c", True),
+                                         ("vbat", "max_vbat", True),
+                                         ("vbat", "min_vbat", False)]:
+                if limit in self.limits and field in self.state:
+                    value, bound = self.state[field], self.limits[limit]
+                    if (value >= bound if upper else value <= bound):
+                        raise SafetyStop(f"{field}={value:.3f} outside {limit}={bound}")
+
+    def wait_for(self, pred, timeout_s, device_time=True):
+        def checked(state):
+            self.check_deadline()
+            return pred(state)
+        return super().wait_for(checked, timeout_s, device_time)
+
+
 # ---- preflight (real board only) ------------------------------------------------
 
 def check_open_loop(plan):
@@ -183,9 +226,10 @@ def idle_reference(rig, pc, log_path=None):
 
 
 def cooldown(rig, pc, ref):
-    """Fan at full until IMU and MCU are back near the idle reference, then
+    """Cool until IMU and MCU are back near the idle reference, then
     fan off and wait for the IMU to sit flat at the reference. The MCU sensor
-    moves in ~0.4 K ADC steps, so it is compared as a 60 s mean."""
+    moves in ~0.4 K ADC steps, so it is compared as a 60 s mean.
+    Existing plans use full fan; cooldown_fan=0 requests passive cooling."""
     h, t_end = History(rig), rig.now_s() + pc["max_wait_s"]
     h.add()
 
@@ -194,7 +238,7 @@ def cooldown(rig, pc, ref):
         return h.imu[-1] > ref["imu_c"] + pc["tol_K"] or mcu > ref["mcu_c"] + pc["tol_K"]
 
     if rig.state["temp_c"] > ref["imu_c"] + pc["tol_K"]:
-        rig.cmd("FAN 1")
+        rig.cmd(f"FAN {pc.get('cooldown_fan', 1)}")
     while hot() and rig.now_s() < t_end:
         rig.sleep_device(1.0)
         h.add()
@@ -250,6 +294,12 @@ def execute(rig, run, run_dir, plan, ref, precondition_met=None):
         except TimeoutError as exc:   # telemetry stopped: the debug/serial link failed
             status = f"host link: {exc}"
         meta["status"] = status
+    except DeadlineReached:
+        meta["status"] = "interrupted (scheduled deadline)"
+        raise
+    except SafetyStop as exc:
+        meta["status"] = f"host safety: {exc}"
+        raise
     finally:
         rig.on_sample = None
         try:
@@ -289,7 +339,17 @@ def main():
     ap.add_argument("--resume", help="continue this session folder: same plan, seed and run order")
     ap.add_argument("--start", type=int, default=0, help="with --resume: index of the first run to do (0-based)")
     ap.add_argument("--resume-reason", default="", help="with --resume: why, saved in resume_<time>.json")
+    ap.add_argument("--stop-at", help="absolute ISO 8601 deadline with timezone, e.g. 2026-10-24T20:00:00+07:00")
     args = ap.parse_args()
+    stop_at = None
+    if args.stop_at:
+        deadline = dt.datetime.fromisoformat(args.stop_at)
+        if deadline.tzinfo is None:
+            ap.error("--stop-at requires a timezone offset")
+        stop_at = deadline.timestamp()
+        if time.time() >= stop_at:
+            raise SystemExit("Scheduled deadline already reached; board not opened")
+        print(f"Scheduled stop: {args.stop_at}", flush=True)
 
     with open(args.plan, encoding="utf-8") as f:
         plan = json.load(f)
@@ -321,9 +381,10 @@ def main():
         # A sleeping PC stops the heartbeat and the board drops to IDLE mid-run.
         import ctypes
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # CONTINUOUS | SYSTEM_REQUIRED
-    rig = Rig(transport)
-    rig.start()
+    rig = DeadlineRig(transport, stop_at, plan.get("host_limits"))
+    session = args.resume
     try:
+        rig.start()
         rig.cmd("MODE IDLE")
         rig.cmd("FAN 0")
         if args.vcal:
@@ -348,7 +409,8 @@ def main():
                    if pc.get("cooldown") else None)
             with open(os.path.join(session, f"resume_{stamp}.json"), "w", encoding="utf-8") as f:
                 json.dump({"start_index": args.start, "room_c": room, "idle_ref": ref, "start": stamp,
-                           "reason": args.resume_reason, "provenance": provenance(args.plan, plan)}, f, indent=2)
+                           "reason": args.resume_reason, "stop_at": args.stop_at,
+                           "provenance": provenance(args.plan, plan)}, f, indent=2)
         else:
             seed = args.seed
             session = os.path.join(args.out, f"{stamp}_{plan['name']}" + ("_FAKE" if args.fake else ""))
@@ -357,12 +419,16 @@ def main():
             with open(os.path.join(session, "session.json"), "w", encoding="utf-8") as f:
                 json.dump({"plan": plan, "room_c": room, "fake": args.fake, "seed": seed, "vcal": args.vcal,
                            "transport": "fake" if args.fake else "stlink" if args.stlink else f"serial {args.port}",
-                           "idle_ref": ref, "start": stamp, "provenance": provenance(args.plan, plan)},
+                           "idle_ref": ref, "start": stamp, "stop_at": args.stop_at,
+                           "provenance": provenance(args.plan, plan)},
                           f, indent=2)
 
         todo = schedule(plan, seed)
+        if plan.get("require_precondition") and ref and not ref.get("stable"):
+            raise SafetyStop("initial idle reference did not satisfy precondition")
         host_errors = 0
         for i, (rep, run) in enumerate(todo):
+            rig.check_deadline()
             if i < args.start:
                 continue
             run_dir = os.path.join(session, f"{i:02d}_{run['id'].replace('+', 'p')}_r{rep}")
@@ -375,7 +441,12 @@ def main():
             t_host = time.time()
             try:
                 met = cooldown(rig, pc, ref) if ref else None
+                if plan.get("require_precondition") and ref and not met:
+                    raise SafetyStop("cooldown precondition was not met; run not started")
                 status = execute(rig, run, run_dir, plan, ref, met)
+            except SafetyStop as exc:
+                print(f"Stopping the plan on a host safety guard: {exc}", flush=True)
+                break
             except (TimeoutError, RuntimeError, OSError) as exc:
                 status = f"host error: {exc!r}"
             print(f"  -> {status} ({time.time() - t_host:.0f} s host)", flush=True)
@@ -394,14 +465,34 @@ def main():
                 print("Stopping the plan: the host link failed on two runs in a row.", flush=True)
                 break
         print("Session:", session)
+    except DeadlineReached:
+        print("\nScheduled deadline reached: stopping heater and fan.", flush=True)
     except KeyboardInterrupt:
         print("\nInterrupted: heater and fan off.", flush=True)
     finally:
+        shutdown = {"host_time": dt.datetime.now().astimezone().isoformat(),
+                    "stop_at": args.stop_at, "errors": []}
         for c in ("MODE IDLE", "FAN 0"):
             try:
-                rig.send(c)
-            except Exception:
-                pass
+                rig.cmd(c)
+            except Exception as exc:
+                shutdown["errors"].append(repr(exc))
+        try:
+            # Bypass the elapsed experiment deadline only for the shutdown check.
+            previous_tick = rig.state.get("t_ms", -1)
+            shutdown["verified_off"] = Rig.wait_for(
+                rig, lambda s: s.get("t_ms", -1) > previous_tick and
+                s.get("mode") == 0 and s.get("duty_cnt") == 0 and s.get("fan_pm") == 0,
+                timeout_s=3, device_time=False)
+        except Exception as exc:
+            shutdown["verified_off"] = False
+            shutdown["errors"].append(repr(exc))
+        shutdown["state"] = dict(rig.state)
+        print("FINAL_OFF", json.dumps(shutdown), flush=True)
+        if session and os.path.isdir(session):
+            with open(os.path.join(session, dt.datetime.now().strftime("shutdown_%Y%m%d_%H%M%S.json")),
+                      "w", encoding="utf-8") as f:
+                json.dump(shutdown, f, indent=2)
         rig.close()
 
 

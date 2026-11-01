@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-10-31T04:03:27.506771+07:00",
+  "status": "visual_review_completed_eligible_for_simulation_development_only",
+  "registration": "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\prospective_registration.json",
+  "registration_sha256": "d01d8a5d1af82cd9cad4ffc9c7abb1c79cb7b8af787f8ebb9eac8c1e2a57b689",
+  "registered_at": "2026-10-30T21:53:52.796685+07:00",
+  "first_fresh_nonzero_DUTY": {
+    "host_t": "1793374209.630",
+    "t_ms": "2272067",
+    "dir": ">",
+    "text": "DUTY 0.0065"
+  },
+  "registration_precedes_first_fresh_heat": true,
+  "campaign": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352",
+  "run": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\20261030_221502_E1c_warm_fixed_models\\00_staircase_frozen_models_r0",
+  "result": {
+    "rmse_K": 0.11297131975309042,
+    "full_rmse_K": 0.11191361768455638,
+    "mean_error_K": -0.05950209030418919,
+    "baseline_c": 33.621428571428574,
+    "initial_board_offset_c": 0.0,
+    "postheat_parameters_fitted": false,
+    "gate_rmse_K": 0.25,
+    "segments": [
+      {
+        "start_s": 60,
+        "rmse_K": 0.08209828689651195,
+        "mean_error_K": -0.002816277910774152
+      },
+      {
+        "start_s": 660,
+        "rmse_K": 0.07263814758551895,
+        "mean_error_K": 0.004023163106892785
+      },
+      {
+        "start_s": 1260,
+        "rmse_K": 0.13226891133955115,
+        "mean_error_K": -0.11235569956338051
+      },
+      {
+        "start_s": 1860,
+        "rmse_K": 0.14639510992745383,
+        "mean_error_K": -0.12614239800173788
+      }
+    ],
+    "passed": true
+  },
+  "model_gate_passed": true,
+  "data_quality": {
+    "G_max_gap_s": 0.02,
+    "C_max_gap_s": 1.32,
+    "C_sequence_contiguous": true,
+    "actual_duty_steps_verified": true,
+    "fan_and_faults_zero": true
+  },
+  "primary_two_model_plan_unchanged": true,
+  "extra_predictor_is_not_a_primary_gate_result": true,
+  "physical_controller_acceptance_gates_unchanged": true,
+  "postheat_parameters_fitted": false,
+  "controller_structure_changed": false,
+  "independent_temperature_probe_available": false,
+  "actual_sub_LSB_stability_verified": false,
+  "training_RMSE_K": 0.09498711030188475,
+  "thermal_parameters_at_numeric_fit_boundary": [
+    "r_ha"
+  ],
+  "parameter_values_are_predictive_coordinates_not_independent_physical_measurements": true,
+  "plot": "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\fresh_repeat_review\\registered_predictor_fresh_repeat.png",
+  "plot_sha256": "fb4a047a56825bbfca8b65910edccd0d230395aecc9ea5c9227d88f424693e2a",
+  "prediction": "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\validation_prediction.csv",
+  "prediction_sha256": "0bd954412c75dd9c4c5069d13af5e1056c5e847160608514d6382a01b35aaf4b",
+  "source_script_sha256": "d987cf4bf9b2eb2aa27e9bb1635ae769156078f12bd3f827700acd51a6fe4373",
+  "eligible_for_controller_tuning": true,
+  "hardware_controller_validated": false,
+  "goal_achieved": false,
+  "visual_curve_review_completed": true,
+  "visual_curve_reviewed_at": "2026-10-31T04:05:27.004222+07:00",
+  "root_observations": [
+    "Viewed the complete separately registered forecast plot and its residuals against the same BMI088 readings.",
+    "The first two heated plateaus and transitions are close to the measured curve. The final two plateaus have an approximately -0.11 to -0.13 K mean prediction error.",
+    "All four segment RMSE values and the full-heated RMSE satisfy the unchanged 0.25 K criterion. This supports use as a warm-board development predictor.",
+    "The residual bias, quantized readings and fitting-boundary r_ha are retained as limitations; individual R/C values are predictive coordinates rather than independently measured physical constants.",
+    "Primary model failures remain failures. Additional predictor acceptance does not authorize a controller or replace the future pilot and twenty fresh measured comparisons."
+  ],
+  "model_gate_or_controller_acceptance_limits_changed": false
+}

@@ -1,0 +1,36 @@
+{
+  "reviewed_at": "2026-10-30T14:55:16.393172+07:00",
+  "reviewer": "root",
+  "dataset": "19 quality-valid originals plus one separate technical PI repeat",
+  "raw_curves_inspected": [
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\combined_review_20261030_145125\\block_0_curves.png",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\combined_review_20261030_145125\\block_1_curves.png",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\combined_review_20261030_145125\\block_2_curves.png",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\combined_review_20261030_145125\\block_3_curves.png",
+    "C:\\Users\\shark\\IMU_Heater_runs\\hac_MM_validation_recovery_20261030_030335\\combined_review_20261030_145125\\block_4_curves.png"
+  ],
+  "curve_findings": [
+    "Candidate warms smoothly toward 40 C with 0.375 K recorded overshoot in all five trials.",
+    "No growing or sustained large thermal oscillation is apparent in the five 900 s candidate traces.",
+    "Candidate actual PWM changes are much smaller than PI, FC and original HAC-u; PI enters readiness sooner.",
+    "Candidate RMS is slightly above PI in four of five paired blocks."
+  ],
+  "all_review_inputs_hash_verified": true,
+  "review_input_count": 118,
+  "recorded_shutdowns_verified": true,
+  "fresh_no_heat_off_check": "C:\\Users\\shark\\IMU_Heater_runs\\supply_check_20261030_145140\\off_check.json",
+  "current_off_verified_at": "2026-10-30T14:51:57.443050+07:00",
+  "fixed_gates": {
+    "RMS_no_worse_than_PI_original": false,
+    "RMS_no_worse_than_FC_original": true,
+    "activity_lower_than_PI_original": true,
+    "activity_lower_than_FC_original": true,
+    "max_overshoot_at_most_1K": true,
+    "each_candidate_in_band_at_least_0995": true
+  },
+  "goal_achieved": false,
+  "reason": "Predeclared mean RMS no worse than PI gate failed; do not replace this by a statistical nonsignificance claim.",
+  "RMS_excess_vs_PI_percent": 7.761501803990267,
+  "PWM_TV_reduction_vs_PI_percent": 80.6190125276345,
+  "next_action": "Parameter-only accuracy-priority search; current data remains a completed evaluated candidate, not an independent holdout for the next candidate."
+}

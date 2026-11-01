@@ -1,0 +1,504 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+Latexmk: applying rule 'bibtex main'...
+Rule 'bibtex main':  Reasons for rerun
+Changed files or newly in use/created:
+  main.aux
+
+------------
+Run number 1 of rule 'bibtex main'
+------------
+------------
+Running 'bibtex  "main.aux"'
+------------
+This is BibTeX, Version 0.99d (MiKTeX 24.1)
+The top-level auxiliary file: main.aux
+The style file: IEEEtran.bst
+Database file #1: refs.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  generated/fig_dwt.pdf
+  generated/fig_hac_v2.pdf
+  generated/fig_plant.pdf
+  generated/fig_response.pdf
+  generated/fig_semantics.pdf
+  generated/fig_startup.pdf
+  generated/fig_summary.pdf
+  generated/fig_surfaces.pdf
+  generated/macros.tex
+  generated/tab_main.tex
+  generated/tab_paired.tex
+  generated/tab_revision.tex
+  main.aux
+  main.out
+  main.tex
+Category 'changed_user':
+  generated/fig_dwt.pdf
+  generated/fig_hac_v2.pdf
+  generated/fig_plant.pdf
+  generated/fig_response.pdf
+  generated/fig_semantics.pdf
+  generated/fig_startup.pdf
+  generated/fig_summary.pdf
+  generated/fig_surfaces.pdf
+  generated/macros.tex
+  generated/tab_main.tex
+  generated/tab_paired.tex
+  generated/tab_revision.tex
+  main.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-04>
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+ (C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+)))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def)))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex)))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarycalc.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfit.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarybackgrounds.code.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro
+.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+)))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/base\atbegshi-ltx.sty))
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/base\atveryend-ltx.sty)
+
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty))) (generated/macros.tex)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def) (main.aux)
+-- Lines per column: 58 (exact).
+
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg)) (main.out) (main.out)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd)
+[1{C:/Users/shark/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/sh
+ark/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 1558) in paragraph at lines 48--49
+\T1/ptm/m/it/10 tion: \T1/ptm/m/n/10 We in-stru-ment a DM-MC02 robot con-trolle
+r
+
+Underfull \hbox (badness 2080) in paragraph at lines 49--50
+\T1/ptm/m/it/10 HAC and matched FC base-line: \T1/ptm/m/n/10 We for-mu-late a
+
+Underfull \vbox (badness 4543) has occurred while \output is active [2]
+(C:\Users\shark\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd)
+Overfull \hbox (4.26106pt too wide) detected at line 414
+[]
+[3]
+Underfull \vbox (badness 2865) has occurred while \output is active [4]
+Overfull \hbox (9.54076pt too wide) detected at line 478
+[][][]\OMS/cmsy/m/n/10 L \OT1/cmr/m/n/10 = (\OML/cmm/m/it/10 Vc[]; Mc[]; c[]; P
+c[]; Lc[]; W; Lc[]; Pc[]; c[]; Mc[]; Vc[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ;
+[5 <./generated/fig_plant.pdf>]
+Overfull \hbox (7.2832pt too wide) detected at line 526
+[][][]\OML/cmm/m/it/10 e \OMS/cmsy/m/n/10 2 \OT1/cmr/m/n/10 [\OML/cmm/m/it/10 e
+[]; e[]\OT1/cmr/m/n/10 ] = [\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 5\OML/cmm/m/it/
+10 ; \OT1/cmr/m/n/10 15] []\OML/cmm/m/it/10 ;  []e \OMS/cmsy/m/n/10 2 \OT1/cmr/
+m/n/10 [[]\OML/cmm/m/it/10 ; []\OT1/cmr/m/n/10 ] = [\OMS/cmsy/m/n/10 ^^@\OT1/cm
+r/m/n/10 3\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1] []\OML/cmm/m/it/10 ;
+
+Overfull \hbox (19.8596pt too wide) detected at line 541
+[][][]\OML/cmm/m/it/10 ^^R[] \OT1/cmr/m/n/10 = [] = 0\OML/cmm/m/it/10 :\OT1/cmr
+/m/n/10 25\OML/cmm/m/it/10 ;  ^^R[] \OT1/cmr/m/n/10 = [] = 0\OML/cmm/m/it/10 :\
+OT1/cmr/m/n/10 75\OML/cmm/m/it/10 ;  ^^R[] \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 
+:\OT1/cmr/m/n/10 50\OML/cmm/m/it/10 :
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 579.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 579.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 579.
+
+
+Overfull \hbox (11.17593pt too wide) detected at line 590
+[][][]\OML/cmm/m/it/10 r[] \OT1/cmr/m/n/10 = [](\OML/cmm/m/it/10 i \OT1/cmr/m/n
+/10 + \OML/cmm/m/it/10 j;  \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 5\OML/cmm/m/it/1
+0 ;  \OT1/cmr/m/n/10 5)\OML/cmm/m/it/10 ;  S[] \OT1/cmr/m/n/10 = \OML/cmm/m/it/
+10 q[];  i; j \OMS/cmsy/m/n/10 2 f^^@\OT1/cmr/m/n/10 5\OML/cmm/m/it/10 ; [] ; \
+OT1/cmr/m/n/10 5\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 :
+[6 <./generated/fig_semantics.pdf>]
+Overfull \hbox (17.01727pt too wide) detected at line 647
+[][][]\OML/cmm/m/it/10 F[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x[]; z[]\OT1/cmr/m/
+n/10 ) = []\OML/cmm/m/it/10 ;  \OT1/cmr/m/n/10 ^^A\OML/cmm/m/it/10 u[] \OT1/cmr
+/m/n/10 = 2\OML/cmm/m/it/10 F[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x[]; z[]\OT1/c
+mr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ;
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 659.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 659.
+
+
+Underfull \hbox (badness 5331) in paragraph at lines 663--664
+[]\T1/ptm/m/n/10 All four con-troller fam-i-lies were tuned of-fline on
+[7 <./generated/fig_surfaces.pdf>] (generated/tab_main.tex)
+(generated/tab_paired.tex)
+Underfull \hbox (badness 1735) in paragraph at lines 745--746
+[]\T1/ptm/m/n/10 Third, the up-graded HAC also out-per-forms the two-
+
+Underfull \hbox (badness 3907) in paragraph at lines 745--746
+\T1/ptm/m/n/10 HAC achieves $\OML/cmm/m/it/10 E[] \OT1/cmr/m/n/10 = 69\OML/cmm/
+m/it/10 :\OT1/cmr/m/n/10 7 \OMS/cmsy/m/n/10 ^^F \OT1/cmr/m/n/10 1\OML/cmm/m/it/
+10 :\OT1/cmr/m/n/10 7 []$ \T1/ptm/m/n/10 vs. $\OT1/cmr/m/n/10 90\OML/cmm/m/it/1
+0 :\OT1/cmr/m/n/10 4 \OMS/cmsy/m/n/10 ^^F
+[8] (generated/tab_dwt.tex)
+Underfull \vbox (badness 4832) has occurred while \output is active [9 <./gener
+ated/fig_response.pdf>] (generated/tab_revision.tex)
+Underfull \hbox (badness 1824) in paragraph at lines 791--792
+[]\T1/ptm/m/n/10 As shown in Fig. []10[] and Ta-ble []VIII[], the \T1/pcr/m/n/1
+0 HAC-v2
+
+Underfull \hbox (badness 10000) in paragraph at lines 791--792
+\T1/ptm/m/n/10 ar-chi-tec-ture (\T1/pcr/m/n/10 firmware/App/controllers.c \T1/p
+tm/m/n/10 and
+
+Underfull \hbox (badness 10000) in paragraph at lines 791--792
+\T1/pcr/m/n/10 sim/controllers.py\T1/ptm/m/n/10 ) in-cor-po-rates four struc-tu
+ral
+
+Underfull \hbox (badness 10000) in paragraph at lines 791--792
+\T1/ptm/m/n/10 re-fine-ments within the nine-parameter four-hedge
+
+Underfull \hbox (badness 5862) in paragraph at lines 791--792
+\T1/ptm/m/n/10 ex-actly; (ii) a dual-slice se-man-tic P+I de-com-po-si-tion
+
+Underfull \hbox (badness 6380) in paragraph at lines 791--792
+\T1/ptm/m/n/10 along the hor-i-zon-tal neu-tral slice and the non-lin-ear
+
+Underfull \hbox (badness 4792) in paragraph at lines 791--792
+\T1/ptm/m/n/10 hedge gain shap-ing across four or-ders of mag-ni-tude
+
+Underfull \hbox (badness 10000) in paragraph at lines 791--792
+\OT1/cmr/m/n/10 1[]$ \T1/ptm/m/n/10 quantization-wall de-trapping rule that boo
+sts
+
+Underfull \hbox (badness 2181) in paragraph at lines 791--792
+\T1/ptm/m/n/10 the in-te-gral step $\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/cmr
+/m/n/10 5\OMS/cmsy/m/n/10 ^^B$ \T1/ptm/m/n/10 and sup-presses the pro-por-tiona
+l
+
+Underfull \hbox (badness 1668) in paragraph at lines 791--792
+\T1/ptm/m/n/10 kick when six con-sec-u-tive nonzero $\OT1/cmr/m/n/10 1[]$ \T1/p
+tm/m/n/10 er-rors share
+
+Underfull \hbox (badness 4518) in paragraph at lines 791--792
+\T1/ptm/m/n/10 surf-ing a sin-gle quan-ti-za-tion bound-ary. With $\OML/cmm/m/i
+t/10 p[] \OT1/cmr/m/n/10 =
+
+Overfull \hbox (158.55646pt too wide) in paragraph at lines 791--792
+[]\OT1/cmr/m/n/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 633027\OML/cmm/m/it/10 ; 
+\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 224886\OML/cmm/m/it/10 ; \OT
+1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 341939)\OML/cmm/m/it/10 ; \OT1/
+cmr/m/n/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 044718\OML/cmm/m/it/10 ; \OT1/cm
+r/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 398579\OML/cmm/m/it/10 ; \OT1/cmr/m
+/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 058293)\OML/cmm/m/it/10 ; \OT1/cmr/m/n
+/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 040529\OML/cmm/m/it/10 ; \OT1/cmr/m/n/1
+0 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 097937\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0
+\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 489162)[]$\T1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 2932) in paragraph at lines 791--792
+\T1/ptm/m/n/10 si-mul-ta-ne-ously (Ta-ble []VIII[] and Fig. []10[](a)--(d)): wa
+rm-
+
+Underfull \vbox (badness 10000) has occurred while \output is active [10 <./gen
+erated/fig_startup.pdf>]
+Underfull \vbox (badness 7944) has occurred while \output is active [11 <./gene
+rated/fig_summary.pdf> <./generated/fig_dwt.pdf>]
+Underfull \hbox (badness 1783) in paragraph at lines 801--802
+\T1/ptm/m/n/10 die; hard-ware tem-per-a-ture met-rics ob-serve the $\OT1/cmr/m/
+n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 125 []$\T1/ptm/m/n/10 -
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 2970) in paragraph at lines 805--806
+[]\T1/ptm/m/n/10 We have de-signed, iden-ti-fied, and eval-u-ated an up-
+
+Underfull \hbox (badness 1596) in paragraph at lines 805--806
+\T1/ptm/m/n/10 a matched $\OT1/cmr/m/n/10 11 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/
+10 11$ \T1/ptm/m/n/10 cen-troid Mam-dani fuzzy con-troller
+[12 <./generated/fig_hac_v2.pdf>] (main.bbl
+Underfull \hbox (badness 1540) in paragraph at lines 58--63
+\T1/ptm/m/n/8 in-er-tial nav-i-ga-tion task (INS_task.c),'' Of-fi-cial source
+
+Underfull \hbox (badness 1577) in paragraph at lines 58--63
+\T1/ptm/m/n/8 code, master-branch snap-shot, 2020. [On-line]. Avail-
+
+Underfull \hbox (badness 1436) in paragraph at lines 66--71
+[]\T1/ptm/m/n/8 Advanced Robotics at the Uni-ver-sity of Wash-ing-
+
+Underfull \hbox (badness 1852) in paragraph at lines 66--71
+\T1/ptm/m/n/8 ton, ``Tap-root: ImuHeater class doc-u-men-ta-tion,'' Of-
+
+Underfull \hbox (badness 4582) in paragraph at lines 66--71
+\T1/ptm/m/n/8 fi-cial project API doc-u-men-ta-tion, 2024. [On-
+) [13] (main.aux) )
+(see the transcript file for additional information)<C:/Users/shark/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/shark/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/
+shark/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><
+C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmm
+i5.pfb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
+s/cm/cmmi6.pfb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/amsfonts/cm/cmmi7.pfb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/amsfonts/cm/cmmi8.pfb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/shark/AppData/Local/Programs/M
+iKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/shark/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/shark/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/shark/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/s
+hark/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/
+Users/shark/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.p
+fb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmsy10.pfb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
+sfonts/cm/cmsy5.pfb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmsy6.pfb><C:/Users/shark/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/shark/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/shark/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/shark/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/shark/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/shark/AppData
+/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrro8a.pfb><C:/Users/shark/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/shark/A
+ppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/shar
+k/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/shar
+k/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/sha
+rk/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/sha
+rk/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (13 pages, 1316417 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./refs.bib
+Latexmk: All targets (main.pdf) are up-to-date
+

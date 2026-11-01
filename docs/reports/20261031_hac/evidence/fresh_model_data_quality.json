@@ -1,0 +1,7 @@
+{
+  "G_max_gap_s": 0.02,
+  "C_max_gap_s": 1.32,
+  "C_sequence_contiguous": true,
+  "actual_duty_steps_verified": true,
+  "fan_and_faults_zero": true
+}

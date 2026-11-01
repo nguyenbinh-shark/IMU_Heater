@@ -1,0 +1,7 @@
+{
+  "pid": 24364,
+  "out": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_model_validation_20261028_201416",
+  "log": "P:\\Prj_STM32\\IMU_Heater\\tmp\\hac_model_validation_20261028_201416.log",
+  "model": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_anchored_identification_20261028_200944\\identified_params.json",
+  "stop_at": "2026-10-29T02:00:00+07:00"
+}

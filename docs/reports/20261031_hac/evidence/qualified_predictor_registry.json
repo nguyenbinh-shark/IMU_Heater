@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-10-31T04:05:27.644094+07:00",
+  "campaign": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352",
+  "session": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\20261030_221502_E1c_warm_fixed_models",
+  "status": "qualified_for_simulation_development_only",
+  "models": [
+    {
+      "id": "registered_extra_model",
+      "path": "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\identified_params.json",
+      "sha256": "ec988c907e417b7668d006e09476d92e78213cd5bfbcc54058fa5b344eb6180e",
+      "role": "Additional separately registered prospective development predictor; not part of the primary frozen two-model plan",
+      "fresh_prediction_RMSE_K": 0.11297131975309042,
+      "source_review": "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\fresh_repeat_review\\review.json"
+    }
+  ],
+  "preheat_reference_C": 33.621428571428574,
+  "preheat_reference_origin": "Same independent 5..50 s no-heat reading mean used by the frozen scorer",
+  "idle_reference": "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\20261030_221502_E1c_warm_fixed_models\\idle_reference.csv",
+  "data_quality": {
+    "G_max_gap_s": 0.02,
+    "C_max_gap_s": 1.32,
+    "C_sequence_contiguous": true,
+    "actual_duty_steps_verified": true,
+    "fan_and_faults_zero": true
+  },
+  "selection": "All models explicitly accepted in root reviews after complete fresh data, passing unchanged 0.25 K prediction gate",
+  "additional_predictor_role_kept_separate_from_primary_plan": true,
+  "model_parameters_are_predictive_coordinates_not_independent_physical_measurements": true,
+  "independent_room_or_die_temperature_probe_available": false,
+  "no_hardware_controller_approval": true,
+  "physical_pilot_and_validation_gates_unchanged": true,
+  "sources_sha256": {
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\source_hashes.json": "f02bf9bc78e4edc542a26720e7466f9147ac765fbf7e627d4f9de650df5cac5e",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\measurement_hashes.json": "9140851b4ff05b90061cb6bd89b53129c9b5fe18af4ed34914eddffc461b97d2",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\data_quality.json": "ba742e09a84fd479f59b4ac3298f97e8536488660051a67d1a54eff7761335da",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\model_results.json": "27729b71a93eedd125a3ab9b4ed3f0da0102610d222eb57f12c3e48c140a7e1a",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\root_model_review\\review.json": "b2392098b368f39450da3c2dec62a9b9d7e5198ef721f525d7e946e0eb08d7ee",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\root_model_review\\frozen_models_vs_BMI088.png": "6d536b88dcbea499abcd1fbdb4b5bd4cb406320db75ccba5a10c8ab8d0535ff8",
+    "C:\\Users\\shark\\IMU_Heater_runs\\qualified_warm_predictors.py": "b399287f016fd9f91838e11c1cb1c95843e5355ba5922b6665459b8d5799fc69",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\prospective_registration.json": "d01d8a5d1af82cd9cad4ffc9c7abb1c79cb7b8af787f8ebb9eac8c1e2a57b689",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\fresh_repeat_review\\review.json": "2a340d54fcf0a6246a9cee4f1f18eb69c8a15aa4f5b6fe6457a5de7c4c50fe3e",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\fit.json": "83bcd9c6da1f99ff4fdf1e0cb1ca49ae1517ae5da8a4ee4b7d6e49af1baf5ed0",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\fresh_repeat_review\\registered_predictor_fresh_repeat.png": "fb4a047a56825bbfca8b65910edccd0d230395aecc9ea5c9227d88f424693e2a",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\validation_prediction.csv": "0bd954412c75dd9c4c5069d13af5e1056c5e847160608514d6382a01b35aaf4b",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\source_hashes.json": "f2bcd8c5d817cde57adaafd2c1928d2b591398ada00b81f140e0d9131302d019",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_fixed_model_check_large_ring_20261030_215352\\20261030_221502_E1c_warm_fixed_models\\idle_reference.csv": "9154f83fd3faf94ab9f50eff2238f27abb4acdb343d176e723d7f422e5fac25a",
+    "C:\\Users\\shark\\IMU_Heater_runs\\warm_predictor_registration_large_ring_20261030_215352\\identified_params.json": "ec988c907e417b7668d006e09476d92e78213cd5bfbcc54058fa5b344eb6180e"
+  },
+  "goal_achieved": false
+}

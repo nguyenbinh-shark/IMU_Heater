@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-10-30T22:48:32.214858+07:00",
+  "status": "prepared_only",
+  "hardware_opened": false,
+  "model_readiness_case_generation_and_fitness_AST_unchanged": true,
+  "tuner": "C:\\Users\\shark\\IMU_Heater_runs\\tune_hac_qualified_geometry_wide.py",
+  "tuner_sha256": "220ec0e90e006017da7466147dddcc551ee06441db14215d667a7e9e77fdeb00",
+  "native_box_qualification": "C:\\Users\\shark\\IMU_Heater_runs\\SOFTWARE_ONLY_wide_SQM_box_20261030_224832\\qualification.json",
+  "candidate_qualifier": "C:\\Users\\shark\\IMU_Heater_runs\\qualify_wide_geometry_candidate.py",
+  "pilot_preparer": "C:\\Users\\shark\\IMU_Heater_runs\\prepare_wide_geometry_pilot.py",
+  "frozen_simulation_and_historical_campaigns_unchanged": true,
+  "comparison_scope": "HAC retuning only; original PI/FC/HAC-u preserved. This does not renew an equal-tuning-budget claim for the new candidate.",
+  "candidate_qualifier_sha256": "165056b655573a3e1212a34fe637f7fc46de5995475f42aa9abaf359b5190643",
+  "preholdout_numeric_check_required": true,
+  "prepared_revision_at": "2026-10-31T04:06:33.227083+07:00",
+  "Windows_system_awake_request_limited_to_tuner_lifetime": true
+}
