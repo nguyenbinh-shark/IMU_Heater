@@ -130,6 +130,26 @@ N.~T. Duy and V.~N. Lan, ``Perfomace comparison between fuzzy logic controllers
   and hedge algebras-based controller for furnace,'' \emph{Vietnam Journal of
   Science and Technology}, vol.~48, no.~2, 2010.
 
+\bibitem{ljung1999}
+L.~Ljung, \emph{System Identification: Theory for the User}, 2nd~ed.\hskip 1em
+  plus 0.5em minus 0.4em\relax Upper Saddle River, NJ, USA: Prentice Hall,
+  1999.
+
+\bibitem{brun2001}
+R.~Brun, P.~Reichert, and H.~R. K{\"u}nsch, ``Practical identifiability
+  analysis of large environmental simulation models,'' \emph{Water Resources
+  Research}, vol.~37, no.~4, pp. 1015--1030, 2001.
+
+\bibitem{widrow2008}
+B.~Widrow and I.~Koll{\'a}r, \emph{Quantization Noise: Roundoff Error in
+  Digital Computation, Signal Processing, Control, and Communications}.\hskip
+  1em plus 0.5em minus 0.4em\relax Cambridge, U.K.: Cambridge University Press,
+  2008.
+
+\bibitem{miskowicz2006}
+M.~Mi{\'s}kowicz, ``Send-on-delta concept: An event-based data reporting
+  strategy,'' \emph{Sensors}, vol.~6, no.~1, pp. 49--63, 2006.
+
 \bibitem{nguyenbui2023}
 T.-D. Nguyen and H.-L. Bui, ``General optimization procedure of the
   hedge-algebras controller for controlling dynamic systems,'' \emph{Artificial
@@ -144,5 +164,27 @@ J.~M. Tello, R.~A. Ceballos, and G.~A. Acosta, ``A comparative study of classic
 \bibitem{tipcb}
 B.~Kasemsadeh, A.~Heng, and A.~Ashara, ``Temperature sensors: {PCB} guidelines
   for surface mount devices,'' Texas Instruments, Tech. Rep. SNOA967A, 2019.
+
+\bibitem{szekely2000}
+V.~Sz{\'e}kely and M.~Rencz, ``Thermal dynamics and the time constant domain,''
+  \emph{IEEE Transactions on Components and Packaging Technologies}, vol.~23,
+  no.~3, pp. 587--594, 2000.
+
+\bibitem{salvia2010}
+J.~C. Salvia, R.~Melamud, S.~A. Chandorkar, S.~F. Lord, and T.~W. Kenny,
+  ``Real-time temperature compensation of {MEMS} oscillators using an
+  integrated micro-oven and a phase-locked loop,'' \emph{Journal of
+  Microelectromechanical Systems}, vol.~19, no.~1, pp. 192--201, 2010.
+
+\bibitem{yang2017}
+D.~Yang, J.-K. Woo, S.-W. Lee, J.~S. Mitchell, A.~D. Challoner, and K.~Najafi,
+  ``A micro oven-control system for inertial sensors,'' \emph{Journal of
+  Microelectromechanical Systems}, vol.~26, no.~3, pp. 507--518, 2017.
+
+\bibitem{wallscheid2016}
+O.~Wallscheid and J.~B{\"o}cker, ``Global identification of a low-order
+  lumped-parameter thermal network for permanent magnet synchronous motors,''
+  \emph{IEEE Transactions on Energy Conversion}, vol.~31, no.~1, pp. 354--365,
+  2016.
 
 \end{thebibliography}

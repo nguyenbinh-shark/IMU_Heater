@@ -1,0 +1,91 @@
+{
+  "name": "E5_HAC_v2_5blocks",
+  "description": "5-block randomized hardware validation comparing HAC-v2 against PI, FC, and HAC-u at 24V supply (no FF, BOOST 0, room temp 26C)",
+  "operator_check": "24V fixed bench supply. Passive cooling. Board stationary. 26C ambient.",
+  "expect_vbat": 24.0,
+  "r_heater_ohm": 47.1,
+  "setup": [
+    "BOOST 0"
+  ],
+  "repeats": 5,
+  "randomize": true,
+  "precondition": {
+    "cooldown": true,
+    "cooldown_fan": 0,
+    "tol_K": 0.3,
+    "slope_K_per_min": 0.05,
+    "stable_window_s": 120,
+    "max_wait_s": 3600,
+    "settle_after_fan_s": 60,
+    "ref_window_s": 600
+  },
+  "runs": [
+    {
+      "id": "HAC_v2",
+      "mode": "CTRL",
+      "ctrl": "HACpurePI4H",
+      "params": [
+        0.633027,
+        0.224886,
+        0.341939,
+        0.044718,
+        0.398579,
+        0.058293,
+        0.040529,
+        0.097937,
+        0.489162
+      ],
+      "sp": 40.0,
+      "duration_s": 900,
+      "fan": 0
+    },
+    {
+      "id": "PI",
+      "mode": "CTRL",
+      "ctrl": "PI",
+      "params": [
+        -1.0800136075976077,
+        1.2154866997840907
+      ],
+      "sp": 40.0,
+      "duration_s": 900,
+      "fan": 0
+    },
+    {
+      "id": "FC",
+      "mode": "CTRL",
+      "ctrl": "FuzzypurePI4H",
+      "params": [
+        0.6906733730110857,
+        0.3265465926427502,
+        0.33395119991363836,
+        0.21076318682926515,
+        0.4418857789258172,
+        0.12505916446037263,
+        0.03051400548631983,
+        0.5217989842390388,
+        0.9109938665781582
+      ],
+      "sp": 40.0,
+      "duration_s": 900,
+      "fan": 0
+    },
+    {
+      "id": "HAC_u",
+      "mode": "CTRL",
+      "ctrl": "HACpure",
+      "params": [
+        0.5303020574306297,
+        0.08986906108378956,
+        0.6580255768450338,
+        0.6702489822415878,
+        0.5184447643989882,
+        0.8467548012721803
+      ],
+      "sp": 40.0,
+      "duration_s": 900,
+      "fan": 0
+    }
+  ]
+}
+

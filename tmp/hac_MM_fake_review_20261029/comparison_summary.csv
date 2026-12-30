@@ -1,8 +1,0 @@
-,ss_rms_K,ss_rms_K,ss_rms_K,u_tv_per_min,u_tv_per_min,u_tv_per_min,PWM_TV_count_per_min,PWM_TV_count_per_min,PWM_TV_count_per_min,ready_s,ready_s,ready_s,overshoot_K,overshoot_K,overshoot_K,ss_mean_K,ss_mean_K,ss_mean_K
-,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count
-id,,,,,,,,,,,,,,,,,,
-FC_original,0.03744654309470488,,1,0.05160399999999998,,1,25.8,,1,109.42000000000007,,1,0.875,,1,0.011217948717948718,,1
-HAC_candidate,0.021619771735948784,,1,0.0045849999999999945,,1,2.0,,1,132.26000000000022,,1,0.75,,1,0.0037393162393162395,,1
-HAC_original,0.014153462926807447,,1,0.006068399999999985,,1,2.8,,1,100.57999999999993,,1,0.25,,1,0.0016025641025641025,,1
-HAC_u_original,0.6279187167887393,,1,0.08206240000000002,,1,42.0,,1,,,0,0.0,,1,-0.6276595744680851,,1
-PI_original,0.027044093231672683,,1,0.04396340000000004,,1,21.8,,1,90.65999999999985,,1,1.125,,1,0.005851063829787234,,1

@@ -1,7 +1,0 @@
-{
-  "pid": 12984,
-  "out": "P:\\Prj_STM32\\IMU_Heater\\data\\zero_heat_drift_20261028_213733",
-  "log": "P:\\Prj_STM32\\IMU_Heater\\data\\zero_heat_drift_20261028_213733\\runner.log",
-  "plan": "P:\\Prj_STM32\\IMU_Heater\\bench\\plans\\E1c_zero_heat_drift.json",
-  "purpose": "No-heat IDLE/OPEN/IDLE diagnostic; max_duty_cnt=0"
-}

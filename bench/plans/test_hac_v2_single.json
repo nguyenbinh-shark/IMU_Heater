@@ -1,0 +1,44 @@
+{
+  "name": "test_hac_v2_single",
+  "description": "Single-run 900s hardware validation of HAC-v2 at 24V supply to compare with simulation",
+  "operator_check": "24V bench supply. Board stationary. 26C ambient.",
+  "expect_vbat": 24.0,
+  "r_heater_ohm": 47.1,
+  "setup": [
+    "BOOST 0"
+  ],
+  "repeats": 1,
+  "randomize": false,
+  "precondition": {
+    "cooldown": true,
+    "cooldown_fan": 0,
+    "tol_K": 0.5,
+    "slope_K_per_min": 0.1,
+    "stable_window_s": 60,
+    "max_wait_s": 120,
+    "settle_after_fan_s": 10,
+    "ref_window_s": 60
+  },
+  "runs": [
+    {
+      "id": "HAC_v2",
+      "mode": "CTRL",
+      "ctrl": "HACpurePI4H",
+      "params": [
+        0.633027,
+        0.224886,
+        0.341939,
+        0.044718,
+        0.398579,
+        0.058293,
+        0.040529,
+        0.097937,
+        0.489162
+      ],
+      "sp": 40.0,
+      "duration_s": 900,
+      "fan": 0
+    }
+  ]
+}
+

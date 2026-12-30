@@ -14,6 +14,8 @@
 \citation{djicode}
 \citation{taprootheater}
 \citation{bmi088}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{I}{1}{Introduction}{section.1}{}}
 \citation{howechler1990}
 \citation{howechler1992}
 \citation{holong2007}
@@ -27,8 +29,10 @@
 \citation{buitran2021}
 \citation{vukadinovic2014}
 \citation{duylan2010}
-\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
-\newlabel{sec:intro}{{I}{1}{Introduction}{section.1}{}}
+\citation{ljung1999}
+\citation{brun2001}
+\citation{widrow2008}
+\citation{miskowicz2006}
 \citation{howechler1990}
 \citation{howechler1992}
 \citation{holong2007}
@@ -52,106 +56,134 @@
 \citation{px4heater}
 \citation{djicode}
 \citation{taprootheater}
-\citation{bmi088}
+\citation{szekely2000}
+\citation{salvia2010}
+\citation{yang2017}
+\citation{ljung1999}
+\citation{wallscheid2016}
+\citation{brun2001}
+\citation{widrow2008}
+\citation{miskowicz2006}
 \citation{bmi088}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Fuzzy and Classical Temperature Control of MEMS Sensors}{3}{subsection.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Embedded IMU Heater Regulation on Robot Controllers}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Embedded IMU Heater Regulation and Lumped-Parameter Thermal Identification}{3}{subsection.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {III}Experimental Platform and Thermal Model}{3}{section.3}\protected@file@percent }
 \newlabel{sec:system}{{III}{3}{Experimental Platform and Thermal Model}{section.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Hardware Platform and Control Architecture}{3}{subsection.3.1}\protected@file@percent }
 \newlabel{sec:hardware}{{\mbox  {III-A}}{3}{Hardware Platform and Control Architecture}{subsection.3.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Shared Actuation, Rate Estimation, and Startup Policy}{3}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:actuation}{{\mbox  {III-B}}{3}{Shared Actuation, Rate Estimation, and Startup Policy}{subsection.3.2}{}}
-\newlabel{eq:actuation}{{1}{3}{Shared Actuation, Rate Estimation, and Startup Policy}{equation.3.1}{}}
-\citation{howechler1990}
-\citation{holong2007}
+\citation{bmi088}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Experimental platform, thermal model, and hardware-in-the-loop architecture. (a)~CAD layout of the DM-MC02 $5.0\times 7.0\,\text  {mm}$ PCB thermal peninsula isolated on three sides by hook-shaped milled slots and linked to the main board by a $3.0\,\text  {mm}$ right-hand neck adjacent to the SOT-23 MOSFET switch; ten parallel $0402$ $470\,\Omega $ heater resistors ($R_h=47.1\,\Omega $) surround the BMI088 IMU on all four sides. (b)~Three-node lumped RC thermal network (\texttt  {M3}, Eq.~\eqref  {eq:m3}) coupling the heater island ($T_h, C_h$), BMI088 die ($T_i, C_i$), and main PCB ($T_b, C_b$). (c)~Two-layer experimental harness separating host-side supervision (\texttt  {run\_plan.py}) over a $64\,\text  {KiB}$ ST-Link SWD ring buffer from the on-board $0.78\,\text  {Hz}$ sensor-synchronous control loop, DWT cycle counter, and $50\,\text  {Hz}$ telemetry stream.}}{4}{figure.1}\protected@file@percent }
 \newlabel{fig:arch}{{1}{4}{Experimental platform, thermal model, and hardware-in-the-loop architecture. (a)~CAD layout of the DM-MC02 $5.0\times 7.0\,\text {mm}$ PCB thermal peninsula isolated on three sides by hook-shaped milled slots and linked to the main board by a $3.0\,\text {mm}$ right-hand neck adjacent to the SOT-23 MOSFET switch; ten parallel $0402$ $470\,\Omega $ heater resistors ($R_h=47.1\,\Omega $) surround the BMI088 IMU on all four sides. (b)~Three-node lumped RC thermal network (\texttt {M3}, Eq.~\eqref {eq:m3}) coupling the heater island ($T_h, C_h$), BMI088 die ($T_i, C_i$), and main PCB ($T_b, C_b$). (c)~Two-layer experimental harness separating host-side supervision (\texttt {run\_plan.py}) over a $64\,\text {KiB}$ ST-Link SWD ring buffer from the on-board $0.78\,\text {Hz}$ sensor-synchronous control loop, DWT cycle counter, and $50\,\text {Hz}$ telemetry stream}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Shared Actuation, Rate Estimation, and Startup Policy}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:actuation}{{\mbox  {III-B}}{4}{Shared Actuation, Rate Estimation, and Startup Policy}{subsection.3.2}{}}
+\newlabel{eq:actuation}{{1}{4}{Shared Actuation, Rate Estimation, and Startup Policy}{equation.3.1}{}}
 \newlabel{eq:rate}{{2}{4}{Shared Actuation, Rate Estimation, and Startup Policy}{equation.3.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Three-Node Thermal Network and Grey-Box Identification}{4}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:model}{{\mbox  {III-C}}{4}{Three-Node Thermal Network and Grey-Box Identification}{subsection.3.3}{}}
-\newlabel{eq:m3}{{3}{4}{Three-Node Thermal Network and Grey-Box Identification}{equation.3.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Comparison of Identified Thermal Model Structures and Fitted Three-Node Parameters ($R_{\rm  nom}=47.0\,\Omega $)}}{4}{table.1}\protected@file@percent }
-\newlabel{tab:model}{{I}{4}{Comparison of Identified Thermal Model Structures and Fitted Three-Node Parameters ($R_{\rm nom}=47.0\,\Omega $)}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Three-Node Cauer Thermal Network and Two-Stage Quantization-Aware Identification}{4}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:model}{{\mbox  {III-C}}{4}{Three-Node Cauer Thermal Network and Two-Stage Quantization-Aware Identification}{subsection.3.3}{}}
+\citation{szekely2000}
+\citation{salvia2010}
+\citation{yang2017}
+\citation{wallscheid2016}
+\citation{ljung1999}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Two-stage physics-informed grey-box and quantization-aware identification pipeline deployed on the DM-MC02 hardware platform.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:id_pipeline}{{2}{5}{Two-stage physics-informed grey-box and quantization-aware identification pipeline deployed on the DM-MC02 hardware platform}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}1}Cauer Three-Node LPTN Formulation and Candidate Structures}{5}{subsubsection.3.3.1}\protected@file@percent }
+\newlabel{eq:m3}{{3}{5}{Cauer Three-Node LPTN Formulation and Candidate Structures}{equation.3.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Comparison of Identified Thermal Model Structures and Fitted Three-Node Parameters ($R_{\rm  nom}=47.0\,\Omega $)}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:model}{{I}{5}{Comparison of Identified Thermal Model Structures and Fitted Three-Node Parameters ($R_{\rm nom}=47.0\,\Omega $)}{table.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}2}Stage~1: Dual-Rate SWD Excitation, Stale-Register De-Duplication, and Exact Modal ZOH Estimation}{5}{subsubsection.3.3.2}\protected@file@percent }
+\newlabel{eq:modal_zoh}{{4}{5}{Stage~1: Dual-Rate SWD Excitation, Stale-Register De-Duplication, and Exact Modal ZOH Estimation}{equation.3.4}{}}
+\newlabel{eq:nls_id}{{5}{5}{Stage~1: Dual-Rate SWD Excitation, Stale-Register De-Duplication, and Exact Modal ZOH Estimation}{equation.3.5}{}}
+\citation{brun2001}
+\citation{widrow2008}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Stage-1 grey-box identification and cross-session validation of the Cauer thermal network. (a)~Identification session ($20$ heating cycles over $46.3\,\text  {min}$, $N=2152$ de-duplicated BMI088 readings): the three-node model \texttt  {M3} captures the gradual upward drift of the inter-pulse baseline caused by slow board warming ($\tau _3=590\,\text  {s}$), which the single-mode FOPDT model \texttt  {M1} misses. (b)~Independent validation session with frozen physical parameters $(\hat  {\boldsymbol  {\psi }},\hat  L)$ showing a heating pulse, short holding interval, and passive cooldown.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:plant}{{3}{6}{Stage-1 grey-box identification and cross-session validation of the Cauer thermal network. (a)~Identification session ($20$ heating cycles over $46.3\,\text {min}$, $N=2152$ de-duplicated BMI088 readings): the three-node model \texttt {M3} captures the gradual upward drift of the inter-pulse baseline caused by slow board warming ($\tau _3=590\,\text {s}$), which the single-mode FOPDT model \texttt {M1} misses. (b)~Independent validation session with frozen physical parameters $(\hat {\boldsymbol {\psi }},\hat L)$ showing a heating pulse, short holding interval, and passive cooldown}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}3}Practical Identifiability via Jacobian SVD and Integrated-Autocorrelation-Inflated Uncertainty}{6}{subsubsection.3.3.3}\protected@file@percent }
+\newlabel{eq:iat_cov}{{6}{6}{Practical Identifiability via Jacobian SVD and Integrated-Autocorrelation-Inflated Uncertainty}{equation.3.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}4}Stage~2: Long-Horizon Multi-Step Anchor and Quantized Event-Gated Observation Identification}{6}{subsubsection.3.3.4}\protected@file@percent }
+\newlabel{eq:quant_obs}{{7}{6}{Stage~2: Long-Horizon Multi-Step Anchor and Quantized Event-Gated Observation Identification}{equation.3.7}{}}
+\newlabel{eq:widrow_deconv}{{8}{6}{Stage~2: Long-Horizon Multi-Step Anchor and Quantized Event-Gated Observation Identification}{equation.3.8}{}}
+\citation{miskowicz2006}
+\citation{howechler1990}
+\citation{holong2007}
 \citation{bui2015}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Grey-box identification and validation of the thermal network. (a)~Identification session ($20$ heating cycles over $46.3\,\text  {min}$, $2152$ BMI088 readings): the three-node model M3 captures the gradual upward drift of the inter-pulse baseline caused by slow board warming ($\tau _3=590\,\text  {s}$), which the single-mode FOPDT model M1 misses. (b)~Independent validation session showing a heating pulse, short holding interval, and passive cooldown.}}{5}{figure.2}\protected@file@percent }
-\newlabel{fig:plant}{{2}{5}{Grey-box identification and validation of the thermal network. (a)~Identification session ($20$ heating cycles over $46.3\,\text {min}$, $2152$ BMI088 readings): the three-node model M3 captures the gradual upward drift of the inter-pulse baseline caused by slow board warming ($\tau _3=590\,\text {s}$), which the single-mode FOPDT model M1 misses. (b)~Independent validation session showing a heating pulse, short holding interval, and passive cooldown}{figure.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Hedge-Algebra-Based Incremental Thermal Control}{5}{section.4}\protected@file@percent }
-\newlabel{sec:control}{{IV}{5}{Hedge-Algebra-Based Incremental Thermal Control}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Hedge Algebras and Four-Hedge Semantic Quantification}{5}{subsection.4.1}\protected@file@percent }
-\newlabel{sec:ha_theory}{{\mbox  {IV-A}}{5}{Hedge Algebras and Four-Hedge Semantic Quantification}{subsection.4.1}{}}
-\newlabel{eq:termset}{{4}{5}{Hedge Algebras and Four-Hedge Semantic Quantification}{equation.4.4}{}}
-\newlabel{eq:hedgemeas}{{5}{5}{Hedge Algebras and Four-Hedge Semantic Quantification}{equation.4.5}{}}
-\newlabel{eq:generators}{{6}{5}{Hedge Algebras and Four-Hedge Semantic Quantification}{equation.4.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Hedge-Algebra Design Elements and Deployed Choices}}{5}{table.2}\protected@file@percent }
-\newlabel{tab:hac_elements}{{II}{5}{Hedge-Algebra Design Elements and Deployed Choices}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Why Control the Command Increment Rather Than the Absolute Command?}{5}{subsection.4.2}\protected@file@percent }
-\newlabel{sec:whydu}{{\mbox  {IV-B}}{5}{Why Control the Command Increment Rather Than the Absolute Command?}{subsection.4.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Block diagram of the sensor-synchronous incremental loop ($T_c=1.28\,\text  {s}$), Eqs.~\eqref  {eq:rate} and~\eqref  {eq:incremental}. Both HAC and the Mamdani FC share the four-point rate estimator, physical domain normalization, $11\times 11$ rule table, and clamped accumulator; only the inference engine $F(x_k,z_k)$ and its nine independently optimized shape parameters differ.}}{6}{figure.3}\protected@file@percent }
-\newlabel{fig:loop}{{3}{6}{Block diagram of the sensor-synchronous incremental loop ($T_c=1.28\,\text {s}$), Eqs.~\eqref {eq:rate} and~\eqref {eq:incremental}. Both HAC and the Mamdani FC share the four-point rate estimator, physical domain normalization, $11\times 11$ rule table, and clamped accumulator; only the inference engine $F(x_k,z_k)$ and its nine independently optimized shape parameters differ}{figure.3}{}}
-\newlabel{eq:domains}{{7}{6}{Why Control the Command Increment Rather Than the Absolute Command?}{equation.4.7}{}}
-\newlabel{eq:incremental}{{8}{6}{Why Control the Command Increment Rather Than the Absolute Command?}{equation.4.8}{}}
-\newlabel{eq:thetas}{{9}{6}{Why Control the Command Increment Rather Than the Absolute Command?}{equation.4.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{6}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:hac}{{\mbox  {IV-C}}{6}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{subsection.4.3}{}}
-\newlabel{eq:params9}{{10}{6}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.10}{}}
-\newlabel{eq:ruletable}{{11}{6}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.11}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Symmetric $11\times 11$ Rule Consequent Index Table $r_{ij}=\operatorname  {clip}(i+j,-5,5)$ for Both Incremental Controllers ($-5: Vc^-$, $0: W$, $+5: Vc^+$)}}{6}{table.3}\protected@file@percent }
-\newlabel{tab:rules}{{III}{6}{Symmetric $11\times 11$ Rule Consequent Index Table $r_{ij}=\clip (i+j,-5,5)$ for Both Incremental Controllers ($-5: Vc^-$, $0: W$, $+5: Vc^+$)}{table.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Physical knot locations of the $11$ ordered linguistic labels ($Vc^-$ to $Vc^+$) for the independently tuned incremental HAC and Mamdani FC on the error, error-rate, and command-increment domains. In all three variables, the neutral label $W$ is pinned to the physical origin ($0\,\text  {K}$, $0\,\text  {K/s}$, and $\Delta u=0$).}}{6}{figure.4}\protected@file@percent }
-\newlabel{fig:semantics}{{4}{6}{Physical knot locations of the $11$ ordered linguistic labels ($Vc^-$ to $Vc^+$) for the independently tuned incremental HAC and Mamdani FC on the error, error-rate, and command-increment domains. In all three variables, the neutral label $W$ is pinned to the physical origin ($0\,\text {K}$, $0\,\text {K/s}$, and $\Delta u=0$)}{figure.4}{}}
-\newlabel{eq:localcoords}{{12}{6}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.12}{}}
-\newlabel{eq:bilinear}{{13}{6}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.13}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Centroid Mamdani Fuzzy Baseline and Reference Comparators}{6}{subsection.4.4}\protected@file@percent }
-\newlabel{sec:comparators}{{\mbox  {IV-D}}{6}{Centroid Mamdani Fuzzy Baseline and Reference Comparators}{subsection.4.4}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}1}Centroid Mamdani FC (\texttt  {FuzzypurePI4H})}{6}{subsubsection.4.4.1}\protected@file@percent }
+\newlabel{eq:event_gate}{{9}{7}{Stage~2: Long-Horizon Multi-Step Anchor and Quantized Event-Gated Observation Identification}{equation.3.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Hedge-Algebra-Based Incremental Thermal Control}{7}{section.4}\protected@file@percent }
+\newlabel{sec:control}{{IV}{7}{Hedge-Algebra-Based Incremental Thermal Control}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Hedge Algebras and Four-Hedge Semantic Quantification}{7}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:ha_theory}{{\mbox  {IV-A}}{7}{Hedge Algebras and Four-Hedge Semantic Quantification}{subsection.4.1}{}}
+\newlabel{eq:termset}{{10}{7}{Hedge Algebras and Four-Hedge Semantic Quantification}{equation.4.10}{}}
+\newlabel{eq:hedgemeas}{{11}{7}{Hedge Algebras and Four-Hedge Semantic Quantification}{equation.4.11}{}}
+\newlabel{eq:generators}{{12}{7}{Hedge Algebras and Four-Hedge Semantic Quantification}{equation.4.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Hedge-Algebra Design Elements and Deployed Choices}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:hac_elements}{{II}{7}{Hedge-Algebra Design Elements and Deployed Choices}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Why Control the Command Increment Rather Than the Absolute Command?}{7}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:whydu}{{\mbox  {IV-B}}{7}{Why Control the Command Increment Rather Than the Absolute Command?}{subsection.4.2}{}}
+\newlabel{eq:domains}{{13}{7}{Why Control the Command Increment Rather Than the Absolute Command?}{equation.4.13}{}}
+\newlabel{eq:incremental}{{14}{7}{Why Control the Command Increment Rather Than the Absolute Command?}{equation.4.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Block diagram of the sensor-synchronous incremental loop ($T_c=1.28\,\text  {s}$), Eqs.~\eqref  {eq:rate} and~\eqref  {eq:incremental}. Both HAC and the Mamdani FC share the four-point rate estimator, physical domain normalization, $11\times 11$ rule table, and clamped accumulator; only the inference engine $F(x_k,z_k)$ and its nine independently optimized shape parameters differ.}}{8}{figure.4}\protected@file@percent }
+\newlabel{fig:loop}{{4}{8}{Block diagram of the sensor-synchronous incremental loop ($T_c=1.28\,\text {s}$), Eqs.~\eqref {eq:rate} and~\eqref {eq:incremental}. Both HAC and the Mamdani FC share the four-point rate estimator, physical domain normalization, $11\times 11$ rule table, and clamped accumulator; only the inference engine $F(x_k,z_k)$ and its nine independently optimized shape parameters differ}{figure.4}{}}
+\newlabel{eq:thetas}{{15}{8}{Why Control the Command Increment Rather Than the Absolute Command?}{equation.4.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{8}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:hac}{{\mbox  {IV-C}}{8}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{subsection.4.3}{}}
+\newlabel{eq:params9}{{16}{8}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.16}{}}
+\newlabel{eq:ruletable}{{17}{8}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.17}{}}
+\newlabel{eq:localcoords}{{18}{8}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.18}{}}
+\newlabel{eq:bilinear}{{19}{8}{Deployed $11\times 11$ Incremental HAC and Bilinear Inference}{equation.4.19}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Symmetric $11\times 11$ Rule Consequent Index Table $r_{ij}=\operatorname  {clip}(i+j,-5,5)$ for Both Incremental Controllers ($-5: Vc^-$, $0: W$, $+5: Vc^+$)}}{8}{table.3}\protected@file@percent }
+\newlabel{tab:rules}{{III}{8}{Symmetric $11\times 11$ Rule Consequent Index Table $r_{ij}=\clip (i+j,-5,5)$ for Both Incremental Controllers ($-5: Vc^-$, $0: W$, $+5: Vc^+$)}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Physical knot locations of the $11$ ordered linguistic labels ($Vc^-$ to $Vc^+$) for the independently tuned incremental HAC and Mamdani FC on the error, error-rate, and command-increment domains. In all three variables, the neutral label $W$ is pinned to the physical origin ($0\,\text  {K}$, $0\,\text  {K/s}$, and $\Delta u=0$).}}{8}{figure.5}\protected@file@percent }
+\newlabel{fig:semantics}{{5}{8}{Physical knot locations of the $11$ ordered linguistic labels ($Vc^-$ to $Vc^+$) for the independently tuned incremental HAC and Mamdani FC on the error, error-rate, and command-increment domains. In all three variables, the neutral label $W$ is pinned to the physical origin ($0\,\text {K}$, $0\,\text {K/s}$, and $\Delta u=0$)}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Centroid Mamdani Fuzzy Baseline and Reference Comparators}{8}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:comparators}{{\mbox  {IV-D}}{8}{Centroid Mamdani Fuzzy Baseline and Reference Comparators}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}1}Centroid Mamdani FC (\texttt  {FuzzypurePI4H})}{8}{subsubsection.4.4.1}\protected@file@percent }
+\newlabel{eq:mamdani}{{20}{8}{Centroid Mamdani FC (\texttt {FuzzypurePI4H})}{equation.4.20}{}}
 \citation{holanviet2008}
 \citation{bui2015}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Deployed increment surfaces $\Delta u(e,\hat  {\dot  e})$ over the physical reference domains: (a)~incremental HAC (\texttt  {HACpurePI4H}), (b)~centroid Mamdani FC (\texttt  {FuzzypurePI4H}), and (c)~pointwise difference $\text  {HAC}-\text  {FC}$. The solid black contour marks $\Delta u=0$ and passes through the origin $(0,0)$ (open circle) in both controllers.}}{7}{figure.5}\protected@file@percent }
-\newlabel{fig:surfaces}{{5}{7}{Deployed increment surfaces $\Delta u(e,\hat {\dot e})$ over the physical reference domains: (a)~incremental HAC (\texttt {HACpurePI4H}), (b)~centroid Mamdani FC (\texttt {FuzzypurePI4H}), and (c)~pointwise difference $\text {HAC}-\text {FC}$. The solid black contour marks $\Delta u=0$ and passes through the origin $(0,0)$ (open circle) in both controllers}{figure.5}{}}
-\newlabel{eq:mamdani}{{14}{7}{Centroid Mamdani FC (\texttt {FuzzypurePI4H})}{equation.4.14}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}2}Anti-Windup PI (\texttt  {PI})}{7}{subsubsection.4.4.2}\protected@file@percent }
-\newlabel{eq:pi}{{15}{7}{Anti-Windup PI (\texttt {PI})}{equation.4.15}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}3}Positional Seven-Term HAC-$u$ (\texttt  {HACpure})}{7}{subsubsection.4.4.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Frozen Controller Parameters and Nominal Simulation Summary}}{7}{table.4}\protected@file@percent }
-\newlabel{tab:tuned}{{IV}{7}{Frozen Controller Parameters and Nominal Simulation Summary}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Equal-Budget Offline Tuning and Comparison Conditions}{7}{subsection.4.5}\protected@file@percent }
-\newlabel{sec:tuning}{{\mbox  {IV-E}}{7}{Equal-Budget Offline Tuning and Comparison Conditions}{subsection.4.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Experimental Evaluation}{7}{section.5}\protected@file@percent }
-\newlabel{sec:experiments}{{V}{7}{Experimental Evaluation}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Experimental Protocol, Metrics, and Exclusion Rules}{7}{subsection.5.1}\protected@file@percent }
-\newlabel{sec:protocol}{{\mbox  {V-A}}{7}{Experimental Protocol, Metrics, and Exclusion Rules}{subsection.5.1}{}}
-\newlabel{eq:metrics}{{16}{8}{Experimental Protocol, Metrics, and Exclusion Rules}{equation.5.16}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Temperature Tracking and Steady-State Regulation}{8}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:tracking}{{\mbox  {V-B}}{8}{Temperature Tracking and Steady-State Regulation}{subsection.5.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Warm-Up Readiness, Command Activity, and Heater Energy}{8}{subsection.5.3}\protected@file@percent }
-\newlabel{sec:effort}{{\mbox  {V-C}}{8}{Warm-Up Readiness, Command Activity, and Heater Energy}{subsection.5.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}On-Board Computational Cost (DWT Cycle Counter)}{8}{subsection.5.4}\protected@file@percent }
-\newlabel{sec:dwt}{{\mbox  {V-D}}{8}{On-Board Computational Cost (DWT Cycle Counter)}{subsection.5.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Five-Block Regulation, Warm-Up, Activity, and Energy Results Across All Completed Blocks ($n=5$ Blocks, $20$ Runs, $900\,\text  {s}$ Each)}}{9}{table.5}\protected@file@percent }
-\newlabel{tab:main}{{V}{9}{Five-Block Regulation, Warm-Up, Activity, and Energy Results Across All Completed Blocks ($n=\VNBlocks $ Blocks, $\VNRuns $ Runs, $900\,\text {s}$ Each)}{table.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Closed-loop trajectories of the primary linguistic pair (incremental HAC vs.\ centroid Mamdani FC) over the $900\,\text  {s}$ runs: (a)~measured BMI088 temperature $y$, (b)~tracking error $y-T_r$ around the $\pm 0.5\,\text  {K}$ band, and (c)~normalized heater command $u$. Solid and dashed lines show the mean across the $n=5$ blocks; shaded bands mark the block-to-block min--max envelope.}}{9}{figure.6}\protected@file@percent }
-\newlabel{fig:response}{{6}{9}{Closed-loop trajectories of the primary linguistic pair (incremental HAC vs.\ centroid Mamdani FC) over the $900\,\text {s}$ runs: (a)~measured BMI088 temperature $y$, (b)~tracking error $y-T_r$ around the $\pm 0.5\,\text {K}$ band, and (c)~normalized heater command $u$. Solid and dashed lines show the mean across the $n=\VNBlocks $ blocks; shaded bands mark the block-to-block min--max envelope}{figure.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Within-Block Paired Differences Relative to Incremental HAC (Comparator Minus HAC, Mean and 95\% $t$-Interval, $n=5$ Pairs)}}{9}{table.6}\protected@file@percent }
-\newlabel{tab:paired}{{VI}{9}{Within-Block Paired Differences Relative to Incremental HAC (Comparator Minus HAC, Mean and 95\% $t$-Interval, $n=\VNBlocks $ Pairs)}{table.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces In-Loop Controller Execution Time Measured by the Cortex-M7 DWT Cycle Counter at $192\,\text  {MHz}$ Across All 5 Blocks (\texttt  {-O2}, FPU Enabled)}}{9}{table.7}\protected@file@percent }
-\newlabel{tab:dwt}{{VII}{9}{In-Loop Controller Execution Time Measured by the Cortex-M7 DWT Cycle Counter at $192\,\text {MHz}$ Across All 5 Blocks (\texttt {-O2}, FPU Enabled)}{table.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Warm-up and steady-state holding behavior across all four controller families: (a,~c)~temperature and heater command during the first $150\,\text  {s}$ from rest; (b)~distribution of quantized temperature error $y_k-T_r$ in sensor LSBs ($1\,\text  {LSB}=0.125\,\text  {K}$) over the $600$--$900\,\text  {s}$ evaluation window; (d)~individual block command traces of HAC and FC in the holding window ($600$--$750\,\text  {s}$).}}{10}{figure.7}\protected@file@percent }
-\newlabel{fig:startup}{{7}{10}{Warm-up and steady-state holding behavior across all four controller families: (a,~c)~temperature and heater command during the first $150\,\text {s}$ from rest; (b)~distribution of quantized temperature error $y_k-T_r$ in sensor LSBs ($1\,\text {LSB}=0.125\,\text {K}$) over the $600$--$900\,\text {s}$ evaluation window; (d)~individual block command traces of HAC and FC in the holding window ($600$--$750\,\text {s}$)}{figure.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Rebuilt Real-Data Simulator and Structural \texttt  {HAC-v2} Ensemble Validation}{10}{subsection.5.5}\protected@file@percent }
-\newlabel{sec:revision}{{\mbox  {V-E}}{10}{Rebuilt Real-Data Simulator and Structural \texttt {HAC-v2} Ensemble Validation}{subsection.5.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Summary metrics of Table~\ref {tab:main} and Table~\ref {tab:dwt} across the four controllers: bars show the mean over the $n=5$ completed blocks, error bars indicate $\pm 1\,\text  {SD}$ (clipped at zero), and black dots mark the individual block values.}}{11}{figure.8}\protected@file@percent }
-\newlabel{fig:summary}{{8}{11}{Summary metrics of Table~\ref {tab:main} and Table~\ref {tab:dwt} across the four controllers: bars show the mean over the $n=\VNBlocks $ completed blocks, error bars indicate $\pm 1\,\text {SD}$ (clipped at zero), and black dots mark the individual block values}{figure.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Multi-Regime Closed-Loop Benchmark on the Original Ideal Simulator, Rebuilt Real-Data Simulator ($\sigma _{\rm  noise}=61.0\,\text  {mK}$, $\rho =0.15$, $20\,\text  {ms}$ Event Gate, PWM Quantization), and Independent 50-Case Holdouts}}{11}{table.8}\protected@file@percent }
-\newlabel{tab:revision}{{VIII}{11}{Multi-Regime Closed-Loop Benchmark on the Original Ideal Simulator, Rebuilt Real-Data Simulator ($\sigma _{\rm noise}=61.0\,\text {mK}$, $\rho =0.15$, $20\,\text {ms}$ Event Gate, PWM Quantization), and Independent 50-Case Holdouts}{table.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Measured execution time of \texttt  {ctrl\_update()} on the STM32H723 at $192\,\text  {MHz}$ across $>3500$ updates per family: bars show the median, whiskers mark the full min--max range over all runs, and the double arrow highlights the $82\times $ speedup of bilinear HAC inference over 201-point centroid Mamdani defuzzification.}}{11}{figure.9}\protected@file@percent }
-\newlabel{fig:dwt}{{9}{11}{Measured execution time of \texttt {ctrl\_update()} on the STM32H723 at $192\,\text {MHz}$ across $>3500$ updates per family: bars show the median, whiskers mark the full min--max range over all runs, and the double arrow highlights the $\VDwtRatio \times $ speedup of bilinear HAC inference over 201-point centroid Mamdani defuzzification}{figure.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Discussion and Limitations}{11}{subsection.5.6}\protected@file@percent }
-\newlabel{sec:discussion}{{\mbox  {V-F}}{11}{Discussion and Limitations}{subsection.5.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Closed-loop evaluation of the symmetric anti-windup dual-slice four-hedge architecture (\texttt  {HAC-v2} and \texttt  {HAC-v2-quiet}) against \texttt  {PI} and \texttt  {FC} on the rebuilt real-data simulator ($\sigma _{\rm  noise}=61.0\,\text  {mK}$, $\rho =0.15$, $20\,\text  {ms}$ event gate, PWM counter quantization): (a)~initial warm-up and calibration readiness ($0\text  {--}180\,\text  {s}$), showing \texttt  {HAC-v2} reaching the $\pm 0.5\,\text  {K}$ readiness gate in $27.5\,\text  {s}$ ($5.4\,\text  {s}$ faster than \texttt  {PI} and $32.3\,\text  {s}$ faster than \texttt  {FC}); (b)~steady-state true die temperature error $T_i(t)-T_r$ ($600\text  {--}900\,\text  {s}$), where \texttt  {HAC-v2} ($23.8\,\text  {mK}$) and \texttt  {HAC-v2-quiet} ($21.6\,\text  {mK}$) reduce true thermal RMS by $29.5\%$--$35.8\%$ relative to \texttt  {PI} ($33.7\,\text  {mK}$) and by $72.6\%$--$75.0\%$ relative to \texttt  {FC} ($86.6\,\text  {mK}$); (c)~steady-state normalized heater command $u_k$ ($600\text  {--}900\,\text  {s}$), showing a $68.6\%$--$75.8\%$ reduction in command activity $A_u$ relative to \texttt  {PI}; and (d)~ensemble summary across $25$ warm-board blocks ($\text  {mean}\pm \text  {SD}$), confirming that \texttt  {HAC-v2} beats \texttt  {PI} and \texttt  {FC} simultaneously across quantized reading RMS, true die RMS, and actuator activity.}}{12}{figure.10}\protected@file@percent }
-\newlabel{fig:hac_v2}{{10}{12}{Closed-loop evaluation of the symmetric anti-windup dual-slice four-hedge architecture (\texttt {HAC-v2} and \texttt {HAC-v2-quiet}) against \texttt {PI} and \texttt {FC} on the rebuilt real-data simulator ($\sigma _{\rm noise}=61.0\,\text {mK}$, $\rho =0.15$, $20\,\text {ms}$ event gate, PWM counter quantization): (a)~initial warm-up and calibration readiness ($0\text {--}180\,\text {s}$), showing \texttt {HAC-v2} reaching the $\pm 0.5\,\text {K}$ readiness gate in $27.5\,\text {s}$ ($5.4\,\text {s}$ faster than \texttt {PI} and $32.3\,\text {s}$ faster than \texttt {FC}); (b)~steady-state true die temperature error $T_i(t)-T_r$ ($600\text {--}900\,\text {s}$), where \texttt {HAC-v2} ($23.8\,\text {mK}$) and \texttt {HAC-v2-quiet} ($21.6\,\text {mK}$) reduce true thermal RMS by $29.5\%$--$35.8\%$ relative to \texttt {PI} ($33.7\,\text {mK}$) and by $72.6\%$--$75.0\%$ relative to \texttt {FC} ($86.6\,\text {mK}$); (c)~steady-state normalized heater command $u_k$ ($600\text {--}900\,\text {s}$), showing a $68.6\%$--$75.8\%$ reduction in command activity $A_u$ relative to \texttt {PI}; and (d)~ensemble summary across $25$ warm-board blocks ($\text {mean}\pm \text {SD}$), confirming that \texttt {HAC-v2} beats \texttt {PI} and \texttt {FC} simultaneously across quantized reading RMS, true die RMS, and actuator activity}{figure.10}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{12}{section.6}\protected@file@percent }
-\newlabel{sec:conclusion}{{VI}{12}{Conclusion}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Deployed increment surfaces $\Delta u(e,\hat  {\dot  e})$ over the physical reference domains: (a)~incremental HAC (\texttt  {HACpurePI4H}), (b)~centroid Mamdani FC (\texttt  {FuzzypurePI4H}), and (c)~pointwise difference $\text  {HAC}-\text  {FC}$. The solid black contour marks $\Delta u=0$ and passes through the origin $(0,0)$ (open circle) in both controllers.}}{9}{figure.6}\protected@file@percent }
+\newlabel{fig:surfaces}{{6}{9}{Deployed increment surfaces $\Delta u(e,\hat {\dot e})$ over the physical reference domains: (a)~incremental HAC (\texttt {HACpurePI4H}), (b)~centroid Mamdani FC (\texttt {FuzzypurePI4H}), and (c)~pointwise difference $\text {HAC}-\text {FC}$. The solid black contour marks $\Delta u=0$ and passes through the origin $(0,0)$ (open circle) in both controllers}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}2}Anti-Windup PI (\texttt  {PI})}{9}{subsubsection.4.4.2}\protected@file@percent }
+\newlabel{eq:pi}{{21}{9}{Anti-Windup PI (\texttt {PI})}{equation.4.21}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-D}3}Positional Seven-Term HAC-$u$ (\texttt  {HACpure})}{9}{subsubsection.4.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Equal-Budget Offline Tuning and Comparison Conditions}{9}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:tuning}{{\mbox  {IV-E}}{9}{Equal-Budget Offline Tuning and Comparison Conditions}{subsection.4.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Frozen Controller Parameters and Nominal Simulation Summary}}{9}{table.4}\protected@file@percent }
+\newlabel{tab:tuned}{{IV}{9}{Frozen Controller Parameters and Nominal Simulation Summary}{table.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Experimental Evaluation}{9}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{V}{9}{Experimental Evaluation}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Experimental Protocol, Metrics, and Exclusion Rules}{9}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:protocol}{{\mbox  {V-A}}{9}{Experimental Protocol, Metrics, and Exclusion Rules}{subsection.5.1}{}}
+\newlabel{eq:metrics}{{22}{10}{Experimental Protocol, Metrics, and Exclusion Rules}{equation.5.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Temperature Tracking and Steady-State Regulation}{10}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:tracking}{{\mbox  {V-B}}{10}{Temperature Tracking and Steady-State Regulation}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Warm-Up Readiness, Command Activity, and Heater Energy}{10}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:effort}{{\mbox  {V-C}}{10}{Warm-Up Readiness, Command Activity, and Heater Energy}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}On-Board Computational Cost (DWT Cycle Counter)}{10}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:dwt}{{\mbox  {V-D}}{10}{On-Board Computational Cost (DWT Cycle Counter)}{subsection.5.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Five-Block Regulation, Warm-Up, Activity, and Energy Results Across All Completed Blocks ($n=5$ Blocks, $20$ Runs, $900\,\text  {s}$ Each)}}{11}{table.5}\protected@file@percent }
+\newlabel{tab:main}{{V}{11}{Five-Block Regulation, Warm-Up, Activity, and Energy Results Across All Completed Blocks ($n=\VNBlocks $ Blocks, $\VNRuns $ Runs, $900\,\text {s}$ Each)}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Closed-loop trajectories of the primary linguistic pair (incremental HAC vs.\ centroid Mamdani FC) over the $900\,\text  {s}$ runs: (a)~measured BMI088 temperature $y$, (b)~tracking error $y-T_r$ around the $\pm 0.5\,\text  {K}$ band, and (c)~normalized heater command $u$. Solid and dashed lines show the mean across the $n=5$ blocks; shaded bands mark the block-to-block min--max envelope.}}{11}{figure.7}\protected@file@percent }
+\newlabel{fig:response}{{7}{11}{Closed-loop trajectories of the primary linguistic pair (incremental HAC vs.\ centroid Mamdani FC) over the $900\,\text {s}$ runs: (a)~measured BMI088 temperature $y$, (b)~tracking error $y-T_r$ around the $\pm 0.5\,\text {K}$ band, and (c)~normalized heater command $u$. Solid and dashed lines show the mean across the $n=\VNBlocks $ blocks; shaded bands mark the block-to-block min--max envelope}{figure.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Within-Block Paired Differences Relative to Incremental HAC (Comparator Minus HAC, Mean and 95\% $t$-Interval, $n=5$ Pairs)}}{11}{table.6}\protected@file@percent }
+\newlabel{tab:paired}{{VI}{11}{Within-Block Paired Differences Relative to Incremental HAC (Comparator Minus HAC, Mean and 95\% $t$-Interval, $n=\VNBlocks $ Pairs)}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces In-Loop Controller Execution Time Measured by the Cortex-M7 DWT Cycle Counter at $192\,\text  {MHz}$ Across All 5 Blocks (\texttt  {-O2}, FPU Enabled)}}{11}{table.7}\protected@file@percent }
+\newlabel{tab:dwt}{{VII}{11}{In-Loop Controller Execution Time Measured by the Cortex-M7 DWT Cycle Counter at $192\,\text {MHz}$ Across All 5 Blocks (\texttt {-O2}, FPU Enabled)}{table.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Warm-up and steady-state holding behavior across all four controller families: (a,~c)~temperature and heater command during the first $150\,\text  {s}$ from rest; (b)~distribution of quantized temperature error $y_k-T_r$ in sensor LSBs ($1\,\text  {LSB}=0.125\,\text  {K}$) over the $600$--$900\,\text  {s}$ evaluation window; (d)~individual block command traces of HAC and FC in the holding window ($600$--$750\,\text  {s}$).}}{12}{figure.8}\protected@file@percent }
+\newlabel{fig:startup}{{8}{12}{Warm-up and steady-state holding behavior across all four controller families: (a,~c)~temperature and heater command during the first $150\,\text {s}$ from rest; (b)~distribution of quantized temperature error $y_k-T_r$ in sensor LSBs ($1\,\text {LSB}=0.125\,\text {K}$) over the $600$--$900\,\text {s}$ evaluation window; (d)~individual block command traces of HAC and FC in the holding window ($600$--$750\,\text {s}$)}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Rebuilt Real-Data Simulator and Structural \texttt  {HAC-v2} Ensemble Validation}{12}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:revision}{{\mbox  {V-E}}{12}{Rebuilt Real-Data Simulator and Structural \texttt {HAC-v2} Ensemble Validation}{subsection.5.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Summary metrics of Table~\ref {tab:main} and Table~\ref {tab:dwt} across the four controllers: bars show the mean over the $n=5$ completed blocks, error bars indicate $\pm 1\,\text  {SD}$ (clipped at zero), and black dots mark the individual block values.}}{13}{figure.9}\protected@file@percent }
+\newlabel{fig:summary}{{9}{13}{Summary metrics of Table~\ref {tab:main} and Table~\ref {tab:dwt} across the four controllers: bars show the mean over the $n=\VNBlocks $ completed blocks, error bars indicate $\pm 1\,\text {SD}$ (clipped at zero), and black dots mark the individual block values}{figure.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Multi-Regime Closed-Loop Benchmark on the Original Ideal Simulator, Rebuilt Real-Data Simulator ($\sigma _{\rm  noise}=61.0\,\text  {mK}$, $\rho =0.15$, $20\,\text  {ms}$ Event Gate, PWM Quantization), and Independent 50-Case Holdouts}}{13}{table.8}\protected@file@percent }
+\newlabel{tab:revision}{{VIII}{13}{Multi-Regime Closed-Loop Benchmark on the Original Ideal Simulator, Rebuilt Real-Data Simulator ($\sigma _{\rm noise}=61.0\,\text {mK}$, $\rho =0.15$, $20\,\text {ms}$ Event Gate, PWM Quantization), and Independent 50-Case Holdouts}{table.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Measured execution time of \texttt  {ctrl\_update()} on the STM32H723 at $192\,\text  {MHz}$ across $>3500$ updates per family: bars show the median, whiskers mark the full min--max range over all runs, and the double arrow highlights the $82\times $ speedup of bilinear HAC inference over 201-point centroid Mamdani defuzzification.}}{13}{figure.10}\protected@file@percent }
+\newlabel{fig:dwt}{{10}{13}{Measured execution time of \texttt {ctrl\_update()} on the STM32H723 at $192\,\text {MHz}$ across $>3500$ updates per family: bars show the median, whiskers mark the full min--max range over all runs, and the double arrow highlights the $\VDwtRatio \times $ speedup of bilinear HAC inference over 201-point centroid Mamdani defuzzification}{figure.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Discussion and Limitations}{13}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:discussion}{{\mbox  {V-F}}{13}{Discussion and Limitations}{subsection.5.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Closed-loop evaluation of the symmetric anti-windup dual-slice four-hedge architecture (\texttt  {HAC-v2} and \texttt  {HAC-v2-quiet}) against \texttt  {PI} and \texttt  {FC} on the rebuilt real-data simulator ($\sigma _{\rm  noise}=61.0\,\text  {mK}$, $\rho =0.15$, $20\,\text  {ms}$ event gate, PWM counter quantization): (a)~initial warm-up and calibration readiness ($0\text  {--}180\,\text  {s}$), showing \texttt  {HAC-v2} reaching the $\pm 0.5\,\text  {K}$ readiness gate in $27.5\,\text  {s}$ ($5.4\,\text  {s}$ faster than \texttt  {PI} and $32.3\,\text  {s}$ faster than \texttt  {FC}); (b)~steady-state true die temperature error $T_i(t)-T_r$ ($600\text  {--}900\,\text  {s}$), where \texttt  {HAC-v2} ($23.8\,\text  {mK}$) and \texttt  {HAC-v2-quiet} ($21.6\,\text  {mK}$) reduce true thermal RMS by $29.5\%$--$35.8\%$ relative to \texttt  {PI} ($33.7\,\text  {mK}$) and by $72.6\%$--$75.0\%$ relative to \texttt  {FC} ($86.6\,\text  {mK}$); (c)~steady-state normalized heater command $u_k$ ($600\text  {--}900\,\text  {s}$), showing a $68.6\%$--$75.8\%$ reduction in command activity $A_u$ relative to \texttt  {PI}; and (d)~ensemble summary across $25$ warm-board blocks ($\text  {mean}\pm \text  {SD}$), confirming that \texttt  {HAC-v2} beats \texttt  {PI} and \texttt  {FC} simultaneously across quantized reading RMS, true die RMS, and actuator activity.}}{14}{figure.11}\protected@file@percent }
+\newlabel{fig:hac_v2}{{11}{14}{Closed-loop evaluation of the symmetric anti-windup dual-slice four-hedge architecture (\texttt {HAC-v2} and \texttt {HAC-v2-quiet}) against \texttt {PI} and \texttt {FC} on the rebuilt real-data simulator ($\sigma _{\rm noise}=61.0\,\text {mK}$, $\rho =0.15$, $20\,\text {ms}$ event gate, PWM counter quantization): (a)~initial warm-up and calibration readiness ($0\text {--}180\,\text {s}$), showing \texttt {HAC-v2} reaching the $\pm 0.5\,\text {K}$ readiness gate in $27.5\,\text {s}$ ($5.4\,\text {s}$ faster than \texttt {PI} and $32.3\,\text {s}$ faster than \texttt {FC}); (b)~steady-state true die temperature error $T_i(t)-T_r$ ($600\text {--}900\,\text {s}$), where \texttt {HAC-v2} ($23.8\,\text {mK}$) and \texttt {HAC-v2-quiet} ($21.6\,\text {mK}$) reduce true thermal RMS by $29.5\%$--$35.8\%$ relative to \texttt {PI} ($33.7\,\text {mK}$) and by $72.6\%$--$75.0\%$ relative to \texttt {FC} ($86.6\,\text {mK}$); (c)~steady-state normalized heater command $u_k$ ($600\text {--}900\,\text {s}$), showing a $68.6\%$--$75.8\%$ reduction in command activity $A_u$ relative to \texttt {PI}; and (d)~ensemble summary across $25$ warm-board blocks ($\text {mean}\pm \text {SD}$), confirming that \texttt {HAC-v2} beats \texttt {PI} and \texttt {FC} simultaneously across quantized reading RMS, true die RMS, and actuator activity}{figure.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{14}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{VI}{14}{Conclusion}{section.6}{}}
 \bibstyle{IEEEtran}
 \bibdata{refs}
 \bibcite{xia2009}{1}
@@ -174,8 +206,16 @@
 \bibcite{buitran2021}{18}
 \bibcite{vukadinovic2014}{19}
 \bibcite{duylan2010}{20}
-\bibcite{nguyenbui2023}{21}
-\bibcite{tello2023}{22}
-\bibcite{tipcb}{23}
-\@writefile{toc}{\contentsline {section}{References}{13}{section*.1}\protected@file@percent }
-\gdef \@abspage@last{13}
+\bibcite{ljung1999}{21}
+\bibcite{brun2001}{22}
+\bibcite{widrow2008}{23}
+\bibcite{miskowicz2006}{24}
+\bibcite{nguyenbui2023}{25}
+\bibcite{tello2023}{26}
+\bibcite{tipcb}{27}
+\bibcite{szekely2000}{28}
+\bibcite{salvia2010}{29}
+\bibcite{yang2017}{30}
+\bibcite{wallscheid2016}{31}
+\@writefile{toc}{\contentsline {section}{References}{15}{section*.1}\protected@file@percent }
+\gdef \@abspage@last{15}

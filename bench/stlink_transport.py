@@ -33,6 +33,7 @@ def start_openocd(log_path, port=16666):
         str(OCD / 'bin/openocd.exe'), '-s', str(OCD / 'scripts'),
         '-f', 'interface/stlink.cfg', '-f', 'target/stm32h7x.cfg',
         '-c', 'adapter speed 1000', '-c', 'bindto 127.0.0.1',
+        '-c', 'debug_level 1',
         '-c', f'tcl_port {port}', '-c', 'telnet_port disabled',
         '-c', 'gdb_port disabled', '-c', 'init'],
         stdout=log, stderr=subprocess.STDOUT,
@@ -222,3 +223,4 @@ class StlinkTransport(SwdTransport):
                 self.proc.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 self.proc.kill()
+

@@ -28,29 +28,29 @@
 \maketitle
 
 \begin{abstract}
-Active thermal regulation of microelectromechanical inertial measurement units (MEMS IMUs) on compact robot controllers must bring the sensor die to a fixed operating temperature before gyroscope bias calibration and maintain that temperature against ambient and board-level heat transfer while consuming minimal microcontroller time. Hedge-algebra-based controllers (HACs) replace the fuzzy-set membership evaluation and centroid defuzzification of conventional fuzzy controllers (FCs) with direct interpolation on an ordered semantic grid, but evaluations on quantized, slow-sampled thermal plants with cycle-level embedded timing remain scarce. This paper presents an embedded thermal regulation system and a controlled comparison on a DM-MC02 robot controller carrying a BMI088 IMU and a ten-resistor heater array ($47.1\,\Omega$ measured) on a slotted printed-circuit-board (PCB) thermal island driven by an STM32H723 microcontroller at $192\,\text{MHz}$. A three-node lumped thermal network identified from $2152$ temperature readings over $20$ heating cycles ($94.1\%$ fit) and validated across five independent sessions ($93.6\%$ mean fit, $0.123\,\text{K}$ root-mean-square error) captures both the fast heater-to-die path and the slow board pathway, and is complemented by a prospectively validated warm-board predictor ($\VWarmModRmse\,\text{mK}$ RMSE over a continuous $2460\,\text{s}$ four-step test) and a rebuilt real-data simulator ($\sigma_{\rm noise}=61.0\,\text{mK}$, $\rho=0.15$, $20\,\text{ms}$ event gate, PWM counter quantization). To maintain arbitrary equilibrium heater power at zero error without a load observer while avoiding derivative kicks from $0.125\,\text{K}$ sensor quantization, the upgraded four-hedge, $11\times 11$ HAC (\texttt{HACpurePI4H} / \texttt{HAC-v2}) combines a symmetric anti-windup dual-slice semantic P+I architecture with bilinear semantic-grid inference and unidirectional $1\text{-LSB}$ quantization-wall de-trapping at each $1.28\,\text{s}$ sensor update. It is compared against an independently tuned $11\times 11$ centroid Mamdani FC (\texttt{FuzzypurePI4H}), an anti-windup proportional--integral (PI) controller, and a positional seven-term HAC-$u$ baseline (\texttt{HACpure}). Across all \VNBlocks{} blocks (\VNRuns{} runs at $24\,\text{V}$), both incremental linguistic controllers eliminate the $\VSsMeanHACu\,\text{mK}$ static droop and high command chatter ($A_u=\VAuHACu\,\text{min}^{-1}$) of positional HAC-$u$, while the upgraded HAC outperforms PI, FC, and HAC-$u$ across all regulation metrics simultaneously ($E_{\rm rms}=\VRmsHAC\,\text{mK}$ vs.\ $\VRmsPI\,\text{mK}$ for PI and $\VRmsFC\,\text{mK}$ for FC; $68.8\%$ vs.\ $61.3\%$ and $41.3\%$ exact $0\,\text{LSB}$ setpoint residence; command activity $A_u=\VAuHAC\,\text{min}^{-1}$ vs.\ $\VAuPI$ and $\VAuFC\,\text{min}^{-1}$; readiness time $\VReadyHAC\,\text{s}$ vs.\ $\VReadyPI$ and $\VReadyFC\,\text{s}$; and overshoot $\VOsHAC\,\text{K}$ vs.\ $\VOsPI$ and $\VOsFC\,\text{K}$) with identical $900\,\text{s}$ heater energy ($\VEnHAC$ vs.\ $\VEnFC\,\text{mWh}$). Measured via the Cortex-M7 data watchpoint and trace (DWT) cycle counter, the HAC update requires a median of $\VDwtHAC\,\mu\text{s}$ ($\VDwtMaxHAC\,\mu\text{s}$ maximum), executing $\VDwtRatio$ times faster than the $\VDwtFC\,\mu\text{s}$ centroid Mamdani FC. On the 25-block rebuilt real-data ensemble and 50-case independent holdouts, \texttt{HAC-v2} likewise surpasses PI and FC across every metric ($75.6$ vs.\ $78.5\,\text{mK}$ reading RMS, $23.8$ vs.\ $33.7\,\text{mK}$ true die RMS, $A_u=0.087$ vs.\ $0.278\,\text{min}^{-1}$, and $27.5$ vs.\ $32.8\,\text{s}$ readiness time).
+Active thermal regulation of microelectromechanical inertial measurement units (MEMS IMUs) on compact robot controllers must bring the sensor die to a fixed operating temperature before gyroscope bias calibration and maintain that temperature against ambient and board-level heat transfer while consuming minimal microcontroller time. Hedge-algebra-based controllers (HACs) replace the fuzzy-set membership evaluation and centroid defuzzification of conventional fuzzy controllers (FCs) with direct interpolation on an ordered semantic grid, but evaluations on quantized, slow-sampled thermal plants with cycle-level embedded timing remain scarce. This paper presents an embedded thermal regulation system, a two-stage physics-informed grey-box and quantization-aware system identification methodology, and a controlled closed-loop comparison on a DM-MC02 robot controller carrying a BMI088 IMU and a ten-resistor heater array ($47.1\,\Omega$ measured) on a slotted printed-circuit-board (PCB) thermal island driven by an STM32H723 microcontroller at $192\,\text{MHz}$. In Stage~1, a three-node Cauer lumped-parameter thermal network identified via exact modal zero-order-hold discretization on $20\,\text{ms}$ power logs across $2152$ temperature readings ($94.1\%$ fit) and five independent validation sessions ($93.6\%$ mean fit, $0.123\,\text{K}$ root-mean-square error), together with sensitivity-Jacobian singular-value identifiability analysis, separates the identifiable fast heater-to-die dynamics from the collinear slow board pathway. In Stage~2, a zero-drop $2460\,\text{s}$ four-step prospective validation ($\VWarmModRmse\,\text{mK}$ RMSE), variance-deconvolved pre-quantization $\text{AR}(1)$ electronic noise extraction ($\sigma_{\rm noise}=61.0\,\text{mK}$, $\rho=0.15$), Send-on-Delta register-change plus $1.32\,\text{s}$ watchdog event gating, and PWM counter quantization yield a calibrated digital twin that resolves the reading-variance underprediction of ideal continuous-time simulation. To maintain arbitrary equilibrium heater power at zero error without a load observer while avoiding derivative kicks from $0.125\,\text{K}$ sensor quantization, the upgraded four-hedge, $11\times 11$ HAC (\texttt{HACpurePI4H} / \texttt{HAC-v2}) combines a symmetric anti-windup dual-slice semantic P+I architecture with bilinear semantic-grid inference and unidirectional $1\text{-LSB}$ quantization-wall de-trapping at each $1.28\,\text{s}$ sensor update. It is compared against an independently tuned $11\times 11$ centroid Mamdani FC (\texttt{FuzzypurePI4H}), an anti-windup proportional--integral (PI) controller, and a positional seven-term HAC-$u$ baseline (\texttt{HACpure}). Across all \VNBlocks{} blocks (\VNRuns{} runs at $24\,\text{V}$), both incremental linguistic controllers eliminate the $\VSsMeanHACu\,\text{mK}$ static droop and high command chatter ($A_u=\VAuHACu\,\text{min}^{-1}$) of positional HAC-$u$, while the upgraded HAC outperforms PI, FC, and HAC-$u$ across all regulation metrics simultaneously ($E_{\rm rms}=\VRmsHAC\,\text{mK}$ vs.\ $\VRmsPI\,\text{mK}$ for PI and $\VRmsFC\,\text{mK}$ for FC; $68.8\%$ vs.\ $61.3\%$ and $41.3\%$ exact $0\,\text{LSB}$ setpoint residence; command activity $A_u=\VAuHAC\,\text{min}^{-1}$ vs.\ $\VAuPI$ and $\VAuFC\,\text{min}^{-1}$; readiness time $\VReadyHAC\,\text{s}$ vs.\ $\VReadyPI$ and $\VReadyFC\,\text{s}$; and overshoot $\VOsHAC\,\text{K}$ vs.\ $\VOsPI$ and $\VOsFC\,\text{K}$) with identical $900\,\text{s}$ heater energy ($\VEnHAC$ vs.\ $\VEnFC\,\text{mWh}$). Measured via the Cortex-M7 data watchpoint and trace (DWT) cycle counter, the HAC update requires a median of $\VDwtHAC\,\mu\text{s}$ ($\VDwtMaxHAC\,\mu\text{s}$ maximum), executing $\VDwtRatio$ times faster than the $\VDwtFC\,\mu\text{s}$ centroid Mamdani FC. On the 25-block rebuilt real-data ensemble and 50-case independent holdouts, \texttt{HAC-v2} likewise surpasses PI and FC across every metric ($75.6$ vs.\ $78.5\,\text{mK}$ reading RMS, $23.8$ vs.\ $33.7\,\text{mK}$ true die RMS, $A_u=0.087$ vs.\ $0.278\,\text{min}^{-1}$, and $27.5$ vs.\ $32.8\,\text{s}$ readiness time).
 \end{abstract}
 
 \begin{IEEEkeywords}
-Embedded temperature control, fuzzy control, hedge algebras, inertial measurement unit (IMU), MEMS gyroscope, system identification.
+Embedded temperature control, fuzzy control, grey-box thermal modeling, hedge algebras, inertial measurement unit (IMU), MEMS gyroscope, quantized system identification.
 \end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:intro}
 \IEEEPARstart{M}{icroelectromechanical} gyroscopes and accelerometers exhibit temperature-dependent bias, scale-factor, and noise characteristics resulting from thermal stress in the silicon element and packaging as well as drift in the readout electronics~\cite{xia2009,prikhodko2013}. On mobile robots, unmanned aerial vehicles, and gimballing mechanisms, the cold-start warm-up from power-on and slow thermal conduction from neighboring power electronics shift the zero-rate output by fractions of a degree per second, accumulating substantial heading drift when integrated between external aiding updates~\cite{din2023}. Two complementary countermeasures are widely practiced: algorithmic compensation using calibrated temperature--bias polynomials or self-sensing signals~\cite{xia2009,prikhodko2013}, and active micro-oven or on-board resistive heating that holds the sensor package at an elevated temperature above the expected ambient range~\cite{chen2021,din2023}. Commercial and open-source robot flight and gimbal controllers---including the PX4 autopilot heater driver~\cite{px4heater}, the DJI RoboMaster Type-C board~\cite{djitypec,djicode}, and the Taproot framework~\cite{taprootheater}---routinely surround the IMU with surface-mount heating resistors on a thermally isolated PCB peninsula and gate gyroscope bias calibration until the on-chip temperature sensor settles near $40\,^\circ\text{C}$ to $50\,^\circ\text{C}$.
 
-Despite its ubiquity in field robotics, the low-level heater controller on these boards is typically treated as an auxiliary utility tuned by trial and error. Yet the embedded thermal loop operates under tight and non-ideal sensing constraints. On the Bosch BMI088 IMU examined here, the internal temperature register updates only once every $1.28\,\text{s}$ with a coarse quantization step of $0.125\,\text{K}$~\cite{bmi088}, while the heater must reject slow thermal drift from the surrounding microcontroller (MCU) and DC--DC converters without exciting quantization-induced actuator hunting. Furthermore, because the thermal loop co-resides on the same MCU as $1\,\text{kHz}$ inertial strapdown integration, actuator communication, and state estimation, its per-step execution time must remain deterministic and negligible.
+Despite its ubiquity in field robotics, the low-level heater controller on these boards is typically treated as an auxiliary utility tuned by trial and error without an identified physical model. Yet the embedded thermal loop operates under tight multi-timescale and non-ideal sensing constraints. On the Bosch BMI088 IMU examined here, the internal temperature register updates only once every $1.28\,\text{s}$ with a coarse quantization step of $0.125\,\text{K}$ and provides no refresh interrupt~\cite{bmi088}, while the heater must regulate a sub-second heater-to-die thermal path alongside a ten-minute PCB soak mode driven by the surrounding microcontroller (MCU) and DC--DC converters. Naive continuous-time noiseless models fail to capture pre-quantization electronic noise crossing $0.125\,\text{K}$ register boundaries or asynchronous polling jitter, causing offline tuning to underpredict steady-state reading variance and excite quantization-induced actuator hunting. Furthermore, because the thermal loop co-resides on the same MCU as $1\,\text{kHz}$ inertial strapdown integration, actuator communication, and state estimation, its per-step execution time must remain deterministic and negligible.
 
-Hedge algebras (HAs) provide an algebraic framework that captures the inherent semantic ordering of linguistic truth values~\cite{howechler1990,howechler1992}, and their semantically quantifying mappings (SQMs) assign explicit numerical coordinates to linguistic terms from a small set of fuzziness parameters~\cite{holong2007}. A hedge-algebra-based controller (HAC) replaces the fuzzification, rule-by-rule aggregation, and centroid defuzzification of a conventional Mamdani fuzzy controller (FC)~\cite{mamdani1975} with direct interpolation on a semantic rule grid~\cite{holanviet2008,bui2015,bui2017}. In structural vibration control~\cite{anh2013,bui2015,bui2017,buitran2021}, electrical power regulation~\cite{vukadinovic2014}, and industrial furnace simulation~\cite{duylan2010}, HACs have demonstrated transparent parameterization and substantially lower computational overhead than conventional FCs. However, most reported HAC designs map the error and error rate directly to a positional control command $u=G(e,\dot e)$. On a resistive heater that requires a nonzero steady-state command $u^\star>0$ to balance ambient heat loss at $(e,\dot e)=(0,0)$, a memoryless positional surface with neutral output at zero error inevitably leaves a static temperature droop unless an external equilibrium-power estimator is added. Moreover, hardware evaluations that pair equal-budget offline optimization on an identified physical model with pre-registered, randomized block experiments and cycle-accurate MCU timing on a quantized thermal plant have not yet been reported.
+Hedge algebras (HAs) provide an algebraic framework that captures the inherent semantic ordering of linguistic truth values~\cite{howechler1990,howechler1992}, and their semantically quantifying mappings (SQMs) assign explicit numerical coordinates to linguistic terms from a small set of fuzziness parameters~\cite{holong2007}. A hedge-algebra-based controller (HAC) replaces the fuzzification, rule-by-rule aggregation, and centroid defuzzification of a conventional Mamdani fuzzy controller (FC)~\cite{mamdani1975} with direct interpolation on a semantic rule grid~\cite{holanviet2008,bui2015,bui2017}. In structural vibration control~\cite{anh2013,bui2015,bui2017,buitran2021}, electrical power regulation~\cite{vukadinovic2014}, and industrial furnace simulation~\cite{duylan2010}, HACs have demonstrated transparent parameterization and substantially lower computational overhead than conventional FCs. However, most reported HAC designs map the error and error rate directly to a positional control command $u=G(e,\dot e)$. On a resistive heater that requires a nonzero steady-state command $u^\star>0$ to balance ambient heat loss at $(e,\dot e)=(0,0)$, a memoryless positional surface with neutral output at zero error inevitably leaves a static temperature droop unless an external equilibrium-power estimator is added. Moreover, hardware evaluations that pair physics-informed grey-box and quantization-aware system identification with pre-registered, randomized block experiments and cycle-accurate MCU timing on a quantized thermal plant have not yet been reported.
 
-This paper addresses these gaps with three contributions:
+This paper addresses these gaps with three primary contributions:
 \begin{enumerate}
-\item \emph{Embedded thermal platform and grey-box identification:} We instrument a DM-MC02 robot controller (STM32H723VGT6 at $192\,\text{MHz}$, BMI088 IMU, ten parallel $470\,\Omega$ heater resistors on a $5\times 7\,\text{mm}$ slotted PCB island) with dual-rate telemetry ($50\,\text{Hz}$ fast logging and $0.78\,\text{Hz}$ sensor-synchronous control logging) over an ST-Link serial-wire debug (SWD) link. From $2152$ temperature readings over $20$ heating cycles, we identify a three-node lumped thermal network ($94.1\%$ fit) and validate it across five independent sessions ($93.6\%$ mean fit, $0.123\,\text{K}$ RMSE), characterizing both the fast heater-to-die mode ($\tau_1=0.767\,\text{s}$, $\tau_2=13.3\,\text{s}$) and the slow board mode ($\tau_3=590\,\text{s}$).
-\item \emph{Code-level derivation of an incremental four-hedge HAC and matched FC baseline:} We formulate a nine-parameter, four-hedge, $11\times 11$ incremental HAC (\texttt{HACpurePI4H}) that maps temperature error and four-sample least-squares error rate to a command increment $\Delta u_k$ via bilinear interpolation on an asymmetrically spaced semantic grid, retaining arbitrary equilibrium heater power at the semantic neutral point $W$. We pair it with an independently optimized nine-parameter, $11\times 11$ centroid Mamdani FC (\texttt{FuzzypurePI4H}) that uses the exact same four-hedge center generator, input domains, rule index table, and clamped accumulator, as well as a two-parameter anti-windup PI controller and a six-parameter positional seven-term HAC-$u$ baseline (\texttt{HACpure}), all tuned under an identical $3050$-evaluation differential-evolution budget.
-\item \emph{Pre-registered randomized hardware evaluation, DWT timing, and quantization-aware SQM parameter revision:} We evaluate the frozen equal-budget controllers on the physical board across all \VNBlocks{} completed randomized blocks (\VNRuns{} valid $900\,\text{s}$ runs, \texttt{E3a\_4fam\_noFF\_24V}), reporting steady-state RMS and mean error, off-setpoint reading fraction, warm-up readiness time, command variation, heater energy, and cycle-accurate Cortex-M7 DWT execution time. We then conduct a dedicated simulation-to-hardware diagnostic study---including bit-accurate C/Python command replay, $2016$-case event-timing sensitivity analysis, MSE variance--bias decomposition, a five-block multimodel SQM parameter revision (\texttt{HAC-MM}), a five-controller direct pilot, and a $2460\,\text{s}$ prospective four-step predictor validation---to quantify the accuracy--activity trade-off under $0.125\,\text{K}$ sensor quantization.
+\item \emph{Two-stage grey-box Cauer thermal network and quantization-aware observation-channel identification on embedded hardware:} We instrument a DM-MC02 robot controller (STM32H723VGT6 at $192\,\text{MHz}$, BMI088 IMU, ten parallel $470\,\Omega$ heater resistors on a $5\times 7\,\text{mm}$ slotted PCB peninsula) with non-intrusive dual-rate telemetry ($50\,\text{Hz}$ actuation logging and $0.78\,\text{Hz}$ event-triggered sensor logging) over a $64\,\text{KiB}$ ST-Link serial-wire debug (SWD) ring buffer. In Stage~1, combining stale-register de-duplication, exact modal zero-order-hold (ZOH) discretization on a $20\,\text{ms}$ power grid~\cite{ljung1999}, multi-start log-space nonlinear least squares across $2152$ readings ($94.1\%$ fit) and five independent validation sessions ($93.6\%$ mean fit, $0.123\,\text{K}$ RMSE), and sensitivity-Jacobian singular-value identifiability analysis~\cite{brun2001} with integrated-autocorrelation-inflated uncertainty ($\tau_{\rm int}=73.7$ readings), we characterize the three-decade thermal spectrum ($\tau_1=0.767\,\text{s}$, $\tau_2=13.3\,\text{s}$, $\tau_3=590\,\text{s}$) and prove which physical parameters are uniquely identifiable from pulse excitation. In Stage~2, we anchor the slow board mode via a strictly prospective $2460\,\text{s}$ four-step open-loop test ($\VWarmModRmse\,\text{mK}$ RMSE) and identify the quantized observation channel by deconvolving pre-quantization $\text{AR}(1)$ electronic noise ($\sigma_{\rm noise}=61.0\,\text{mK}$, $\rho=0.15$) from uniform roundoff variance~\cite{widrow2008} and modeling exact Send-on-Delta register-change plus $1.32\,\text{s}$ timeout sampling~\cite{miskowicz2006}.
+\item \emph{Code-level derivation of an incremental four-hedge HAC and matched FC baseline:} We formulate a nine-parameter, four-hedge, $11\times 11$ incremental HAC (\texttt{HACpurePI4H}) that maps temperature error and four-sample least-squares error rate (extended to a rate-free symmetric dual-slice semantic P+I law in \texttt{HAC-v2}) to a command increment $\Delta u_k$ via bilinear interpolation on an asymmetrically spaced semantic grid, retaining arbitrary equilibrium heater power at the semantic neutral point $W$. We pair it with an independently optimized nine-parameter, $11\times 11$ centroid Mamdani FC (\texttt{FuzzypurePI4H}) that uses the exact same four-hedge center generator, input domains, rule index table, and clamped accumulator, as well as a two-parameter anti-windup PI controller and a six-parameter positional seven-term HAC-$u$ baseline (\texttt{HACpure}), all tuned under an identical $3050$-evaluation differential-evolution budget.
+\item \emph{Pre-registered randomized hardware evaluation, DWT timing, and rebuilt digital-twin ensemble validation:} We evaluate the controllers on the physical board across all \VNBlocks{} completed randomized blocks (\VNRuns{} valid $900\,\text{s}$ runs, \texttt{E3a\_4fam\_noFF\_24V}), reporting steady-state RMS and mean error, off-setpoint reading fraction, warm-up readiness time, command variation, heater energy, and cycle-accurate Cortex-M7 DWT execution time, followed by a 25-block warm/mixed ensemble and 50-case holdout benchmark on the rebuilt two-stage digital twin quantifying both quantized reading accuracy and true sub-LSB die regulation.
 \end{enumerate}
 
-The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related work on hedge-algebra control and MEMS thermal regulation. Section~\ref{sec:system} describes the DM-MC02 hardware platform, the dual-stream control architecture, and the grey-box three-node thermal model. Section~\ref{sec:control} derives the incremental four-hedge HAC, the centroid Mamdani FC baseline, and the PI and positional HAC-$u$ comparators, together with their offline optimization. Section~\ref{sec:experiments} details the pre-registered experimental protocol, presents the five-block equal-budget hardware regulation, actuator activity, energy, and MCU timing results, and reports the follow-up diagnostic and SQM parameter-revision studies. Section~\ref{sec:conclusion} concludes the paper.
+The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related work on hedge-algebra control, MEMS thermal regulation, and lumped-parameter thermal system identification. Section~\ref{sec:system} describes the DM-MC02 hardware platform, the dual-stream telemetry harness, and the two-stage grey-box Cauer and quantization-aware identification methodology. Section~\ref{sec:control} derives the incremental four-hedge HAC, the centroid Mamdani FC baseline, and the PI and positional HAC-$u$ comparators, together with their offline optimization. Section~\ref{sec:experiments} details the pre-registered experimental protocol, presents the five-block hardware regulation, actuator activity, energy, and MCU timing results, and reports the prospective four-step validation and rebuilt real-data digital-twin benchmarks. Section~\ref{sec:conclusion} concludes the paper.
 
 \section{Related Work}
 \label{sec:related}
@@ -63,8 +63,10 @@ Whereas planar symmetric HACs yield fixed linear PD gains suitable for high-rate
 \subsection{Fuzzy and Classical Temperature Control of MEMS Sensors}
 A Mamdani FC encodes linguistic rules via overlapping fuzzy membership functions and computes its output by minimum/product implication, maximum aggregation, and centroid integration across a discretized output universe~\cite{mamdani1975}. In thermal engineering, Tello et al.~\cite{tello2023} compared classical PI and Mamdani fuzzy regulation in a microbiological incubator, noting the trade-off between tuning degrees of freedom and steady-state offset. For inertial sensors specifically, Chen et al.~\cite{chen2021} combined a genetic algorithm with a fuzzy PID regulator to stabilize microaccelerometer chip temperature, while Din et al.~\cite{din2023} analyzed bias repeatability of a vacuum-packaged three-axis MEMS gyroscope inside an oven-controlled platform. Because rule count alone does not fix the feedback surface or the equilibrium behavior, our comparison pairs HAC and FC under identical rule topology ($11\times 11$), identical four-hedge knot parameterization ($9$ decision variables), identical physical input/output domains, and an identical differential-evolution optimization budget.
 
-\subsection{Embedded IMU Heater Regulation on Robot Controllers}
-Practical robotics flight and gimbal boards avoid bulky external ovens by etching slots around the IMU footprint to create a low-capacitance PCB thermal island heated by surface-mount resistors~\cite{tipcb,djitypec}. In the PX4 autopilot~\cite{px4heater}, the DJI RoboMaster C-board standard firmware~\cite{djicode}, and Taproot~\cite{taprootheater}, the heater is driven by a pulse-width-modulated (PWM) MOSFET using a proportional or PI loop running on the host MCU, optionally scaled by inverse squared supply voltage $(V_{\rm nom}/V)^2$ to compensate battery discharge. While effective for basic warm-up, these codebases rarely document formal system identification of the island-to-board thermal coupling or controlled multi-controller benchmarks under identical thermal preconditions. Here we preserve the hardware constraints of a production robot controller (DM-MC02) while isolating the feedback law inside a deterministic, provenance-tracked experimental harness.
+\subsection{Embedded IMU Heater Regulation and Lumped-Parameter Thermal Identification}
+Practical robotics flight and gimbal boards avoid bulky external ovens by routing isolation slots around the IMU footprint to create a low-capacitance PCB thermal peninsula heated by surface-mount resistors~\cite{tipcb,djitypec}. In the PX4 autopilot~\cite{px4heater}, the DJI RoboMaster C-board standard firmware~\cite{djicode}, and Taproot~\cite{taprootheater}, the heater is driven by a pulse-width-modulated (PWM) MOSFET using a proportional or PI loop running on the host MCU, optionally scaled by inverse squared supply voltage $(V_{\rm nom}/V)^2$ to compensate battery discharge. While effective for basic warm-up, these codebases rely on empirical gain tuning without formal system identification of the peninsula-to-board thermal coupling or controlled multi-controller benchmarks under matched thermal preconditions.
+
+In electronics packaging and MEMS micro-ovens, thermal conduction and storage are classically represented by physical Cauer resistance--capacitance (RC) networks---whose grounded capacitances correspond directly to material heat capacities, unlike canonical Foster realizations---and analyzed in the time-constant domain~\cite{szekely2000,salvia2010,yang2017}. Experimental grey-box identification of low-order lumped-parameter thermal networks (LPTNs) via continuous-time state-space ZOH discretization and nonlinear optimization is well established for electric machines and packaged transducers~\cite{ljung1999,wallscheid2016}, with practical parameter identifiability diagnosed from the singular-value spectrum of the sensitivity Jacobian~\cite{brun2001}. On an embedded robot controller, however, identifying an IMU thermal peninsula solely from its on-chip register poses two intertwined challenges not encountered in instrumented laboratory ovens: (i)~the dynamics span three time-scale decades from sub-second resistor-to-die conduction to ten-minute main-board self-heating soak, creating severe parameter collinearity under short heating pulses; and (ii)~the sole temperature observation is coarsely quantized ($\Delta T_{\rm lsb}=0.125\,\text{K}$)~\cite{widrow2008} and polled asynchronously without a hardware data-ready interrupt under an event-triggered Send-on-Delta rule with timeout~\cite{miskowicz2006}. Here we preserve every physical constraint of a production robot controller (DM-MC02) while deploying a two-stage identification pipeline that jointly characterizes the multi-decade Cauer network and the quantized, event-gated sensor--actuator channel.
 
 \section{Experimental Platform and Thermal Model}
 \label{sec:system}
@@ -82,7 +84,7 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
   % Spans x in [0.0, 5.45], y in [0.0, 4.70]
   % ===========================================================================
   \begin{scope}[shift={(0,0)}]
-    \node[anchor=south west, font=\footnotesize\bfseries] at (0.00, 4.82) {(a) DM-MC02 PCB Thermal Peninsula Layout};
+    \node[anchor=south west, font=\scriptsize\bfseries] at (0.00, 4.80) {(a) DM-MC02 PCB Thermal Peninsula Layout};
 
     % Main PCB background region
     \fill[gray!6] (0.52, 0.00) rectangle (5.35, 4.70);
@@ -156,7 +158,7 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
     \draw[fill=blue!10, draw=black!85, line width=0.6pt] (0.98, 1.74) rectangle (2.22, 2.96);
     \draw[fill=white, draw=black!85, line width=0.45pt] (2.05, 2.80) circle (0.07);
     \node[align=center, font=\scriptsize\bfseries, text=blue!75!black] at (1.60, 2.46) {BMI088};
-    \node[align=center, font=\tiny, text=black!80] at (1.60, 2.12) {IMU ($T_i, C_i$)};
+    \node[align=center, font=\tiny, scale=0.85, text=black!80] at (1.60, 2.12) {IMU ($T_i, C_i$)};
 
     % Top-left: MCU RESET button footprint
     \draw[fill=white, draw=black!80, line width=0.5pt] (0.92, 3.78) rectangle (1.92, 4.66);
@@ -207,7 +209,7 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
     \draw[line width=0.35pt] (3.40, 1.55) -- (3.60, 1.55) (3.40, 1.60) -- (3.60, 1.60);
     \draw[fill=gray!30, draw=black!85, line width=0.4pt] (4.16, 1.50) rectangle (4.36, 1.66);
     \draw[line width=0.35pt] (4.16, 1.55) -- (4.36, 1.55) (4.16, 1.60) -- (4.36, 1.60);
-    \node[font=\tiny\sffamily\bfseries, text=black!85] at (3.88, 1.85) {SOT-23 MOS};
+    \node[font=\tiny\sffamily\bfseries, scale=0.80, text=black!85] at (3.88, 1.85) {SOT-23 MOS};
 
     % Two small R footprints below MOSFET
     \draw[fill=white, draw=black!80, line width=0.4pt] (3.40, 1.25) rectangle (3.66, 1.37);
@@ -228,11 +230,11 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
     \node[font=\tiny\sffamily\bfseries, scale=0.58] at (2.75, 0.34) {R};
 
     % Clean engineering dimension annotations
-    \draw[<->, line width=0.45pt, draw=orange!80!black] (0.46, 1.20) -- node[fill=white, inner sep=1pt, font=\tiny\bfseries, text=orange!80!black] {$5.0\,\text{mm}$} (2.74, 1.20);
-    \draw[<->, line width=0.45pt, draw=orange!80!black] (0.22, 1.34) -- node[rotate=90, fill=white, inner sep=1pt, font=\tiny\bfseries, text=orange!80!black] {$7.0\,\text{mm}$ Island ($T_h, C_h$)} (0.22, 3.36);
-    \draw[<->, line width=0.45pt, draw=blue!75!black] (2.82, 2.10) -- (2.82, 2.60);
-    \node[anchor=west, font=\tiny\bfseries, text=blue!75!black] at (2.88, 2.25) {$3\,\text{mm}$};
-    \node[anchor=west, font=\tiny\bfseries, text=blue!75!black] at (2.88, 2.02) {neck};
+    \draw[<->, line width=0.45pt, draw=orange!80!black] (0.46, 1.20) -- node[fill=white, inner sep=1pt, font=\tiny\bfseries, scale=0.82, text=orange!80!black] {$5.0\,\text{mm}$} (2.74, 1.20);
+    \draw[<->, line width=0.45pt, draw=orange!80!black] (0.22, 1.34) -- node[rotate=90, fill=white, inner sep=1pt, font=\tiny\bfseries, scale=0.82, text=orange!80!black] {$7.0\,\text{mm}$ Island ($T_h, C_h$)} (0.22, 3.36);
+    \draw[<->, line width=0.45pt, draw=blue!75!black] (2.68, 2.10) -- (2.68, 2.60);
+    \draw[-, line width=0.35pt, draw=blue!75!black] (2.68, 2.28) -- (3.06, 2.16);
+    \node[anchor=west, font=\tiny\bfseries, scale=0.72, text=blue!75!black, fill=gray!6, inner sep=0.6pt] at (3.07, 2.14) {$3\,\text{mm}$ neck};
   \end{scope}
 
   % ===========================================================================
@@ -240,86 +242,91 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
   % Spans x in [5.75, 11.85], y in [0.0, 4.70] (width = 6.10 cm)
   % ===========================================================================
   \begin{scope}[shift={(5.75, 0)}]
-    \node[anchor=south west, font=\footnotesize\bfseries] at (0.00, 4.82) {(b) Three-Node Lumped Thermal Network (\texttt{M3})};
+    \node[anchor=south west, font=\scriptsize\bfseries] at (0.00, 4.80) {(b) Three-Node Lumped Thermal Network (\texttt{M3})};
     \draw[fill=gray!4, draw=black!35, rounded corners=2pt, line width=0.45pt] (0.00, 0.00) rectangle (6.10, 4.70);
 
     % Top identification accuracy banner
-    \draw[fill=white, draw=black!35, rounded corners=1.5pt, line width=0.4pt] (0.20, 4.18) rectangle (5.90, 4.56);
-    \node[font=\tiny, text=black!85] at (3.05, 4.37) {20-cycle ID ($N=2152$): \textbf{94.1\% fit} \quad|\quad 5-session validation: \textbf{93.6\% fit, 0.123\,K RMSE}};
+    \draw[fill=white, draw=black!35, rounded corners=1.5pt, line width=0.4pt] (0.18, 4.24) rectangle (5.92, 4.58);
+    \node[font=\tiny, scale=0.80, text=black!85] at (3.05, 4.41) {20-cycle ID ($N=2152$): \textbf{94.1\% fit} \quad|\quad 5-session validation: \textbf{93.6\% fit, 0.123\,K RMSE}};
 
     % Ambient reference bus at bottom
-    \draw[line width=0.85pt, draw=black!75] (0.35, 0.58) -- (5.75, 0.58);
-    \node[anchor=north, font=\scriptsize\bfseries, text=black!80] at (3.05, 0.48) {Ambient Air Reference $T_a$ ($k_a\ge 1$)};
+    \draw[line width=0.85pt, draw=black!75] (0.30, 0.55) -- (5.85, 0.55);
+    \node[anchor=north, font=\tiny\bfseries, scale=0.88, text=black!80] at (3.05, 0.44) {Ambient Air Reference $T_a$ ($k_a\ge 1$)};
     \foreach \xg in {0.6, 1.1, 1.6, 2.1, 2.6, 3.1, 3.6, 4.1, 4.6, 5.1, 5.6} {
-      \draw[line width=0.4pt, draw=black!55] (\xg, 0.58) -- (\xg-0.10, 0.44);
+      \draw[line width=0.4pt, draw=black!55] (\xg, 0.55) -- (\xg-0.10, 0.42);
     }
 
-    % Primary thermal nodes: T_i at x=0.95, T_h at x=3.05, T_b at x=5.15, y=3.40
-    \node[circle, fill=blue!75!black, inner sep=1.8pt] (Ti) at (0.95, 3.40) {};
-    \node[circle, fill=orange!80!black, inner sep=1.8pt] (Th) at (3.05, 3.40) {};
-    \node[circle, fill=black!80, inner sep=1.8pt] (Tb) at (5.15, 3.40) {};
+    % Primary thermal nodes: T_i at x=0.88, T_h at x=3.05, T_b at x=5.20, y=3.32
+    \node[circle, fill=blue!75!black, inner sep=1.8pt] (Ti) at (0.88, 3.32) {};
+    \node[circle, fill=orange!80!black, inner sep=1.8pt] (Th) at (3.05, 3.32) {};
+    \node[circle, fill=black!80, inner sep=1.8pt] (Tb) at (5.20, 3.32) {};
 
-    \node[anchor=south, font=\scriptsize\bfseries, text=blue!80!black] at (0.95, 3.55) {$T_i$ (Die)};
-    \node[anchor=south, font=\scriptsize\bfseries, text=orange!80!black] at (3.05, 3.55) {$T_h$ (Island)};
-    \node[anchor=south, font=\scriptsize\bfseries, text=black!85] at (5.15, 3.55) {$T_b$ (Main PCB)};
+    \node[anchor=south, font=\tiny\bfseries, scale=0.88, text=blue!80!black] at (0.88, 3.78) {$T_i$ (Die)};
+    \node[anchor=south, font=\tiny\bfseries, scale=0.88, text=orange!80!black] at (3.05, 3.78) {$T_h$ (Island)};
+    \node[anchor=south, font=\tiny\bfseries, scale=0.88, text=black!85] at (5.20, 3.78) {$T_b$ (Main PCB)};
+    \draw[-, densely dotted, line width=0.4pt, draw=blue!75!black] (0.88, 3.40) -- (0.88, 3.78);
+    \draw[-, densely dotted, line width=0.4pt, draw=orange!80!black] (3.05, 3.40) -- (3.05, 3.78);
+    \draw[-, densely dotted, line width=0.4pt, draw=black!75] (5.20, 3.40) -- (5.20, 3.78);
 
-    % R_hi between T_i (0.95) and T_h (3.05)
-    \draw[line width=0.6pt] (0.95, 3.40) -- (1.52, 3.40)
-      -- (1.60, 3.52) -- (1.76, 3.28) -- (1.92, 3.52) -- (2.08, 3.28) -- (2.24, 3.52) -- (2.40, 3.28) -- (2.48, 3.40)
-      -- (3.05, 3.40);
-    \node[font=\tiny\bfseries, text=black!85] at (2.00, 3.82) {$R_{hi}=21.3\,\text{K/W}$};
-    \node[font=\tiny, text=blue!75!black] at (2.00, 3.05) {$\tau_1=0.767\,\text{s}$};
+    % R_hi between T_i (0.88) and T_h (3.05)
+    \draw[line width=0.6pt] (0.88, 3.32) -- (1.46, 3.32)
+      -- (1.54, 3.44) -- (1.70, 3.20) -- (1.86, 3.44) -- (2.02, 3.20) -- (2.18, 3.44) -- (2.34, 3.20) -- (2.42, 3.32)
+      -- (3.05, 3.32);
+    \node[font=\tiny\bfseries, scale=0.74, text=black!85] at (1.96, 3.58) {$R_{hi}=21.3\,\text{K/W}$};
+    \node[font=\tiny, scale=0.74, text=blue!75!black] at (1.96, 3.02) {$\tau_1=0.767\,\text{s}$};
 
-    % R_hb between T_h (3.05) and T_b (5.15)
-    \draw[line width=0.6pt] (3.05, 3.40) -- (3.62, 3.40)
-      -- (3.70, 3.52) -- (3.86, 3.28) -- (4.02, 3.52) -- (4.18, 3.28) -- (4.34, 3.52) -- (4.50, 3.28) -- (4.58, 3.40)
-      -- (5.15, 3.40);
-    \node[font=\tiny\bfseries, text=black!85] at (4.10, 3.82) {$R_{hb}=91.8\,\text{K/W}$};
-    \node[font=\tiny, text=black!70] at (4.10, 3.05) {($3.0\,\text{mm}$ neck)};
+    % R_hb between T_h (3.05) and T_b (5.20)
+    \draw[line width=0.6pt] (3.05, 3.32) -- (3.64, 3.32)
+      -- (3.72, 3.44) -- (3.88, 3.20) -- (4.04, 3.44) -- (4.20, 3.20) -- (4.36, 3.44) -- (4.52, 3.20) -- (4.60, 3.32)
+      -- (5.20, 3.32);
+    \node[font=\tiny\bfseries, scale=0.74, text=black!85] at (4.12, 3.58) {$R_{hb}=91.8\,\text{K/W}$};
+    \node[font=\tiny, scale=0.74, text=black!70] at (4.12, 3.02) {($3.0\,\text{mm}$ neck)};
 
     % Node 1 (T_i): C_i to ground + sensor readout block
-    \draw[line width=0.55pt] (0.95, 3.40) -- (0.95, 2.24);
-    \draw[line width=0.9pt, draw=blue!75!black] (0.75, 2.24) -- (1.15, 2.24);
-    \draw[line width=0.9pt, draw=blue!75!black] (0.75, 2.10) -- (1.15, 2.10);
-    \draw[line width=0.55pt] (0.95, 2.10) -- (0.95, 0.58);
-    \node[anchor=east, font=\tiny\bfseries, text=blue!80!black, align=right] at (0.72, 2.17) {$C_i$\\$0.05\,\text{J/K}$};
+    \draw[line width=0.55pt] (0.88, 3.32) -- (0.88, 2.34);
+    \draw[line width=0.9pt, draw=blue!75!black] (0.70, 2.34) -- (1.06, 2.34);
+    \draw[line width=0.9pt, draw=blue!75!black] (0.70, 2.20) -- (1.06, 2.20);
+    \draw[line width=0.55pt] (0.88, 2.20) -- (0.88, 0.55);
+    \node[font=\tiny\bfseries, scale=0.74, text=blue!80!black, fill=gray!4, inner sep=1pt, align=center] at (0.88, 1.80) {$C_i=0.05\,\text{J/K}$};
 
     % Sensor delay & quantizer tap from T_i
-    \draw[->, line width=0.5pt, draw=blue!75!black] (0.95, 2.75) -- (0.32, 2.75) -- (0.32, 1.22) -- (0.50, 1.22);
-    \draw[fill=blue!6, draw=blue!70!black, rounded corners=1.5pt, line width=0.45pt] (0.50, 0.90) rectangle (2.12, 1.54);
-    \node[font=\tiny, align=center, text=black!90] at (1.31, 1.22) {Delay $L=0.293\,\text{s}$\\Quant.\ $0.125\,\text{K}\to y_k$};
+    \draw[->, line width=0.5pt, draw=blue!75!black] (0.88, 2.88) -- (0.22, 2.88) -- (0.22, 1.12) -- (0.40, 1.12);
+    \draw[fill=blue!6, draw=blue!70!black, rounded corners=1.5pt, line width=0.45pt] (0.40, 0.80) rectangle (1.96, 1.44);
+    \node[font=\tiny, scale=0.73, align=center, text=black!90] at (1.18, 1.12) {Delay $L=0.293\,\text{s}$\\Quant.\ $0.125\,\text{K}\to y_k$};
 
-    % Node 2 (T_h): P_h source (x=2.36), C_h (x=3.05), R_ha (x=3.76)
-    \draw[line width=0.55pt] (2.36, 0.58) -- (2.36, 1.72);
-    \draw[fill=orange!12, draw=orange!80!black, line width=0.6pt] (2.36, 1.98) circle (0.26);
-    \draw[->, line width=0.65pt, draw=orange!80!black] (2.36, 1.80) -- (2.36, 2.16);
-    \draw[line width=0.55pt] (2.36, 2.24) -- (2.36, 2.70) -- (3.05, 2.70);
-    \node[anchor=east, font=\tiny\bfseries, text=orange!80!black, align=right] at (2.06, 2.05) {$P_h(t)$\\$\le 0.61\,\text{W}$};
+    % 5 parallel vertical branches under T_h and T_b:
+    % Branch A (x=2.34): P_h source
+    \draw[line width=0.55pt] (2.34, 0.55) -- (2.34, 1.76);
+    \draw[fill=orange!12, draw=orange!80!black, line width=0.6pt] (2.34, 2.00) circle (0.24);
+    \draw[->, line width=0.65pt, draw=orange!80!black] (2.34, 1.83) -- (2.34, 2.17);
+    \draw[line width=0.55pt] (2.34, 2.24) -- (2.34, 2.66) -- (3.05, 2.66);
+    \node[font=\tiny\bfseries, scale=0.73, text=orange!80!black, fill=gray!4, inner sep=0.8pt, align=center] at (2.34, 1.38) {$P_h(t)$\\$\le 0.61\,\text{W}$};
 
-    \draw[line width=0.55pt] (3.05, 3.40) -- (3.05, 2.05);
-    \draw[line width=0.9pt, draw=orange!80!black] (2.85, 2.05) -- (3.25, 2.05);
-    \draw[line width=0.9pt, draw=orange!80!black] (2.85, 1.91) -- (3.25, 1.91);
-    \draw[line width=0.55pt] (3.05, 1.91) -- (3.05, 0.58);
-    \node[font=\tiny\bfseries, text=orange!80!black, fill=gray!4, inner sep=1pt] at (3.05, 1.22) {$C_h=0.14\,\text{J/K}$};
-    \node[font=\tiny, text=orange!80!black, fill=gray!4, inner sep=1pt] at (3.05, 0.92) {($\tau_2=13.3\,\text{s}$)};
+    % Branch B (x=3.12): C_h
+    \draw[line width=0.55pt] (3.05, 3.32) -- (3.05, 2.08);
+    \draw[line width=0.9pt, draw=orange!80!black] (2.87, 2.08) -- (3.23, 2.08);
+    \draw[line width=0.9pt, draw=orange!80!black] (2.87, 1.94) -- (3.23, 1.94);
+    \draw[line width=0.55pt] (3.05, 1.94) -- (3.05, 0.55);
+    \node[font=\tiny\bfseries, scale=0.73, text=orange!80!black, fill=gray!4, inner sep=0.8pt, align=center] at (3.12, 0.98) {$C_h=0.14\,\text{J/K}$\\($\tau_2=13.3\,\text{s}$)};
 
-    \draw[line width=0.55pt] (3.05, 2.70) -- (3.76, 2.70) -- (3.76, 2.32)
-      -- (3.86, 2.24) -- (3.66, 2.10) -- (3.86, 1.96) -- (3.66, 1.82) -- (3.86, 1.68) -- (3.66, 1.54) -- (3.76, 1.46)
-      -- (3.76, 0.58);
-    \node[anchor=west, font=\tiny, text=black!80] at (3.86, 1.88) {$R_{ha}/k_a$};
+    % Branch C (x=3.92): R_ha / k_a
+    \draw[line width=0.55pt] (3.05, 2.66) -- (3.92, 2.66) -- (3.92, 2.26)
+      -- (4.01, 2.18) -- (3.83, 2.04) -- (4.01, 1.90) -- (3.83, 1.76) -- (4.01, 1.62) -- (3.83, 1.48) -- (3.92, 1.40)
+      -- (3.92, 0.55);
+    \node[font=\tiny, scale=0.73, text=black!80, fill=gray!4, inner sep=0.8pt] at (3.92, 2.46) {$R_{ha}/k_a$};
 
-    % Node 3 (T_b): C_b (x=4.68), R_ba + P_s (x=5.56)
-    \draw[line width=0.55pt] (5.15, 2.70) -- (4.68, 2.70) -- (4.68, 2.05);
-    \draw[line width=0.9pt, draw=black!80] (4.48, 2.05) -- (4.88, 2.05);
-    \draw[line width=0.9pt, draw=black!80] (4.48, 1.91) -- (4.88, 1.91);
-    \draw[line width=0.55pt] (4.68, 1.91) -- (4.68, 0.58);
-    \node[font=\tiny\bfseries, text=black!80, fill=gray!4, inner sep=1pt] at (4.68, 1.22) {$C_b=16.6\,\text{J/K}$};
-    \node[font=\tiny, text=black!75, fill=gray!4, inner sep=1pt] at (4.68, 0.92) {($\tau_3=590\,\text{s}$)};
+    % Branch D (x=4.76): C_b
+    \draw[line width=0.55pt] (5.20, 2.66) -- (4.76, 2.66) -- (4.76, 2.08);
+    \draw[line width=0.9pt, draw=black!80] (4.58, 2.08) -- (4.94, 2.08);
+    \draw[line width=0.9pt, draw=black!80] (4.58, 1.94) -- (4.94, 1.94);
+    \draw[line width=0.55pt] (4.76, 1.94) -- (4.76, 0.55);
+    \node[font=\tiny\bfseries, scale=0.73, text=black!80, fill=gray!4, inner sep=0.8pt, align=center] at (4.76, 0.98) {$C_b=16.6\,\text{J/K}$\\($\tau_3=590\,\text{s}$)};
 
-    \draw[line width=0.55pt] (5.15, 3.40) -- (5.15, 2.70) -- (5.56, 2.70) -- (5.56, 2.32)
-      -- (5.66, 2.24) -- (5.46, 2.10) -- (5.66, 1.96) -- (5.46, 1.82) -- (5.66, 1.68) -- (5.46, 1.54) -- (5.56, 1.46)
-      -- (5.56, 0.58);
-    \node[anchor=east, font=\tiny, text=black!80] at (5.46, 2.35) {$R_{ba}, P_s$};
+    % Branch E (x=5.60): R_ba, P_s
+    \draw[line width=0.55pt] (5.20, 3.32) -- (5.20, 2.66) -- (5.60, 2.66) -- (5.60, 2.26)
+      -- (5.69, 2.18) -- (5.51, 2.04) -- (5.69, 1.90) -- (5.51, 1.76) -- (5.69, 1.62) -- (5.51, 1.48) -- (5.60, 1.40)
+      -- (5.60, 0.55);
+    \node[font=\tiny, scale=0.73, text=black!80, fill=gray!4, inner sep=0.8pt] at (5.60, 2.46) {$R_{ba}, P_s$};
   \end{scope}
 
   % ===========================================================================
@@ -327,46 +334,46 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
   % Spans x in [12.15, 18.10], y in [0.0, 4.70] (width = 5.95 cm)
   % ===========================================================================
   \begin{scope}[shift={(12.15, 0)}]
-    \node[anchor=south west, font=\footnotesize\bfseries] at (0.00, 4.82) {(c) Embedded Control \& Telemetry Architecture};
+    \node[anchor=south west, font=\scriptsize\bfseries] at (0.00, 4.80) {(c) Embedded Control \& Telemetry Architecture};
 
     % 1. Host Workstation container (y in [3.56, 4.70])
     \draw[fill=gray!8, draw=black!75, rounded corners=2pt, line width=0.55pt] (0.00, 3.56) rectangle (5.95, 4.70);
-    \node[anchor=north west, font=\scriptsize\bfseries, text=black!90] at (0.12, 4.62) {Host Experiment Runner (\texttt{bench/run\_plan.py})};
-    \node[anchor=west, font=\tiny, text=black!80, align=left] at (0.12, 3.98) {
+    \node[anchor=north west, font=\scriptsize\bfseries, scale=0.92, text=black!90] at (0.12, 4.62) {Host Experiment Runner (\texttt{bench/run\_plan.py})};
+    \node[anchor=west, font=\tiny, scale=0.82, text=black!80, align=left] at (0.12, 3.98) {
       $\bullet$ ELF SHA-256 check \& randomized block scheduler (\texttt{E3a}, \texttt{E5})\\
       $\bullet$ Flat-rest precondition gate ($|\dot T|\le 0.05\,\text{K/min}$) \& CSV logger
     };
 
     % Bidirectional SWD link arrows between Host and MCU (y in [3.02, 3.56])
-    \draw[<->, line width=0.65pt, draw=blue!75!black] (1.45, 3.02) -- node[left, font=\tiny\bfseries, text=blue!80!black] {ST-Link SWD} (1.45, 3.56);
-    \draw[->, line width=0.65pt, draw=black!75] (3.65, 3.02) -- node[right, font=\tiny, text=black!85, align=left] {\texttt{G} ($50\,\text{Hz}$) \& \texttt{C} ($0.78\,\text{Hz}$)\\$64\,\text{KiB}$ ring buffer} (3.65, 3.56);
+    \draw[<->, line width=0.65pt, draw=blue!75!black] (1.45, 3.02) -- node[left, font=\tiny\bfseries, scale=0.82, text=blue!80!black] {ST-Link SWD} (1.45, 3.56);
+    \draw[->, line width=0.65pt, draw=black!75] (3.45, 3.02) -- node[right, font=\tiny, scale=0.82, text=black!85, align=left] {\texttt{G} ($50\,\text{Hz}$) \& \texttt{C} ($0.78\,\text{Hz}$)\\$64\,\text{KiB}$ ring buffer} (3.45, 3.56);
 
     % 2. STM32H723VGT6 MCU container (y in [1.42, 3.02])
     \draw[fill=blue!5, draw=blue!75!black, rounded corners=2pt, line width=0.55pt] (0.00, 1.42) rectangle (5.95, 3.02);
-    \node[anchor=north west, font=\scriptsize\bfseries, text=blue!85!black] at (0.12, 2.94) {STM32H723VGT6 MCU (Cortex-M7 @ $192\,\text{MHz}$, FPU)};
+    \node[anchor=north west, font=\scriptsize\bfseries, scale=0.90, text=blue!85!black] at (0.12, 2.94) {STM32H723VGT6 MCU (Cortex-M7 @ $192\,\text{MHz}$, FPU)};
 
-    % Sub-block 2a: Sensor-Sync Control Loop (x in [0.14, 3.82], y in [1.56, 2.54])
-    \draw[fill=white, draw=black!70, rounded corners=1.5pt, line width=0.45pt] (0.14, 1.56) rectangle (3.82, 2.54);
-    \node[font=\tiny, align=center, text=black!90] at (1.98, 2.05) {
+    % Sub-block 2a: Sensor-Sync Control Loop (x in [0.14, 3.82], y in [1.54, 2.52])
+    \draw[fill=white, draw=black!70, rounded corners=1.5pt, line width=0.45pt] (0.14, 1.54) rectangle (3.82, 2.52);
+    \node[font=\tiny, scale=0.80, align=center, text=black!90] at (1.98, 2.03) {
       \textbf{Sensor-Sync Loop ($T_c=1.28\,\text{s}$)}\\
       4-pt OLS rate $\hat{\dot e}_k$; \texttt{PI}, \texttt{HAC}, \texttt{FC}, \texttt{HAC-$u$}\\
       Incremental / dual-slice update $u_k\in[0,1]$
     };
 
-    % Sub-block 2b: Cortex-M7 DWT Timer (x in [4.04, 5.81], y in [1.56, 2.54])
-    \draw[fill=yellow!12, draw=black!70, rounded corners=1.5pt, line width=0.45pt] (4.04, 1.56) rectangle (5.81, 2.54);
-    \node[font=\tiny, align=center, text=black!90] at (4.925, 2.05) {
+    % Sub-block 2b: Cortex-M7 DWT Timer (x in [4.04, 5.81], y in [1.54, 2.52])
+    \draw[fill=yellow!12, draw=black!70, rounded corners=1.5pt, line width=0.45pt] (4.04, 1.54) rectangle (5.81, 2.52);
+    \node[font=\tiny, scale=0.78, align=center, text=black!90] at (4.925, 2.03) {
       \textbf{DWT Cycle Timer}\\
       \texttt{DWT->CYCCNT}\\
       HAC: $4.17\,\mu\text{s}$\\
       FC: $341.3\,\mu\text{s}$ ($81.9\times$)
     };
-    \draw[<->, line width=0.45pt, draw=black!75] (3.82, 2.05) -- (4.04, 2.05);
+    \draw[<->, line width=0.45pt, draw=black!75] (3.82, 2.03) -- (4.04, 2.03);
 
     % 3. Physical Island Actuation & Sensing (y in [0.00, 0.96])
     % Sub-block 3a: TIM3 PWM & Heater Array (x in [0.00, 2.76], y in [0.00, 0.96])
     \draw[fill=orange!10, draw=orange!80!black, rounded corners=2pt, line width=0.55pt] (0.00, 0.00) rectangle (2.76, 0.96);
-    \node[font=\tiny, align=center, text=black!90] at (1.38, 0.48) {
+    \node[font=\tiny, scale=0.78, align=center, text=black!90] at (1.38, 0.48) {
       \textbf{TIM3 PWM \& SOT-23 MOS}\\
       $800\,\text{Hz}$, $V_{\rm nom}=24\,\text{V}$, $d_k\le 5\%$\\
       $10\times 470\,\Omega$ ($R_h=47.1\,\Omega$)
@@ -374,16 +381,16 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
 
     % Sub-block 3b: BMI088 6-Axis IMU (x in [3.19, 5.95], y in [0.00, 0.96])
     \draw[fill=blue!8, draw=blue!75!black, rounded corners=2pt, line width=0.55pt] (3.19, 0.00) rectangle (5.95, 0.96);
-    \node[font=\tiny, align=center, text=black!90] at (4.57, 0.48) {
+    \node[font=\tiny, scale=0.78, align=center, text=black!90] at (4.57, 0.48) {
       \textbf{BMI088 6-Axis IMU}\\
       Die temp.\ $\Delta T=0.125\,\text{K}$ ($1.28\,\text{s}$)\\
       3-axis gyro $1\,\text{kHz}$ ($\pm 250\,^\circ/\text{s}$)
     };
 
     % Arrows between MCU and Bottom Hardware
-    \draw[->, line width=0.6pt, draw=orange!80!black] (1.38, 1.42) -- node[left, font=\tiny\bfseries, text=orange!80!black] {$u_k \to d_k$} (1.38, 0.96);
-    \draw[->, line width=0.6pt, draw=blue!75!black] (4.57, 0.96) -- node[right, font=\tiny\bfseries, text=blue!80!black] {SPI ($y_k, \omega_k$)} (4.57, 1.42);
-    \draw[->, densely dashed, line width=0.6pt, draw=orange!85!black] (2.76, 0.48) -- node[above, font=\tiny\bfseries, text=orange!85!black] {$P_h$} (3.19, 0.48);
+    \draw[->, line width=0.6pt, draw=orange!80!black] (1.38, 1.42) -- node[left, font=\tiny\bfseries, scale=0.82, text=orange!80!black] {$u_k \to d_k$} (1.38, 0.96);
+    \draw[->, line width=0.6pt, draw=blue!75!black] (4.57, 0.96) -- node[right, font=\tiny\bfseries, scale=0.82, text=blue!80!black] {SPI ($y_k, \omega_k$)} (4.57, 1.42);
+    \draw[->, densely dashed, line width=0.6pt, draw=orange!85!black] (2.76, 0.48) -- node[above, font=\tiny\bfseries, scale=0.82, text=orange!85!black] {$P_h$} (3.19, 0.48);
   \end{scope}
 
 \end{tikzpicture}
@@ -393,7 +400,7 @@ The experimental testbed is a DM-MC02 embedded robot controller built around an 
 
 An N-channel MOSFET switches the $V_{\rm nom}=24\,\text{V}$ supply across the resistor array using an $800\,\text{Hz}$ PWM signal from timer TIM3 (auto-reload register $\text{ARR}=10\,000$). To prevent localized overheating of the PCB laminate and sensor package, the firmware enforces a nominal duty-cycle ceiling of $d_n=5\%$ (corresponding to $P_{\max}=d_n V_{\rm nom}^2/R_h\approx 0.611\,\text{W}$ with the measured resistance, or $0.613\,\text{W}$ with the $47.0\,\Omega$ schematic value) and an absolute ceiling of $d_a=7\%$.
 
-The BMI088 die temperature register is a signed 11-bit value with resolution $\Delta T_{\rm lsb}=0.125\,\text{K}$ ($23.0\,^\circ\text{C}$ at raw value $0$) that refreshes internally at nominal intervals of $T_c=1.28\,\text{s}$ ($0.78125\,\text{Hz}$)~\cite{bmi088}. Because the sensor provides no hardware interrupt for temperature refresh, the firmware polls the register over SPI and triggers a control update when the register value changes or when a $1.32\,\text{s}$ watchdog timeout elapses on an unchanged reading. As depicted in Fig.~\ref{fig:arch}(b), the firmware emits two distinct telemetry streams:
+The BMI088 die temperature register is a signed 11-bit value with resolution $\Delta T_{\rm lsb}=0.125\,\text{K}$ ($23.0\,^\circ\text{C}$ at raw value $0$) that refreshes internally at nominal intervals of $T_c=1.28\,\text{s}$ ($0.78125\,\text{Hz}$)~\cite{bmi088}. Because the sensor provides no hardware interrupt for temperature refresh, the firmware polls the register over SPI and triggers a control update when the register value changes or when a $1.32\,\text{s}$ watchdog timeout elapses on an unchanged reading. As depicted in Fig.~\ref{fig:arch}(c), the firmware emits two distinct telemetry streams:
 \begin{itemize}
 \item A fast \texttt{G} stream at $50\,\text{Hz}$ reporting device timestamp $t_{\rm ms}$, window-averaged three-axis gyroscope readings ($1\,\text{kHz}$ internal sampling, $\pm 250\,^\circ/\text{s}$ range), raw temperature register, supply voltage $V$, MCU internal junction temperature $T_{\rm mcu}$, applied PWM counts, and fault flags.
 \item A sensor-synchronous \texttt{C} stream emitted once per temperature event ($\approx 0.78\,\text{Hz}$), recording sequence number, raw temperature, active controller ID, setpoint $T_r$, normalized command $u_k$ (in parts per million), PWM duty counts, supply voltage, and the exact number of CPU clock cycles elapsed inside \texttt{ctrl\_update()} as measured by the Cortex-M7 data watchpoint and trace cycle counter (\texttt{DWT->CYCCNT}).
@@ -420,16 +427,140 @@ Define the temperature tracking error $e_k=T_r-y_k$. Because a single-step finit
 \end{equation}
 with nominal relative sample times $\tau_j=jT_c$ and $\bar\tau=\frac{1}{2}(n_r-1)T_c$. Prior to the fourth reading ($k<3$), $\hat{\dot e}_k=0$. In all comparative simulation and hardware trials, the firmware's open-loop boost pulse is disabled (\texttt{BOOST 0}) and every controller initializes with $u_{-1}=0$ and zero internal accumulator state so that the transient reflects the feedback law alone.
 
-\subsection{Three-Node Thermal Network and Grey-Box Identification}
+\subsection{Three-Node Cauer Thermal Network and Two-Stage Quantization-Aware Identification}
 \label{sec:model}
-To tune all controllers under identical conditions without exhausting hardware time, the thermal plant is modeled as a three-node lumped RC network (\texttt{M3}) representing the heater island ($T_h, C_h$), the BMI088 die ($T_i, C_i$), and the main PCB ($T_b, C_b$) in an ambient environment $T_a$:
+To synthesize and benchmark feedback controllers under reproducible thermal and sensing conditions without exhausting hardware lifetime, we deploy the two-stage identification methodology summarized in Fig.~\ref{fig:id_pipeline}. Stage~1 identifies the continuous multi-timescale heat-transfer network and audits parameter identifiability from non-intrusive dual-rate SWD pulse logs (\texttt{bench/identify\_logs.py}); Stage~2 anchors the slow board pathway via long-horizon multi-step excitation and identifies the quantized, event-gated observation channel (\texttt{sim/rebuild\_real\_model.py}).
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=1cm, y=1cm, font=\scriptsize, >=Latex]
+  % ---- Top row: Dual-rate non-intrusive SWD hardware telemetry ----
+  \draw[draw=black!75, fill=gray!7, rounded corners=2pt, line width=0.45pt]
+    (0.00, 5.86) rectangle (4.08, 6.84);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.84] at (2.04, 6.35)
+    {\textbf{Fast Actuation Log (\texttt{G}, $50\,\text{Hz}$)}\\[1.5pt]
+     $d(t), V(t) \Rightarrow P_{h,n}=d_n V_n^2 / R_h$\\[1pt]
+     $\Delta t=20\,\text{ms}$ grid ($64\,\text{KiB}$ SWD ring)};
+
+  \draw[draw=black!75, fill=gray!7, rounded corners=2pt, line width=0.45pt]
+    (4.32, 5.86) rectangle (8.40, 6.84);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.84] at (6.36, 6.35)
+    {\textbf{Event Sensor Log (\texttt{C}, $\approx\!0.78\,\text{Hz}$)}\\[1.5pt]
+     Signed 11-bit $y_k$ ($\Delta T_{\rm lsb}=0.125\,\text{K}$)\\[1pt]
+     Stale filter: $y_k=y_{k-1},\;|\Delta y_{k+1}|>4\,\text{LSB}$};
+
+  % Arrows from telemetry into Stage 1
+  \draw[->, line width=0.5pt, draw=black!75] (2.04, 5.86) -- (2.04, 5.50);
+  \draw[->, line width=0.5pt, draw=black!75] (6.36, 5.86) -- (6.36, 5.50);
+
+  % ---- Stage 1 container ----
+  \draw[draw=blue!55!black, fill=blue!3, rounded corners=2.5pt, line width=0.55pt]
+    (0.00, 2.82) rectangle (8.40, 5.50);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=blue!55!black, scale=0.86]
+    at (0.14, 5.44) {Stage 1: Multi-Timescale Cauer LPTN \& Practical Identifiability};
+
+  % Box 1a: Exact Modal ZOH
+  \draw[draw=blue!45!black, fill=white, rounded corners=1.8pt, line width=0.45pt]
+    (0.14, 4.22) rectangle (4.04, 5.04);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.82] at (2.09, 4.63)
+    {\textbf{Exact Modal ZOH ($\Delta t=20\,\text{ms}$)}\\[1.5pt]
+     $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$, Eq.~\eqref{eq:modal_zoh} (\texttt{M1}--\texttt{M3})};
+
+  % Box 1b: Multi-Start Log-Space NLS
+  \draw[draw=blue!45!black, fill=white, rounded corners=1.8pt, line width=0.45pt]
+    (4.36, 4.22) rectangle (8.26, 5.04);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.82] at (6.31, 4.63)
+    {\textbf{Multi-Start Log-Space NLS}\\[1.5pt]
+     $\boldsymbol{\psi}=\ln(C,R)$, $L$, offsets $(\tilde T_{a,s},b_{0,s})$};
+
+  \draw[->, line width=0.45pt, draw=blue!55!black] (4.04, 4.63) -- (4.36, 4.63);
+  \draw[->, line width=0.45pt, draw=blue!55!black] (6.31, 4.22) -- (6.31, 3.96);
+
+  % Box 1c: Jacobian SVD & IAT covariance (3 crisp lines, well within 8.12 cm box)
+  \draw[draw=blue!45!black, fill=white, rounded corners=1.8pt, line width=0.45pt]
+    (0.14, 2.94) rectangle (8.26, 3.96);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.82] at (4.20, 3.45)
+    {\textbf{Jacobian SVD \& IAT-Inflated Covariance} ($\tau_{\rm int}=73.7$, $\tilde\sigma_{\max}/\tilde\sigma_{\min}=7.03\times 10^6$)\\[1.5pt]
+     Identifiable fast heater-to-die path: $C_h, R_{hi}, L$ ($\tau_1=0.767\,\text{s}$, $\tau_2=13.3\,\text{s}$)\\[1pt]
+     Collinear slow PCB subspace: $C_b, R_{ha}, R_{hb}, R_{ba}$ ($\tau_3=590\,\text{s}$, marked n.i.)};
+
+  % Arrow from Stage 1 to Stage 2
+  \draw[->, line width=0.55pt, draw=black!75] (4.20, 2.82) -- (4.20, 2.48);
+
+  % ---- Stage 2 container ----
+  \draw[draw=orange!65!black, fill=orange!4, rounded corners=2.5pt, line width=0.55pt]
+    (0.00, 0.74) rectangle (8.40, 2.48);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=orange!65!black, scale=0.86]
+    at (0.14, 2.42) {Stage 2: Multi-Step Anchor \& Quantized Event-Gated Observation};
+
+  % Box 2a: 4-step prospective staircase
+  \draw[draw=orange!55!black, fill=white, rounded corners=1.8pt, line width=0.45pt]
+    (0.14, 0.86) rectangle (2.70, 2.02);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.80] at (1.42, 1.44)
+    {\textbf{4-Step Staircase}\\[1.5pt]
+     $2460\,\text{s}$ open-loop\\[0.5pt]
+     Prospective \texttt{M3}\\[0.5pt]
+     $\text{RMSE}=113\,\text{mK}$};
+
+  % Box 2b: Widrow variance deconvolution
+  \draw[draw=orange!55!black, fill=white, rounded corners=1.8pt, line width=0.45pt]
+    (2.86, 0.86) rectangle (5.54, 2.02);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.80] at (4.20, 1.44)
+    {\textbf{Noise Deconvolution}\\[1.5pt]
+     Subtract $\Delta T_{\rm lsb}^2/12$, Eq.~\eqref{eq:widrow_deconv}\\[0.5pt]
+     $\hat\sigma_{\rm noise}=61.0\,\text{mK}$\\[0.5pt]
+     $\text{AR}(1)$ $\rho=0.15$};
+
+  % Box 2c: Send-on-Delta event gate
+  \draw[draw=orange!55!black, fill=white, rounded corners=1.8pt, line width=0.45pt]
+    (5.70, 0.86) rectangle (8.26, 2.02);
+  \node[anchor=center, align=center, font=\scriptsize, scale=0.80] at (6.98, 1.44)
+    {\textbf{Send-on-Delta Gate}\\[1.5pt]
+     $|\Delta y|\ge 0.125\,\text{K}$ or\\[0.5pt]
+     $T_{\rm wd}=1.32\,\text{s}$, Eq.~\eqref{eq:event_gate}\\[0.5pt]
+     TIM3 $\text{ARR}=10\,000$};
+
+  % Arrow from Stage 2 to Output Digital Twin
+  \draw[->, line width=0.55pt, draw=black!75] (4.20, 0.74) -- (4.20, 0.46);
+
+  % ---- Output banner ----
+  \draw[draw=teal!65!black, fill=teal!7, rounded corners=2pt, line width=0.5pt]
+    (0.30, 0.00) rectangle (8.10, 0.46);
+  \node[anchor=center, font=\scriptsize\bfseries, text=teal!50!black, scale=0.84] at (4.20, 0.23)
+    {Calibrated Digital Twin: True Die $T_i(t)$ \& Quantized $y_k$ Closed-Loop Synthesis};
+\end{tikzpicture}%
+}
+\caption{Two-stage physics-informed grey-box and quantization-aware identification pipeline deployed on the DM-MC02 hardware platform.}
+\label{fig:id_pipeline}
+\end{figure}
+
+\subsubsection{Cauer Three-Node LPTN Formulation and Candidate Structures}
+Unlike canonical Foster networks whose internal nodes lack physical meaning, we model the slotted peninsula in the physical Cauer topology~\cite{szekely2000,salvia2010,yang2017} as a three-node lumped RC network (\texttt{M3}, Fig.~\ref{fig:arch}(b)) coupling the copper/FR-4 heater island ($T_h, C_h$), the BMI088 MEMS package and die ($T_i, C_i$), and the main PCB ($T_b, C_b$) in ambient air $T_a$:
 \begin{align}
  C_h\dot T_h &= P_h - \frac{T_h-T_i}{R_{hi}} - k_a\frac{T_h-T_a}{R_{ha}} - \frac{T_h-T_b}{R_{hb}}, \nonumber\\
  C_i\dot T_i &= \frac{T_h-T_i}{R_{hi}}, \nonumber\\
  C_b\dot T_b &= P_s + \frac{T_h-T_b}{R_{hb}} - k_a\frac{T_b-T_a}{R_{ba}},
  \label{eq:m3}
 \end{align}
-where $R_{hi}$, $R_{ha}$, $R_{hb}$, and $R_{ba}$ are thermal resistances, $P_s$ represents self-heating from the MCU and voltage regulators on the main board, and $k_a\ge 1$ is an airflow conductance multiplier ($k_a=1$ in still air). The sensor output is the delayed and quantized die temperature at $t-L$, where $L$ lumps sensor internal filtering and polling latency. Because $1.28\,\text{s}$ sampling constrains only the product $R_{hi}C_i$, the package heat capacity is fixed at $C_i=0.05\,\text{J/K}$.
+where $R_{hi}$, $R_{ha}$, $R_{hb}$, and $R_{ba}$ are conductive/convective thermal resistances, $P_s$ denotes steady self-heating injected into the main PCB by the STM32H723 and DC--DC regulators, and $k_a\ge 1$ is an airflow conductance multiplier ($k_a=1$ in still air). The continuous sensor temperature is delayed by $L\ge 0$, lumping internal BMI088 digital filtering and SPI polling latency. Because $1.28\,\text{s}$ sampling constrains only the time-constant product $R_{hi}C_i$, the BMI088 package heat capacity is anchored at $C_i=0.05\,\text{J/K}$.
+
+In still air ($k_a=1$) during session $s$, let $\tilde T_{a,s} = T_{a,s} + \kappa_{bs} P_s$ denote the effective unheated equilibrium temperature of the island and die, where $\kappa_{bs} = (-\mathbf{A}^{-1}\mathbf{e}_3/C_b)_2$ is the steady-state board-to-die sensitivity ($26.6\,\text{K/W}$ in fitted \texttt{M3}). Defining the deviation state $\mathbf{x}(t)=[T_h(t)-\tilde T_{a,s},\allowbreak\; T_i(t)-\tilde T_{a,s},\allowbreak\; T_b(t)-\tilde T_{a,s}]^\top$ absorbs $P_s$ into $\tilde T_{a,s}$ and reduces~\eqref{eq:m3} to the linear state-space system $\dot{\mathbf{x}}(t)=\mathbf{A}(\boldsymbol{\psi})\mathbf{x}(t)+\mathbf{B}(\boldsymbol{\psi})P_h(t)$ initialized from $\mathbf{x}(0)=[y_{s,0}-\tilde T_{a,s},\allowbreak\; y_{s,0}-\tilde T_{a,s},\allowbreak\; y_{s,0}-\tilde T_{a,s}+b_{0,s}]^\top$, where $b_{0,s}$ captures any initial non-equilibrium temperature offset of the high-capacitance main board at the start of recording. To test parsimony~\cite{wallscheid2016}, \texttt{M3} ($k=9$ free parameters on one fit session: six log-physical parameters, $L$, $\tilde T_{a,1}$, and $b_{0,1}$) is benchmarked against a two-node Cauer network \texttt{M2} merging heater and die ($k=8$) and a single-mode first-order-plus-dead-time model \texttt{M1} (FOPDT, $k=4$).
+
+\subsubsection{Stage~1: Dual-Rate SWD Excitation, Stale-Register De-Duplication, and Exact Modal ZOH Estimation}
+Electrical heating power $P_{h,n}=d(n\Delta t)V(n\Delta t)^2/R_h$ is reconstructed on a uniform $\Delta t=20\,\text{ms}$ grid from the $50\,\text{Hz}$ \texttt{G} stream (using exact firmware tick windows during timed $5\%$-duty boost pulses) and paired with sensor-synchronous \texttt{C} readings. Because the firmware's $1.32\,\text{s}$ watchdog emits a \texttt{C} packet on an unchanged register if an asynchronous internal BMI088 refresh arrives slightly late, any repeated reading $y_k=y_{k-1}$ immediately followed by a jump $|y_{k+1}-y_k|>4\Delta T_{\rm lsb}=0.5\,\text{K}$ cannot represent a stationary die and is discarded prior to estimation ($29$ of $2181$ raw samples in the $46.3\,\text{min}$ fit session, leaving $N=2152$).
+
+Because the thermal state matrix $\mathbf{A}(\boldsymbol{\psi})$ is similarity-symmetrizable via $\mathbf{C}^{1/2}\mathbf{A}\mathbf{C}^{-1/2}$ with $\mathbf{C}=\operatorname{diag}(C_h,C_i,C_b)\succ 0$, its eigenvalues $\lambda_1<\lambda_2<\lambda_3<0$ ($\tau_m=-1/\lambda_m$) are strictly real and negative despite spanning nearly three orders of magnitude. Diagonalizing $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ decouples the stiff continuous dynamics into three exact zero-order-hold (ZOH) first-order modal recursions~\cite{ljung1999} on the $\Delta t=20\,\text{ms}$ input grid:
+\begin{align}
+ z_{m,n+1} &= e^{\lambda_m\Delta t} z_{m,n} + \frac{e^{\lambda_m\Delta t}-1}{\lambda_m}\bigl(\mathbf{V}^{-1}\mathbf{B}\bigr)_m P_{h,n}, \nonumber\\
+ \hat T_i(n\Delta t) &= \tilde T_{a,s} + \sum_{m=1}^{3} V_{2,m}\,z_{m,n},
+ \label{eq:modal_zoh}
+\end{align}
+from $\mathbf{z}_0=\mathbf{V}^{-1}\mathbf{x}(0)$, which remain unconditionally stable even for multi-hour board time constants. Linearly interpolating $\hat y_{s,k}(\boldsymbol{\phi})=\hat T_i(t_{s,k}-L)$ at the delayed observation timestamps $t_{s,k}-L$, we parameterize the positive physical quantities in log-space $\boldsymbol{\psi}=\ln[C_h,C_b,R_{hi},R_{ha},R_{hb},R_{ba}]^\top$ and estimate $\boldsymbol{\phi}=[\boldsymbol{\psi}^\top,L,\tilde T_{a,1},b_{0,1}]^\top$ via multi-start trust-region nonlinear least squares ($C_b$ initialized across $\{0.2,1,5\}\times C_{b,0}$, Jacobian column scaling):
+\begin{equation}
+ \hat{\boldsymbol{\phi}} = \arg\min_{\boldsymbol{\phi}} \sum_{k=1}^{N}\bigl(\hat y_{1,k}(\boldsymbol{\phi}) - y_{1,k}\bigr)^2.
+ \label{eq:nls_id}
+\end{equation}
 
 \begin{table}[t]
 \centering
@@ -458,11 +589,43 @@ M3 Three-node & 9 & \textbf{94.1} & \textbf{0.123} & \textbf{93.6} & \textbf{0.1
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_plant.pdf}
-\caption{Grey-box identification and validation of the thermal network. (a)~Identification session ($20$ heating cycles over $46.3\,\text{min}$, $2152$ BMI088 readings): the three-node model M3 captures the gradual upward drift of the inter-pulse baseline caused by slow board warming ($\tau_3=590\,\text{s}$), which the single-mode FOPDT model M1 misses. (b)~Independent validation session showing a heating pulse, short holding interval, and passive cooldown.}
+\caption{Stage-1 grey-box identification and cross-session validation of the Cauer thermal network. (a)~Identification session ($20$ heating cycles over $46.3\,\text{min}$, $N=2152$ de-duplicated BMI088 readings): the three-node model \texttt{M3} captures the gradual upward drift of the inter-pulse baseline caused by slow board warming ($\tau_3=590\,\text{s}$), which the single-mode FOPDT model \texttt{M1} misses. (b)~Independent validation session with frozen physical parameters $(\hat{\boldsymbol{\psi}},\hat L)$ showing a heating pulse, short holding interval, and passive cooldown.}
 \label{fig:plant}
 \end{figure*}
 
-Nonlinear least squares on an exact modal zero-order-hold discretization ($\Delta t=20\,\text{ms}$) fitted M3, a two-node model M2 (merging heater and die), and a first-order-plus-dead-time model M1 (FOPDT) to $N=2152$ readings from a $46.3\,\text{min}$, $20$-cycle heating session, and validated them on five independent recorded sessions ($2024$ total validation readings) with physical parameters frozen and only session-specific ambient/board offsets re-estimated. Table~\ref{tab:model} and Fig.~\ref{fig:plant} summarize the identification results. M3 achieves the lowest Akaike information criterion ($\text{AIC}=-8996$) and a mean validation fit of $93.6\%$ (RMSE $0.123\,\text{K}$, less than one $0.125\,\text{K}$ register step, and mean peak error $0.085\,\text{K}$), outperforming M1 ($89.5\%$ validation fit, $0.198\,\text{K}$ RMSE). The three eigenvalues correspond to a fast heater-to-die lag $\tau_1=0.767\,\text{s}$, the dominant island mode $\tau_2=13.3\,\text{s}$, and a slow board mode $\tau_3=590\,\text{s}$, with an extrapolated steady-state gain of $89.2\,\text{K/W}$ ($10.9\,\text{K}$ per $1\%$ duty at $24\,\text{V}$) and an effective board self-heating of $P_s=0.26\,\text{W}$ at $26\,^\circ\text{C}$ room temperature. Singular-value analysis of the Jacobian confirms that the fast path ($C_h, R_{hi}, L$) is tightly constrained by the pulse data, whereas individual slow board parameters ($C_b, R_{ha}, R_{hb}, R_{ba}$) are collinear (marked n.i.\ in Table~\ref{tab:model}) and serve only as a consistent state-space realization within the tested operating range.
+On five independent validation sessions ($2024$ total readings spanning multi-cycle heating, holding, and passive cooldown), all physical parameters $(\hat{\boldsymbol{\psi}},\hat L)$ are frozen and only the two session nuisance offsets $(\tilde T_{a,s},b_{0,s})$ are fitted. As summarized in Table~\ref{tab:model} and Fig.~\ref{fig:plant}, \texttt{M3} achieves the lowest Akaike information criterion ($\text{AIC}=N\ln(\text{RSS}/N)+2k=-8996$) and a mean validation normalized-RMSE fit of $93.6\%$ (RMSE $0.123\,\text{K} < \Delta T_{\rm lsb}$, mean segment peak error $0.085\,\text{K}$), substantially outperforming \texttt{M1} ($89.5\%$ validation fit, $0.198\,\text{K}$ RMSE) and \texttt{M2} ($\text{AIC}=-8157$). Its eigenvalues yield a fast heater-to-die lag $\tau_1=0.767\,\text{s}$, dominant peninsula mode $\tau_2=13.3\,\text{s}$, and slow PCB mode $\tau_3=590\,\text{s}$, with extrapolated DC gain $K_{\rm dc}=89.2\,\text{K/W}$ ($10.9\,\text{K}$ per $1\%$ duty at $24\,\text{V}$). Subtracting the $26.0\,^\circ\text{C}$ room temperature from the fitted idle baseline $\tilde T_{a,1}=32.87\,^\circ\text{C}$ yields an effective main-board self-heating of $P_s=(32.87-26.0)/26.6=0.26\,\text{W}$.
+
+\subsubsection{Practical Identifiability via Jacobian SVD and Integrated-Autocorrelation-Inflated Uncertainty}
+Let $\mathbf{r}=\hat{\mathbf{y}}(\hat{\boldsymbol{\phi}})-\mathbf{y}\in\mathbb{R}^N$ denote the Stage-1 residual vector and $\mathbf{J}=\partial\hat{\mathbf{y}}/\partial\boldsymbol{\phi}\big|_{\hat{\boldsymbol{\phi}}}\in\mathbb{R}^{N\times k}$ the local sensitivity Jacobian. Because slow board thermal drift induces multi-minute correlation in $\mathbf{r}$ (lag-1 autocorrelation $\varrho_1=0.71$), classical i.i.d.\ or single-lag $\text{AR}(1)$ variance formulas severely underestimate parameter uncertainty. We therefore scale the residual variance by the empirical integrated autocorrelation time $\tau_{\rm int}$ summed over $M=100$ lags ($\approx 128\,\text{s}$, one complete heating--cooling cycle) and propagate covariance without singular-value truncation via the full SVD $\mathbf{J}=\mathbf{U}_J\boldsymbol{\Sigma}_J\mathbf{V}_J^\top$:
+\begin{align}
+ \tau_{\rm int} &= 1 + 2\sum_{\ell=1}^{M}\frac{\sum_{k=1}^{N-\ell}\tilde r_k\tilde r_{k+\ell}}{\sum_{k=1}^{N}\tilde r_k^2} = 73.7, \nonumber\\
+ \operatorname{Cov}(\hat{\boldsymbol{\phi}}) &= \frac{\|\mathbf{r}\|_2^2\,\tau_{\rm int}}{N-k}\,\mathbf{V}_J\boldsymbol{\Sigma}_J^{-2}\mathbf{V}_J^\top,
+ \label{eq:iat_cov}
+\end{align}
+where $\tilde r_k=r_k-\bar r$. Following Brun et al.~\cite{brun2001}, practical identifiability is audited on the column-normalized Jacobian $\tilde{\mathbf{J}}=\mathbf{J}\operatorname{diag}(\|\mathbf{J}_{:,1}\|_2^{-1},\dots,\|\mathbf{J}_{:,k}\|_2^{-1})$. Under short pulse-train excitation, $\tilde{\mathbf{J}}$ exhibits a singular-value condition ratio $\tilde\sigma_{\max}/\tilde\sigma_{\min}=7.03\times 10^6$, whose smallest right singular vector lies almost entirely in the slow board subspace $(R_{ha}:+0.73,\, R_{hb}:-0.60,\, C_b:+0.24,\, R_{ba}:-0.18)$. Retaining near-null singular directions exposes individual slow parameters whose $95\%$ log-interval half-width exceeds $1.96\,\sigma_{\psi_j}\ge 6.9$ (a $\times 10^3$ factor, marked n.i.\ in Table~\ref{tab:model}), while confirming tight practical identifiability of the fast heater-to-die path ($C_h, R_{hi}, L$) and delta-method fast/dominant modes ($\tau_1\in[0.468,1.26]\,\text{s}$, $\tau_2\in[9.15,19.4]\,\text{s}$).
+
+\subsubsection{Stage~2: Long-Horizon Multi-Step Anchor and Quantized Event-Gated Observation Identification}
+To resolve slow-mode drift over multi-tens-of-minutes horizons and accurately predict closed-loop sub-LSB regulation, Stage~2 anchors the slow board pathway on continuous $2460\,\text{s}$ four-step open-loop duty staircases (recorded drop-free after expanding the firmware SWD ring buffer to $64\,\text{KiB}$, Section~\ref{sec:revision}) and identifies the physical observation and actuation quantization channel:
+\begin{enumerate}
+\item \emph{Variance-deconvolved pre-quantization $\text{AR}(1)$ sensor noise:} At each $20\,\text{ms}$ firmware SPI poll $t_j=j\Delta t$, the BMI088 register applies mid-tread quantization of step $\Delta T_{\rm lsb}=0.125\,\text{K}$ around $T_0=23.0\,^\circ\text{C}$ to the delayed die temperature corrupted by correlated electronic noise $\nu_j$:
+\begin{align}
+ y(t_j) &= T_0 + \Delta T_{\rm lsb}\,\operatorname{round}\!\left(\frac{T_i(t_j-L)+\nu_j-T_0}{\Delta T_{\rm lsb}}\right), \nonumber\\
+ \nu_j &= \rho\,\nu_{j-1} + \sqrt{1-\rho^2}\,\sigma_{\rm noise}\varepsilon_j, \qquad \varepsilon_j\sim\mathcal{N}(0,1).
+ \label{eq:quant_obs}
+\end{align}
+Under Widrow's additive quantization-noise model~\cite{widrow2008}, the variance $\sigma_{r,\rm quant}^2$ of detrended quasi-stationary plateau residuals decomposes into pre-quantization electronic variance plus uniform roundoff variance $\Delta T_{\rm lsb}^2/12$, yielding the variance-deconvolved estimator
+\begin{equation}
+ \hat\sigma_{\rm noise} = \sqrt{\max\!\left(\hat\sigma_{r,\rm quant}^2 - \frac{\Delta T_{\rm lsb}^2}{12},\; 0\right)}.
+ \label{eq:widrow_deconv}
+\end{equation}
+Across the four $300\,\text{s}$ quasi-steady plateaus of the $2460\,\text{s}$ open-loop staircase ($\hat\sigma_{r,\rm quant}=70.9\,\text{mK}$, cross-checked against three zero-heat drift sessions exhibiting $71.2$--$80.7\,\text{mK}$ detrended reading SD and $39.5\%$--$44.3\%$ step-change probability), subtracting $\Delta T_{\rm lsb}/\sqrt{12}=36.1\,\text{mK}$ in quadrature yields $\hat\sigma_{\rm noise}=61.0\,\text{mK}$ ($\approx 0.49\,\text{LSB}$) with calibrated short-lag correlation $\rho=0.15$.
+\item \emph{Send-on-Delta event-gated sampling and PWM counter quantization:} Replicating the exact firmware polling state machine, control update $k$ triggers at the earliest $20\,\text{ms}$ tick $t_k>t_{k-1}$ satisfying a Send-on-Delta rule with watchdog timeout~\cite{miskowicz2006}:
+\begin{equation}
+ |y(t_k) - y(t_{k-1})| \ge \Delta T_{\rm lsb} \;\; \text{or} \;\; t_k - t_{k-1} \ge T_{\rm wd} = 1.32\,\text{s},
+ \label{eq:event_gate}
+\end{equation}
+while the commanded duty $d_k$ is quantized to integer TIM3 compare counts $\operatorname{round}(d_k\,\text{ARR})/\text{ARR}$ ($\text{ARR}=10\,000$, resolution $10^{-4}$). Across the closed-loop hardware runs, $56.7\%$ of updates fire on register transitions and $43.3\%$ on the $1.32\,\text{s}$ watchdog, yielding empirical inter-sample intervals $\Delta t_c\in[1.22,1.32]\,\text{s}$ (5th--95th percentile; mean $1.276\,\text{s}$, median $1.280\,\text{s}$).
+\end{enumerate}
 
 \section{Hedge-Algebra-Based Incremental Thermal Control}
 \label{sec:control}
@@ -770,7 +933,7 @@ This $\VDwtRatio$-fold difference follows directly from the algorithmic complexi
 
 \subsection{Rebuilt Real-Data Simulator and Structural \texttt{HAC-v2} Ensemble Validation}
 \label{sec:revision}
-To validate the closed-loop controllers across broader ambient conditions, sensor-noise realizations, and true unquantized die temperatures $T_i(t)$, we expanded the firmware SWD transmit ring buffer (\texttt{TX\_SIZE} in \texttt{link.c}) from $4096$ to $65\,536$ bytes and executed a continuous $2460\,\text{s}$ open-loop four-step duty test ($60\,\text{s}$ zero heat followed by $600\,\text{s}$ steps at $d\in\{0.65\%, 0.80\%, 0.50\%, 0.90\%\}$, $1931$ contiguous \texttt{C} samples, zero TX drops). Evaluated strictly prospectively from the pre-heat baseline ($33.621\,^\circ\text{C}$) with zero post-heat parameter refitting, our pre-registered warm-board three-node predictor achieved a full-heated RMSE of $\VWarmModRmse\,\text{mK}$ ($0.11297\,\text{K}$, segment RMSEs $82.1$, $72.6$, $132.3$, and $146.4\,\text{mK}$). Combining this prospectively validated warm-board thermal model with the anchored step model, a $20\,\text{ms}$ ZOH integration kernel (\texttt{hac\_fine\_timing\_kernel.c}), exact firmware register-change and $1.32\,\text{s}$ watchdog event gating, integer PWM counter quantization ($\text{ARR}=10\,000$), and pre-quantization $\text{AR}(1)$ sensor noise calibrated from the zero-heat and open-loop plateau residuals ($\sigma_{\rm noise}=61.0\,\text{mK}$, $\rho=0.15$) yields a high-fidelity real-data simulator (\texttt{sim/rebuild\_real\_model.py}, Table~\ref{tab:revision}).
+To validate the Stage-2 observation model of Section~\ref{sec:model} and benchmark closed-loop controllers across broader ambient conditions, sensor-noise realizations, and true unquantized die temperatures $T_i(t)$, we expanded the firmware SWD transmit ring buffer (\texttt{TX\_SIZE} in \texttt{link.c}) from $4096$ to $65\,536$ bytes and executed a continuous $2460\,\text{s}$ open-loop four-step duty test ($60\,\text{s}$ zero heat followed by $600\,\text{s}$ steps at $d\in\{0.65\%, 0.80\%, 0.50\%, 0.90\%\}$, $1931$ contiguous \texttt{C} samples, zero TX drops). Evaluated strictly prospectively from the pre-heat baseline ($33.621\,^\circ\text{C}$) with zero post-heat parameter refitting, our pre-registered warm-board three-node predictor achieved a full-heated RMSE of $\VWarmModRmse\,\text{mK}$ ($0.11297\,\text{K}$, segment RMSEs $82.1$, $72.6$, $132.3$, and $146.4\,\text{mK}$), reducing multi-step prediction error by $59.5\%$ relative to the pulse-only Stage-1 model ($\VOldModZeroRmse\,\text{mK}$) whose collinear slow board parameters drift over $40\,\text{min}$ horizons. Moreover, as shown in the top two rows of Table~\ref{tab:revision}, simulating on the noiseless uniform-step Stage-1 plant alone underpredicts physical closed-loop quantized reading RMS by $43\%$--$58\%$ ($40.0$, $46.9$, $55.4$, and $79.2\,\text{mK}$ vs.\ $\VRmsHAC$, $\VRmsPI$, $\VRmsFC$, and $\VRmsHACu\,\text{mK}$ in Table~\ref{tab:main}) because it omits pre-quantization noise transitions across $0.125\,\text{K}$ register walls. Combining the prospectively validated warm-board thermal model with the anchored step model, a $20\,\text{ms}$ ZOH integration kernel (\texttt{hac\_fine\_timing\_kernel.c}), the variance-deconvolved $\text{AR}(1)$ electronic noise~\eqref{eq:quant_obs}--\eqref{eq:widrow_deconv} ($\sigma_{\rm noise}=61.0\,\text{mK}$, $\rho=0.15$), the Send-on-Delta / $1.32\,\text{s}$ watchdog event gate~\eqref{eq:event_gate}, and integer PWM counter quantization ($\text{ARR}=10\,000$) yields a calibrated real-data digital twin (\texttt{sim/rebuild\_real\_model.py}, Table~\ref{tab:revision}) that reproduces both the empirical reading-RMS scale and controller ordering.
 
 \begin{table*}[t]
 \centering
@@ -800,7 +963,7 @@ Several methodological and physical limitations should be noted. First, on the p
 
 \section{Conclusion}
 \label{sec:conclusion}
-We have designed, identified, and evaluated an upgraded four-hedge, $11\times 11$ hedge-algebra thermal controller (\texttt{HACpurePI4H} / \texttt{HAC-v2}) for the slotted PCB IMU island of a DM-MC02 robot controller, comparing it against a matched $11\times 11$ centroid Mamdani fuzzy controller (\texttt{FuzzypurePI4H}), an anti-windup PI controller, and a positional seven-term HAC-$u$ baseline. Grey-box identification across $2152$ BMI088 readings ($93.6\%$ mean validation fit) and a prospective $2460\,\text{s}$ four-step open-loop validation ($\VWarmModRmse\,\text{mK}$ RMSE) established a high-fidelity three-node thermal model and real-data simulator incorporating $0.125\,\text{K}$ quantization, $\text{AR}(1)$ pre-quantization noise ($\sigma_{\rm noise}=61.0\,\text{mK}$), $20\,\text{ms}$ event gating, and PWM counter quantization. Across all $\VNBlocks$ randomized blocks ($\VNRuns$ runs of $900\,\text{s}$ at $24\,\text{V}$), the symmetric anti-windup dual-slice four-hedge P+I HAC eliminated the $\VSsMeanHACu\,\text{mK}$ static droop of positional HAC-$u$ and outperformed PI, FC, and HAC-$u$ across every metric simultaneously: steady-state reading RMS error $\VRmsHAC\,\text{mK}$ (vs.\ $\VRmsPI\,\text{mK}$ for PI and $\VRmsFC\,\text{mK}$ for FC), exact $0\,\text{LSB}$ setpoint residence $68.8\%$ (vs.\ $61.3\%$ for PI and $41.3\%$ for FC), command activity $A_u=\VAuHAC\,\text{min}^{-1}$ ($-71.4\%$ vs.\ PI's $\VAuPI\,\text{min}^{-1}$ and $-74.8\%$ vs.\ FC's $\VAuFC\,\text{min}^{-1}$), calibration-ready time $\VReadyHAC\,\text{s}$ (vs.\ $\VReadyPI\,\text{s}$ for PI and $\VReadyFC\,\text{s}$ for FC), and peak overshoot $\VOsHAC\,\text{K}$ (vs.\ $\VOsPI\,\text{K}$ and $\VOsFC\,\text{K}$), while executing in $\VDwtHAC\,\mu\text{s}$ median ($\VDwtMaxHAC\,\mu\text{s}$ maximum) on the $192\,\text{MHz}$ Cortex-M7---$\VDwtRatio$ times faster than the $\VDwtFC\,\mu\text{s}$ centroid Mamdani FC. Ensemble validation across $25$ warm/mixed blocks, $50$-case independent holdouts, and seven disturbance scenarios further confirmed a $29.5\%$ reduction in true die RMS error ($23.8$ vs.\ $33.7\,\text{mK}$) and a $68.6\%$ reduction in actuator chatter relative to PI.
+We have presented a two-stage grey-box and quantization-aware thermal identification methodology and designed, implemented, and evaluated an upgraded four-hedge, $11\times 11$ hedge-algebra thermal controller (\texttt{HACpurePI4H} / \texttt{HAC-v2}) for the slotted PCB IMU peninsula of a DM-MC02 robot controller, comparing it against a matched $11\times 11$ centroid Mamdani fuzzy controller (\texttt{FuzzypurePI4H}), an anti-windup PI controller, and a positional seven-term HAC-$u$ baseline. Stage-1 Cauer LPTN identification via exact modal ZOH discretization across $2152$ de-duplicated BMI088 readings ($93.6\%$ mean validation fit) with Jacobian SVD and integrated-autocorrelation identifiability analysis ($\tau_{\rm int}=73.7$), paired with Stage-2 prospective $2460\,\text{s}$ four-step open-loop validation ($\VWarmModRmse\,\text{mK}$ RMSE), Widrow variance-deconvolved $\text{AR}(1)$ pre-quantization noise extraction ($\sigma_{\rm noise}=61.0\,\text{mK}$, $\rho=0.15$), Send-on-Delta / $1.32\,\text{s}$ watchdog event gating, and PWM counter quantization, yielded an embedded digital twin that accurately reproduces physical closed-loop reading variance and controller rankings. Across all $\VNBlocks$ randomized blocks ($\VNRuns$ runs of $900\,\text{s}$ at $24\,\text{V}$), the symmetric anti-windup dual-slice four-hedge P+I HAC eliminated the $\VSsMeanHACu\,\text{mK}$ static droop of positional HAC-$u$ and outperformed PI, FC, and HAC-$u$ across every metric simultaneously: steady-state reading RMS error $\VRmsHAC\,\text{mK}$ (vs.\ $\VRmsPI\,\text{mK}$ for PI and $\VRmsFC\,\text{mK}$ for FC), exact $0\,\text{LSB}$ setpoint residence $68.8\%$ (vs.\ $61.3\%$ for PI and $41.3\%$ for FC), command activity $A_u=\VAuHAC\,\text{min}^{-1}$ ($-71.4\%$ vs.\ PI's $\VAuPI\,\text{min}^{-1}$ and $-74.8\%$ vs.\ FC's $\VAuFC\,\text{min}^{-1}$), calibration-ready time $\VReadyHAC\,\text{s}$ (vs.\ $\VReadyPI\,\text{s}$ for PI and $\VReadyFC\,\text{s}$ for FC), and peak overshoot $\VOsHAC\,\text{K}$ (vs.\ $\VOsPI\,\text{K}$ and $\VOsFC\,\text{K}$), while executing in $\VDwtHAC\,\mu\text{s}$ median ($\VDwtMaxHAC\,\mu\text{s}$ maximum) on the $192\,\text{MHz}$ Cortex-M7---$\VDwtRatio$ times faster than the $\VDwtFC\,\mu\text{s}$ centroid Mamdani FC. Ensemble validation across $25$ warm/mixed blocks, $50$-case independent holdouts, and seven disturbance scenarios further confirmed a $29.5\%$ reduction in true die RMS error ($23.8$ vs.\ $33.7\,\text{mK}$) and a $68.6\%$ reduction in actuator chatter relative to PI.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

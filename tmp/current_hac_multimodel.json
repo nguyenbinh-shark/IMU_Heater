@@ -1,6 +1,0 @@
-{
-  "pid": 6028,
-  "out": "P:\\Prj_STM32\\IMU_Heater\\data\\hac_multimodel_tune_20261029_085237",
-  "log": "P:\\Prj_STM32\\IMU_Heater\\tmp\\hac_multimodel_20261029_085237.log",
-  "purpose": "Offline nine-SQM optimization, two exploratory models, cold/warm worst-case overshoot; no hardware"
-}
